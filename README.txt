@@ -1,4 +1,4 @@
-かんけん れんしゅう（10級・9級版）
+かんけん れんしゅう（10級〜5級版）
 
 ■ GitHub Pages に置く手順（パソコン）
 1. github.com で New repository を押し、名前を kanken にして Public で作る
