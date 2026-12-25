@@ -16,3 +16,9 @@
 
 ※ 成績は iPhone の中に保存されます。テストは必ずホーム画面のアイコンから始めてください。
 ※ 書き順データ: KanjiVG (C) Ulrich Apel, CC BY-SA 3.0  https://kanjivg.tagaini.net/
+
+■ 理科室ドリル（rika フォルダ）
+住所: https://masakazu1968-star.github.io/kanken/rika/
+中学・高校の理科・物理・化学 120問。入れ方は上と同じで、Safari で開いて「ホーム画面に追加」し、アイコンから一度開くと、以後は通信なしで使えます。
+中身を直したときは rika/sw.js の「rika-v1」の番号を上げてください（上げないと、入れ終わった iPhone に反映されません）。
+※ 見出しの文字: M PLUS Rounded 1c (SIL Open Font License 1.1、rika/font-LICENSE.txt)

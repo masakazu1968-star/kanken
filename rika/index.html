@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>理科室ドリル</title>
+<meta name="description" content="中学・高校の理科・物理・化学を学び直す4択ドリル。図入り解説15単元と120問、ヒント・解説・復習・記録つき。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b57a4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="理科室ドリル">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(font.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1726);--ink:light-dark(#14213d,#e9f0fa);--soft:light-dark(#4a5a75,#a9b9d0);--paper:light-dark(#fff,#16233a);--tint:light-dark(#dcebfa,#1f3654);--line:light-dark(#9fb3cb,#55708f);
+--blue:light-dark(#0b57a4,#0a3f78);--hot:light-dark(#cf1b63,#ff7dae);--sun:light-dark(#f5bd1f,#ffd24a);--leaf:light-dark(#237a49,#5cc78e);--night:#0a1020;--on:light-dark(#fff,#0e1726);
+--b:var(--leaf);--p:light-dark(#b84a00,#ffa45c);--c:light-dark(#0b57a4,#7dbbff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,.big{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:800;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:32px}h2{font-size:23px;margin:36px 0 12px}h3{font-size:18px}p{margin:8px 0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:720px;margin:auto;padding:0 18px 72px}
+.go{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--hot);color:var(--on);font-weight:700;font-size:18px;padding:12px 16px;margin:14px 0}
+.sub{display:block;width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;background:none;font-weight:600;padding:8px 14px;margin:10px 0}
+.small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav div{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px}
+nav a{color:#fff;text-decoration:none;text-align:center;min-height:48px;line-height:46px;font-size:15px;font-weight:600;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--sun)}
+</style>
+<nav aria-label="メニュー"><div><a href="#home">ホーム</a><a href="#laws">法則図鑑</a><a href="#review">復習</a><a href="#record">記録</a></div></nav>
+
+<style>
+.lab{background:var(--blue);color:#fff;overflow:hidden}
+.lab>div{max-width:720px;margin:auto;padding:14px 18px 0}
+.lab svg{display:block;width:calc(100% + 36px);margin:0 -18px;max-height:330px;overflow:visible;font-family:inherit}
+.lab p{margin:2px 0 0;font-size:15px}
+.subs,.els{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.subs{margin-top:28px;margin-bottom:8px;text-align:center}.subs span{display:block;font-size:13px;color:var(--soft);line-height:1.4}
+.el{position:relative;overflow:hidden;min-height:106px;border:2px solid var(--k);border-radius:10px;background:var(--paper);padding:6px 8px;text-align:left;line-height:1.3;display:block}
+.el i{position:absolute;inset:auto 0 0 0;background:var(--k);opacity:.2}
+.el b{display:block;font:800 27px/1.2 "M PLUS Rounded 1c",sans-serif;color:var(--k);position:relative}
+.el span{display:block;font-size:13px;font-weight:600;position:relative}.el small{position:absolute;top:8px;right:8px;font-size:13px}
+.el.full{background:var(--k);color:var(--on)}.el.full b{color:var(--on)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.days div{text-align:center;font-size:13px;color:var(--soft);line-height:1.5}
+.days b{display:grid;place-items:center;aspect-ratio:1;max-width:52px;margin:auto;border:2px dashed var(--line);border-radius:50%;font-weight:700;font-size:15px}
+.days .on b{background:var(--hot);border:0;color:var(--on)}
+/* 解説 */
+.crumb{border:0;background:none;padding:10px 0;min-height:48px;color:var(--c);font-weight:600}
+.fig{background:var(--tint);--tint2:var(--tint);border-radius:16px;padding:14px;margin:16px 0}
+.fig svg{display:block;width:100%;max-width:520px;margin:auto;font-family:inherit}
+.fig{background:var(--paper);border:2px solid var(--line)}
+.pt{margin:18px 0}.pt h3{margin-bottom:2px}
+.fx{background:var(--tint);border-radius:12px;padding:10px 14px;margin:8px 0;line-height:1.5}.fx b{font-size:18px;display:block}
+.note{border-top:2px solid var(--line);padding-top:12px;margin-top:22px}
+/* 問題 */
+.bar{height:12px;border-radius:9px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);transition:width .4s}
+.qh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.q{font-size:21px;font-weight:700;line-height:1.6;margin:14px 0 18px}
+.op{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;min-height:58px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 14px;margin:10px 0;font-size:17px;line-height:1.5}
+.op:disabled{opacity:1;color:var(--ink);cursor:default}.op.off{opacity:.35;text-decoration:line-through}
+.op.ok{border-color:var(--leaf);background:var(--leaf);color:var(--on);font-weight:700}.op.ng{border-color:var(--hot);color:var(--hot)}
+.hint{background:var(--sun);color:#14213d;border-radius:14px;padding:10px 14px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .sub{margin:4px 0}
+.res{border-radius:18px;padding:16px;margin-top:16px;background:var(--tint);scroll-margin-bottom:16px}
+.res .big{font-size:25px}.res.good .big{color:var(--leaf);animation:pop .45s}.res.bad .big{color:var(--hot)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.08)}}
+.cf{position:fixed;z-index:9;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+.score{text-align:center;padding-top:36px}.score .n{font:800 84px/1.1 "M PLUS Rounded 1c",sans-serif;color:var(--hot)}
+/* 登録の案内 */
+.set{border:2px solid var(--sun);border-radius:16px;padding:12px 16px;margin:16px 0}.set ol{margin:6px 0;padding-left:1.5em}
+.qr{max-width:230px;margin:12px auto}.qr svg{display:block;width:100%;border-radius:12px}
+/* 一覧 */
+.law{border-bottom:1px solid var(--line);padding:16px 0}.law b{display:block;color:var(--hot);font-size:18px}
+.law button{border:0;background:none;padding:0;min-height:44px;color:var(--c);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{min-height:44px;border:2px solid var(--line);border-radius:22px;background:none;padding:4px 16px;font-size:15px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:44px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 40% 52px;gap:10px;align-items:center;margin:10px 0;font-size:15px}.row span:last-child{text-align:right}
+.rank{background:var(--blue);color:#fff;border-radius:18px;padding:18px;margin-top:20px}.rank .big{font-size:29px}.rank .bar{background:#ffffff40;margin:10px 0 6px}
+</style>
+<div id="top"></div>
+<main id="app"><h1 style="padding-top:28px">理科室ドリル</h1><p>準備しています…</p></main>
+
+<script src="data.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), app = $('#app'), topEl = $('#top');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const Q = {}, U = {};
+for (const u of UNITS) { U[u.id] = u; u.ids = u.q.map((q, i) => { const id = u.id + '-' + i; Q[id] = { id, u, lv: q[0], t: q[1], ops: q.slice(2, 6), hint: q[6], exp: q[7] }; return id; }); }
+const ALL = Object.keys(Q);
+
+/* ── 記録の保存 ── */
+const KEY = 'rikashitsu-v1', SKEY = 'rikashitsu-sess-v1';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const keep = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch {} };
+// st.q[id] = {n:解いた回数, k:正解回数, ok:直近が正解, h:ヒント使用, t:時刻}
+const fix = s => ({ q: (s && s.q) || {}, d: (s && s.d) || {}, r: (s && s.r) || 0, best: (s && s.best) || 0 });
+let st = fix(load(KEY)), sess = load(SKEY, null), combo = 0;
+if (sess && !(Array.isArray(sess.ids) && sess.ids.every(i => Q[i]))) sess = null;
+const save = () => keep(KEY, st);
+const savedText = () => '記録はこの端末の中だけに保存され、外には送られません。';
+
+/* ── 端末への保存（通信なしで使うため） ── */
+const solo = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
+let ready = ''; // ''=準備中 ok=完了 ng=失敗
+const setup = () => !solo ? `<div class="set"><h3>はじめに：ホーム画面に追加</h3><ol><li>Safariの共有ボタン（□に↑）を押す</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面のアイコンから開く</li></ol><p class="small">学習はアイコンから始めてください。Safariで解いた記録は、アイコン側には引き継がれません。</p></div>`
+  : ready === 'ok' ? '' : `<div class="set">${ready === 'ng' ? '<h3>まだ保存できていません</h3><p>通信できる場所で、もう一度アプリを開き直してください。</p>' : '<h3>端末に保存しています…</h3><p>この表示が消えたら、通信なしで使えます。</p>'}</div>`;
+const showSetup = () => { const e = $('#setup'); if (e) e.innerHTML = setup(); const o = $('#off'); if (o) o.textContent = offText(); };
+const offText = () => ready === 'ok' ? 'オフラインの準備は完了しています。機内モードでも使えます。' : ready === 'ng' ? 'オフラインの準備ができていません。通信できる場所で開き直してください。' : 'オフラインの準備をしています…';
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.ready.then(() => { ready = 'ok'; showSetup(); });
+  setTimeout(() => { if (!ready) { ready = 'ng'; showSetup(); } }, 20000);
+} else ready = 'ng';
+if (solo && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* ── 集計 ── */
+const day = (o = 0) => { const d = new Date(); d.setDate(d.getDate() + o); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const ok = id => !!(st.q[id] && st.q[id].ok), wrong = id => !!(st.q[id] && !st.q[id].ok), hinted = id => ok(id) && !!st.q[id].h;
+const done = ids => ids.filter(ok).length;
+const subIds = s => ALL.filter(i => Q[i].u.sub === s);
+const streak = () => { let n = 0, o = st.d[day()] ? 0 : -1; while (st.d[day(o - n)]) n++; return n; };
+const RANKS = [[0, '見習い助手'], [10, '実験助手'], [25, '研究員'], [45, '主任研究員'], [70, '博士'], [95, '教授'], [120, '理科室の館長']];
+const rank = n => RANKS.filter(r => r[0] <= n).pop();
+
+/* ── ことば ── */
+const PRAISE = ['お見事！', '大正解！', 'さえています！', 'すばらしい！', 'その調子です！', 'ひらめきが光りました！', '記憶の引き出し、開きました！', '完璧な考察です！', 'ニュートンもうなずく正解！', 'エレキテル級のひらめき！'];
+const PRAISE1 = ['初めての問題を自力で正解。本物の実力です。', 'しっかり身についている知識です。', '解説も読めば、人に説明できるレベルに。', '脳の回路に、いい電流が流れました。', 'この知識は、もうあなたの道具です。'];
+const PRAISEH = ['ヒントを手がかりにたどり着きました。考え抜いた証拠です。', 'ヒントから答えを導けるのは、土台がある人です。', 'いい推理でした。次はヒントなしで行けそうです。'];
+const AGAIN = ['前に間違えた問題を克服！これが一番うれしい正解です。', 'リベンジ成功！記憶がぐっと強くなりました。'];
+const CHEER = [['おしい！', 'ここで間違えた問題ほど、記憶に残ります。'], ['ナイスチャレンジ！', '解説を読めば、次は取れる問題です。'], ['発見がありましたね', '科学者は失敗から学びます。復習に入れておきました。'], ['大丈夫、ここからです', '思い出そうとしたこと自体が、よい練習になっています。']];
+const STREAK = { 3: '3問連続正解！', 5: '5連続！ノッてきました！', 8: '8連続！とまりません！', 10: '10連続！大発見レベルです！', 15: '15連続！歴史に残る快進撃！', 20: '20連続！ノーベル賞級！' };
+
+function confetti(n = 36) {
+  if (calm) return;
+  const c = ['--hot', '--sun', '--leaf', '--c'];
+  for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.className = 'cf'; e.style.cssText = `left:${Math.random() * 98}%;background:var(${pick(c)});animation-delay:${Math.random() * .7}s`; document.body.append(e); setTimeout(() => e.remove(), 3600); }
+}
+
+/* ── ホーム ── */
+function shelf() {
+  const v = { b: done(subIds('b')) / 40, p: done(subIds('p')) / 40, c: done(subIds('c')) / 40 };
+  const lv = (k, bottom, h) => bottom - 8 - v[k] * h; // 液面の高さ
+  const yb = lv('b', 168, 78), yp = lv('p', 168, 122), yc = lv('c', 168, 92), g = 10 + v.b * 78;
+  const flaskB = 'M50 30V66A52 52 0 0 0 38 168H86A52 52 0 0 0 74 66V30', cyl = 'M154 26V168H206V26', erl = 'M286 30V70L248 160Q246 168 254 168H342Q350 168 348 160L310 70V30';
+  const glass = d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const liq = (id, d, y, col) => `<clipPath id="k${id}"><path d="${d}Z"/></clipPath><g clip-path="url(#k${id})"><path d="${d}Z" fill="#fff" opacity=".13"/><rect x="0" y="${y}" width="360" height="200" fill="${col}"/><rect x="0" y="${y}" width="360" height="5" fill="#fff" opacity=".5"/>`;
+  return `<svg viewBox="-10 0 380 212" role="img" aria-label="進み具合。理科${Math.round(v.b * 100)}パーセント、物理${Math.round(v.p * 100)}パーセント、化学${Math.round(v.c * 100)}パーセント">
+  <rect x="-600" y="168" width="1600" height="44" fill="#08386c"/><rect x="-600" y="168" width="1600" height="5" fill="#5ea4e4"/>
+  ${liq('b', flaskB, yb, '#74d39b')}</g><path d="M62 164V${164 - g}" stroke="#d7ffe2" stroke-width="4" stroke-linecap="round"/>${[.35, .65, 1].map((f, i) => { const y = 164 - g * f, s = (i % 2 ? -1 : 1) * (5 + v.b * 12); return `<path d="M62 ${y}q${s * .6} ${-Math.abs(s) * .9} ${s * 1.5} ${-Math.abs(s) * .4}q${-s * .3} ${Math.abs(s) * .7} ${-s * 1.5} ${Math.abs(s) * .4}" fill="#d7ffe2"/>`; }).join('')}${glass(flaskB)}
+  ${liq('p', cyl, yp, '#ffb53d')}<circle cx="180" cy="${yp}" r="13" fill="#e4406f"/><path d="M167 ${yp}a13 13 0 0 1 26 0z" fill="#fff"/></g>${[50, 75, 100, 125, 150].map(y => `<path d="M154 ${y}h${y % 50 ? 9 : 16}" stroke="#fff" stroke-width="2.5"/>`).join('')}${glass(cyl)}<path d="M144 168H216" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  ${liq('c', erl, yc, '#ff7fb0')}${[[270, 156, 5], [298, 148, 7], [322, 158, 4], [290, 130, 4], [306, 114, 5], [296, 96, 3]].filter(b => b[1] > yc + 8).map(b => `<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#fff" opacity=".75"/>`).join('')}</g>${glass(erl)}
+  ${[[62, '理科', v.b], [180, '物理', v.p], [298, '化学', v.c]].map(a => `<text x="${a[0]}" y="197" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">${a[1]} ${Math.round(a[2] * 100)}%</text>`).join('')}</svg>`;
+}
+const tile = u => { const n = done(u.ids), all = u.ids.length; return `<button class="el${n === all ? ' full' : ''}" style="--k:var(--${u.sub})" data-go="unit-${u.id}" aria-label="${u.name} ${all}問中${n}問クリア"><i style="height:${n / all * 100}%"></i><small>${n === all ? '達成' : n + '/' + all}</small><b>${u.sym}</b><span>${u.name}</span></button>`; };
+const nextUnit = () => UNITS.filter(u => done(u.ids) < u.ids.length).sort((a, b) => done(b.ids) - done(a.ids))[0];
+
+function home() {
+  const n = done(ALL), today = st.d[day()] || 0, s = streak(), nu = nextUnit();
+  topEl.innerHTML = `<div class="lab"><div><h1>理科室ドリル</h1><p>${rank(n)[1]}・${n}/${ALL.length}問クリア${s > 1 ? `・${s}日連続` : ''}</p>${shelf()}</div></div>`;
+  app.innerHTML = `<div id="setup">${setup()}</div>
+  ${sess ? `<button class="go" data-go="quiz">続きから（${sess.i + 1}/${sess.ids.length}問目）</button>` : ''}
+  <button class="${sess ? 'sub' : 'go'}" data-mix="all">きょうの10問をはじめる</button>
+  <p style="text-align:center">${today >= 10 ? `今日は${today}問。目標の10問を達成しました！` : today ? `今日は${today}問。目標まであと${10 - today}問です。` : '1日10問で、12日あれば全120問をひとめぐりできます。'}</p>
+  <h2>単元を選ぶ</h2>
+  <p class="small">タップすると、図入りの解説と8問が開きます。${n && nu ? `次のおすすめは「${nu.name}」です。` : ''}</p>
+  <div class="subs">${SUBJECTS.map(x => `<div><h3>${x.name}</h3><span>${x.note}</span></div>`).join('')}</div>
+  <div class="els">${[0, 1, 2, 3, 4].flatMap(i => SUBJECTS.map(x => tile(UNITS.filter(u => u.sub === x.id)[i]))).join('')}</div>
+  <h2>科目ごとに10問</h2>
+  ${SUBJECTS.map(x => `<button class="sub" data-mix="${x.id}">${x.name}から10問</button>`).join('')}`;
+}
+
+/* ── 単元の解説 ── */
+function unit(id) {
+  const u = U[id], n = done(u.ids);
+  const start = `<button class="go" data-unit="${id}">${n === 8 ? 'もう一度8問に挑戦' : '8問に挑戦'}</button>`;
+  app.innerHTML = `<button class="crumb" data-go="home">← ホームへ</button><h1>${u.name}</h1><p>${u.lead}</p><p class="small">${SUBJECTS.find(s => s.id === u.sub).name}・${n}/8問クリア</p>${start}
+  <div class="fig">${u.fig}</div>
+  ${u.pts.map(p => `<div class="pt"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}
+  <h2>式とまとめ</h2>${u.fx.map(f => `<div class="fx"><b>${f[0]}</b>${f[1]}</div>`).join('')}
+  <div class="note"><h3>暮らしの中では</h3><p>${u.life}</p></div>
+  ${u.now ? `<div class="note"><h3>昔の教科書と変わったところ</h3><p>${u.now}</p></div>` : ''}${start}`;
+}
+
+/* ── 問題 ── */
+function begin(ids, title, unitId) {
+  sess = { ids, title, unit: unitId || '', i: 0, res: [], ord: ids.map(() => shuffle([0, 1, 2, 3])), hint: 0, ans: null };
+  keep(SKEY, sess); combo = 0;
+  if (location.hash === '#quiz') render(); else location.hash = 'quiz';
+}
+// まだ正解していない問題を優先し、科目が偏らないように選ぶ
+function mix(sub) {
+  const subs = sub === 'all' ? ['b', 'p', 'c'] : [sub];
+  const score = i => ok(i) ? 2 + Math.min(st.q[i].t / 1e13, 1) : wrong(i) ? .4 : 1;
+  const lists = subs.map(s => shuffle(subIds(s)).sort((a, b) => score(a) - score(b)));
+  // 同じ間違いばかりにならないよう、未挑戦があれば復習は最大3問まで
+  const out = []; let w = 0;
+  for (let k = 0; out.length < 10 && k < 400; k++) {
+    const l = lists[k % lists.length]; if (!l.length) continue;
+    let j = 0; if (wrong(l[0]) && w >= 3) { j = l.findIndex(i => !wrong(i) && !ok(i)); if (j < 0) j = 0; }
+    const id = l.splice(j, 1)[0]; if (wrong(id)) w++; out.push(id);
+  }
+  begin(shuffle(out), sub === 'all' ? 'きょうの10問' : SUBJECTS.find(s => s.id === sub).name + 'から10問');
+}
+const dead = () => sess.hint > 1 ? sess.ord[sess.i].filter(o => o).slice(0, 2) : []; // 2択にしたとき消す誤答
+
+function quiz() {
+  if (!sess) { location.hash = 'home'; return; }
+  if (sess.i >= sess.ids.length) return finish();
+  const q = Q[sess.ids[sess.i]], ord = sess.ord[sess.i], a = sess.ans, off = dead();
+  app.innerHTML = `<div class="qh"><button class="crumb" data-go="home">中断する</button><span class="small">${sess.title}　${sess.i + 1}/${sess.ids.length}</span></div>
+  <div class="bar"><i style="width:${(sess.i + (a === null ? 0 : 1)) / sess.ids.length * 100}%"></i></div>
+  <p class="small" style="margin-top:14px">${q.u.name}・${q.lv === 1 ? '中学レベル' : '高校レベル'}</p>
+  <div class="q">${q.t}</div>
+  <div>${ord.map(o => `<button class="op${a !== null ? (o === 0 ? ' ok' : o === a ? ' ng' : '') : off.includes(o) ? ' off' : ''}" data-op="${o}" ${a !== null || off.includes(o) ? 'disabled' : ''}><span>${q.ops[o]}</span><span>${a === null ? '' : o === 0 ? '○ 正解' : o === a ? '× 選択' : ''}</span></button>`).join('')}</div>
+  ${sess.hint ? `<div class="hint"><b>ヒント</b>　${q.hint}</div>` : ''}
+  ${a === null ? `<div class="two"><button class="sub" data-hint="1" ${sess.hint > 1 ? 'disabled style="opacity:.4"' : ''}>${sess.hint ? '2択にしぼる' : 'ヒントを見る'}</button><button class="sub" data-op="9">わからない</button></div>` : ''}
+  <div id="res" aria-live="polite"></div>`;
+  if (a !== null) result(q);
+}
+function answer(o) {
+  if (!sess || sess.ans !== null) return;
+  const id = sess.ids[sess.i], p = st.q[id], good = o === 0;
+  combo = good ? combo + 1 : 0; st.best = Math.max(st.best, combo);
+  sess.ans = o; sess.res.push(good ? (sess.hint ? 2 : 1) : 0);
+  const say = good ? [STREAK[combo] || pick(PRAISE), p && !p.ok ? pick(AGAIN) : sess.hint ? pick(PRAISEH) : pick(p ? PRAISE1.slice(1) : PRAISE1)]
+    : o === 9 ? ['正直でよろしい！', '「わからない」と気づくのが学びの第一歩。復習に入れておきました。'] : pick(CHEER);
+  sess.say = say;
+  st.q[id] = { n: (p ? p.n : 0) + 1, k: (p ? p.k : 0) + (good ? 1 : 0), ok: good ? 1 : 0, h: good && sess.hint ? 1 : 0, t: Date.now() };
+  st.d[day()] = (st.d[day()] || 0) + 1;
+  save(); keep(SKEY, sess);
+  if (good && STREAK[combo]) confetti(30); else if (good) confetti(10);
+  quiz();
+  $('#res').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+}
+function result(q) {
+  const good = sess.ans === 0, last = sess.i === sess.ids.length - 1;
+  $('#res').innerHTML = `<div class="res ${good ? 'good' : 'bad'}"><div class="big">${sess.say[0]}</div><p>${sess.say[1]}</p>${good ? '' : `<p><b>正解：${q.ops[0]}</b></p>`}<p><b>解説</b>　${q.exp}</p>
+  <button class="go" data-next="1">${last ? '結果を見る' : '次の問題へ'}</button></div>`;
+}
+function finish() {
+  const { res, ids, title, unit: uid } = sess, good = res.filter(Boolean).length, all = ids.length, r = good / all, full = uid && done(U[uid].ids) === 8, self = res.filter(x => x === 1).length;
+  const miss = ids.filter((id, i) => !res[i]), n = done(ALL), nx = RANKS.find(x => x[0] > n);
+  app.innerHTML = `<div class="score"><p>${title}</p><div class="n">${good}<span style="font-size:34px"> / ${all}</span></div>
+  <h1>${r === 1 ? '全問正解！おみごとです！' : r >= .8 ? 'すばらしい出来です！' : r >= .5 ? 'よく思い出せました！' : '最後までやり切りました！'}</h1>
+  <p>${r === 1 ? '理科室に拍手が響いています。' : r >= .8 ? 'あと少しで満点。間違えた問題だけ見直せば完璧です。' : r >= .5 ? '半分以上が、ちゃんと記憶に残っていました。' : 'いま間違えたところが、これから伸びるところです。'}</p>
+  <p>自力で正解 ${self}問・ヒントで正解 ${good - self}問</p>${full ? `<p class="big" style="font-size:20px;color:var(--hot)">「${U[uid].name}」を達成しました！</p>` : ''}
+  <p class="small">${nx ? `いまの称号は「${rank(n)[1]}」。「${nx[1]}」まであと${nx[0] - n}問です。` : '全問クリア。理科室の館長に就任です！'}</p></div>
+  ${miss.length ? `<button class="go" data-ids="${miss.join()}">間違えた${miss.length}問にもう一度</button>` : ''}
+  ${uid ? `<button class="sub" data-go="unit-${uid}">解説を読み直す</button>` : ''}<button class="${miss.length ? 'sub' : 'go'}" data-mix="all">次の10問へ</button><button class="sub" data-go="home">ホームへ</button>`;
+  if (r >= .8 || full) confetti(r === 1 ? 70 : 40);
+  sess = null; keep(SKEY, null);
+}
+
+/* ── 法則図鑑・復習・記録 ── */
+let lf = 'all';
+function laws() {
+  const l = LAWS.filter(x => lf === 'all' || U[x[3]].sub === lf);
+  app.innerHTML = `<h1 style="padding-top:24px">法則図鑑</h1><p>名前は覚えていますか。教科書でおなじみの法則・原理を${LAWS.length}個集めました。</p>
+  <div class="chips">${[{ id: 'all', name: 'すべて' }, ...SUBJECTS].map(s => `<button data-lf="${s.id}" aria-pressed="${lf === s.id}">${s.name}</button>`).join('')}</div>
+  ${l.map(x => `<div class="law"><h3>${x[0]}</h3><b>${x[1]}</b>${x[2]}<br><button data-go="unit-${x[3]}">「${U[x[3]].name}」の解説へ →</button></div>`).join('')}`;
+}
+function review() {
+  const w = ALL.filter(wrong).sort((a, b) => st.q[a].t - st.q[b].t), h = ALL.filter(hinted);
+  const list = (t, a) => a.length ? `<h2>${t}（${a.length}問）</h2><button class="go" data-ids="${a.slice(0, 10).join()}">${a.length > 10 ? '古い順に10問解く' : 'まとめて解く'}</button>${a.map(i => `<details><summary>${Q[i].t}</summary><p><b>答え：${Q[i].ops[0]}</b></p><p>${Q[i].exp}</p></details>`).join('')}` : '';
+  app.innerHTML = `<h1 style="padding-top:24px">復習</h1>${w.length || h.length ? '<p>問題をタップすると答えと解説が開きます。正解するとこの一覧から卒業します。</p>' : `<p>${Object.keys(st.q).length ? '復習する問題はありません。すべて自力で解けています！' : 'まだ問題を解いていません。間違えた問題やヒントを使った問題が、ここに集まります。'}</p><button class="go" data-mix="all">きょうの10問をはじめる</button>`}${list('間違えた問題', w)}${list('ヒントを使って正解した問題', h)}`;
+}
+let ask = false;
+const URL_ = 'https://masakazu1968-star.github.io/kanken/rika/', QR = '<svg role="img" aria-label="アプリの住所のQRコード" viewBox="0 0 39 39" class="segno"><path fill="#fff" d="M0 0h39v39h-39z"/><path class="qrline" stroke="#14213d" d="M3 3.5h7m1 0h1m3 0h1m3 0h1m2 0h2m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m2 0h1m2 0h1m5 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h6m3 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m2 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h3m5 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m6 0h1m1 0h3m4 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h2m1 0h6m2 0h1m-23 1h1m1 0h2m1 0h3m3 0h2m1 0h2m1 0h2m2 0h1m4 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m2 0h1m7 0h2m1 0h2m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m-31 1h1m2 0h2m3 0h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h3m1 0h2m-32 1h1m1 0h1m4 0h1m2 0h1m4 0h2m1 0h1m5 0h3m1 0h1m1 0h2m-30 1h1m1 0h2m2 0h4m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h2m-33 1h1m2 0h2m2 0h3m4 0h1m2 0h1m2 0h2m2 0h1m2 0h1m1 0h3m-31 1h2m3 0h1m1 0h2m1 0h1m1 0h1m4 0h5m1 0h1m1 0h4m-30 1h2m5 0h1m1 0h1m1 0h5m2 0h1m2 0h1m1 0h1m1 0h3m1 0h2m-27 1h3m4 0h1m1 0h1m4 0h1m2 0h2m2 0h2m1 0h3m-31 1h1m2 0h3m2 0h2m1 0h2m1 0h2m7 0h4m1 0h2m1 0h2m-32 1h2m1 0h4m2 0h1m3 0h3m1 0h1m2 0h1m4 0h3m1 0h1m-24 1h2m1 0h2m1 0h1m1 0h5m2 0h1m2 0h1m2 0h1m-29 1h1m1 0h1m1 0h3m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m6 0h3m-32 1h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m3 0h2m1 0h2m1 0h1m2 0h1m2 0h1m-31 1h1m3 0h1m4 0h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h3m-32 1h4m2 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h2m6 0h1m-32 1h1m1 0h2m1 0h3m3 0h1m5 0h1m1 0h2m2 0h6m-21 1h1m1 0h2m3 0h2m1 0h5m1 0h1m3 0h2m-30 1h7m1 0h4m2 0h1m1 0h6m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h5m1 0h1m1 0h3m2 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h6m2 0h6m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h2m3 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h5m2 0h1m2 0h1m1 0h2m1 0h1m-30 1h1m5 0h1m4 0h1m2 0h1m2 0h1m2 0h1m1 0h7m3 0h1m-33 1h7m1 0h4m4 0h2m1 0h5m4 0h1m1 0h1"/></svg>';
+function record() {
+  const n = done(ALL), rk = rank(n), nx = RANKS.find(x => x[0] > n), v = Object.values(st.q), tot = v.reduce((s, x) => s + x.n, 0), k = v.reduce((s, x) => s + x.k, 0);
+  const rate = u => { const a = u.ids.map(i => st.q[i]).filter(Boolean), t = a.reduce((s, x) => s + x.n, 0); return { u, c: a.length, r: t ? a.reduce((s, x) => s + x.k, 0) / t : 0 }; };
+  const rs = UNITS.map(rate).filter(x => x.c >= 3).sort((a, b) => b.r - a.r), hi = rs.filter(x => x.r >= .7).slice(0, 3), lo = rs.filter(x => x.r < .7).slice(-2).reverse();
+  const wd = '日月火水木金土', days = [...Array(14)].map((_, i) => { const o = i - 13, c = st.d[day(o)], d = new Date(); d.setDate(d.getDate() + o); return `<div class="${c ? 'on' : ''}"><b>${c || ''}</b>${d.getMonth() + 1}/${d.getDate()}<br>${wd[d.getDay()]}</div>`; }).join('');
+  app.innerHTML = `<h1 style="padding-top:24px">学習の記録</h1><div class="rank">いまの称号<div class="big">${rk[1]}</div><div class="bar"><i style="width:${n / 120 * 100}%"></i></div>${n}/120問クリア${nx ? `・「${nx[1]}」まであと${nx[0] - n}問` : ''}</div>
+  <h2>スタンプ帳</h2><p class="small">数字はその日に解いた問題数です。</p><div class="days">${days}</div>
+  <h2>できていること</h2><p>${tot ? `これまでに${tot}問に答え、正解は${k}問（正答率${Math.round(k / tot * 100)}％）。最高${st.best}問連続で正解しています。` : '問題を解くと、ここに成果がたまっていきます。'}</p>${hi.length ? `<p>得意な単元：<b>${hi.map(x => x.u.name).join('、')}</b></p>` : ''}${lo.length ? `<p>次に伸ばせる単元：<b>${lo.map(x => x.u.name).join('、')}</b></p>` : ''}
+  <h2>単元ごとの進み具合</h2>${UNITS.map(u => `<div class="row"><span>${u.name}</span><div class="bar"><i style="width:${done(u.ids) / 8 * 100}%;background:var(--${u.sub})"></i></div><span>${done(u.ids)}/8</span></div>`).join('')}
+  <h2>友だちや家族にすすめる</h2><p>このQRコードを相手のiPhoneのカメラで読み取ると、アプリが開きます。</p><div class="qr">${QR}</div><button class="sub" data-share="1">アプリの住所を送る</button><p class="small" id="shared" style="overflow-wrap:anywhere">${URL_}</p>
+  <h2>保存について</h2><p class="small" id="saved">${savedText()}</p><p class="small" id="off">${offText()}</p>
+  ${ask ? `<p>記録をすべて消します。元に戻せません。</p><div class="two"><button class="sub" data-reset="yes">すべて消す</button><button class="sub" data-reset="no">やめる</button></div>` : '<button class="sub" data-reset="ask">記録を消して最初から</button>'}`;
+}
+
+async function share() {
+  try {
+    if (navigator.share) await navigator.share({ title: '理科室ドリル', text: '中学・高校の理科を学び直すドリルです。Safariで開いて「ホーム画面に追加」してください。', url: URL_ });
+    else { await navigator.clipboard.writeText(URL_); $('#shared').textContent = '住所をコピーしました：' + URL_; }
+  } catch {}
+}
+
+/* ── 画面の切り替え ── */
+function render() {
+  const h = location.hash.slice(1) || 'home'; topEl.innerHTML = '';
+  if (h !== 'record') ask = false;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (h.startsWith('unit-') && U[h.slice(5)]) unit(h.slice(5));
+  else ({ laws, review, record, quiz }[h] || home)();
+}
+const show = () => { render(); scrollTo(0, 0); };
+addEventListener('hashchange', show);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go) location.hash = d.go;
+  else if (d.mix) { mix(d.mix); scrollTo(0, 0); }
+  else if (d.unit) begin(shuffleByLevel(U[d.unit].ids), U[d.unit].name, d.unit);
+  else if (d.ids) { begin(shuffle(d.ids.split(',')), '復習'); scrollTo(0, 0); }
+  else if (d.op) answer(+d.op);
+  else if (d.hint) { sess.hint++; keep(SKEY, sess); quiz(); }
+  else if (d.next) { sess.i++; sess.ans = null; sess.hint = 0; keep(SKEY, sess); quiz(); scrollTo(0, 0); }
+  else if (d.share) share();
+  else if (d.lf) { lf = d.lf; laws(); }
+  else if (d.reset) { if (d.reset === 'yes') { st = { q: {}, d: {}, r: Date.now(), best: 0 }; sess = null; keep(SKEY, null); save(); } ask = d.reset === 'ask'; record(); }
+});
+// 中学 → 高校の順に、それぞれの中で並べ替える
+function shuffleByLevel(ids) { return [...shuffle(ids.filter(i => Q[i].lv === 1)), ...shuffle(ids.filter(i => Q[i].lv === 2))]; }
+render();
+}
+</script>
+</body>
+</html>
