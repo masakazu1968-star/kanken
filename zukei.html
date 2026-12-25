@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おりがみ図形パズル</title>
+<meta name="apple-mobile-web-app-title" content="図形パズル">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf33,#2b1a3f);--ink:light-dark(#26202e,#fbf3e6);--paper:light-dark(#fff,#3a2653);--line:light-dark(#26202e,#fbf3e6);--soft:light-dark(#fff3c4,#49336a);--mut:light-dark(#5f5568,#cdbfdd);--hot:light-dark(#d81b57,#ff7fa6);--blue:light-dark(#1f50cf,#8fb4ff);--tint:light-dark(#ffe58a,#6a4f8f);--btn:light-dark(#26202e,#ffcf33);--btnt:light-dark(#fff,#26202e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding:16px}
+h1,h2,h3,p{margin:0}h1{font-weight:900;font-size:clamp(32px,5.4vw,52px);line-height:1.1}
+button{font:inherit;font-weight:700;line-height:1.3;color:inherit;background:var(--paper);border:0;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.go{background:var(--btn);color:var(--btnt)}.go:disabled{opacity:.4;cursor:default}
+svg{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home" class="in">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:12px 28px}
+.hero .big{max-width:430px;width:100%;margin:auto}
+.hero p{margin:10px 0 18px;max-width:30em}
+.next{font-size:19px;padding:14px 22px;text-align:left;display:block;width:100%;max-width:400px}.next small{display:block;font-size:14px;font-weight:500}
+.stat{display:flex;flex-wrap:wrap;gap:6px 26px;margin:20px 0 0;padding:0}.stat div{font-size:14px}.stat b{font-size:30px;font-weight:900;line-height:1.1;margin-right:3px}
+.bar{height:14px;border-radius:9px;background:var(--paper);overflow:hidden;margin-top:14px;max-width:400px}.bar i{display:block;height:100%;background:var(--hot);border-radius:9px;transition:width .6s}
+#zoo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.card{background:var(--paper);border-radius:20px;padding:14px;display:grid;grid-template-columns:32% minmax(0,1fr);gap:4px 14px;align-items:center}
+.card h2{font-size:18px;line-height:1.3;font-weight:900}.card small{font-size:13px;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.nums button{background:var(--soft);padding:3px 0;min-height:48px;line-height:1.15}.nums i{display:block;font-style:normal;font-size:13px;height:15px;color:var(--mut)}
+.nums .ok{background:var(--c);color:#26202e}.nums .ok i{color:#26202e}.nums .now{outline:3px solid var(--hot)}
+.foot{margin-top:26px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.foot button{font-size:14px;background:transparent;text-decoration:underline}
+@media(max-width:620px){.card{grid-template-columns:96px minmax(0,1fr);padding:12px;gap:10px}.nums button{border-radius:9px}.nums i{font-size:13px;letter-spacing:-.18em}.hero{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:0}.hero .big{max-width:250px;grid-row:1}}
+</style>
+<section class="hero"><div>
+<h1>おりがみ図形パズル</h1>
+<p>1問とくと、折り紙が1枚。10問で動物が1ぴき完成します。補助線を引いて、100問のひみつを見つけよう。</p>
+<button class="go next" id="next"></button>
+<div class="bar"><i id="bar"></i></div>
+<div class="stat" id="stat"></div>
+</div><div class="big" id="big"></div></section>
+<section id="zoo"></section>
+<div class="foot"><span id="sync">進みぐあいは、この端末に自動で保存されます。</span><button id="reset">最初からやり直す</button></div>
+</main>
+
+<main id="play" class="in" hidden>
+<style>
+.top{display:flex;gap:10px;align-items:center;margin-bottom:12px}.top b{flex:1;font-weight:900;line-height:1.25}.top small{display:block;font-weight:500;font-size:14px}
+.pips{display:flex;gap:4px;margin-bottom:12px}.pips i{flex:1;height:8px;border-radius:5px;background:var(--paper)}.pips .ok{background:var(--hot)}.pips .now{box-shadow:0 0 0 2px var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.pane{background:var(--paper);border-radius:20px;padding:14px}
+#q{font-size:18px;font-weight:700;line-height:1.6;margin-bottom:12px}
+#board{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;border-radius:12px}
+#board text{font-family:inherit;font-weight:700;fill:var(--line)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.tools button{background:var(--soft);font-size:14px;padding:6px 2px}.tools [aria-pressed=true]{background:var(--hot);color:light-dark(#fff,#26202e)}
+#tip{font-size:14px;min-height:46px;margin-top:8px;color:var(--mut);line-height:1.6}#tip.hit{color:var(--hot);font-weight:700}
+#say{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}#say p{background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:700}
+#val{font-size:30px;font-weight:900;min-height:56px;display:flex;justify-content:flex-end;align-items:baseline;gap:6px;border-bottom:3px solid var(--ink);margin-bottom:10px;padding:0 6px}#val small{font-size:17px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}.keys button{background:var(--soft);font-size:21px;min-height:50px}
+.opts{display:grid;gap:8px;margin-bottom:10px}.opts button{background:var(--soft);text-align:left;padding:11px 14px}.opts [aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#26202e)}.opts .bad{outline:3px solid var(--hot)}
+.opts.row{display:flex;flex-wrap:wrap}
+#pf{line-height:2.25;margin-bottom:10px;white-space:pre-wrap;font-size:15.5px}#pf button{padding:2px 10px;min-height:34px;background:var(--soft);border-bottom:2px solid var(--ink);border-radius:8px 8px 0 0;font-size:15px;line-height:1.35;vertical-align:baseline}#pf .sel{background:var(--blue);color:light-dark(#fff,#26202e)}#pf .bad{background:var(--hot);color:light-dark(#fff,#26202e)}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}.act .go{font-size:18px;min-height:52px}#hint{background:var(--soft)}
+#hints{display:grid;gap:8px;margin-top:10px}#hints p{border:2px dashed var(--blue);border-radius:12px;padding:8px 12px;font-size:15px}
+#res{text-align:center}#res .pet{max-width:200px;margin:auto}#res .pr{font-size:25px;font-weight:900;line-height:1.35}#res .st{font-size:38px;line-height:1.2;color:var(--hot)}#res .ex{text-align:left;white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0}#res .sub{font-size:15px}#res .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#res .row button:not(.go){background:var(--soft)}
+.new{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(0) rotate(-60deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:12px}.pane{padding:12px}#q{font-size:17px}}
+</style>
+<div class="top"><button id="back">もどる</button><b id="ttl"></b><button id="snd"></button></div>
+<div class="pips" id="pips"></div>
+<div class="duo">
+<section class="pane"><p id="q"></p><svg id="board" role="img" aria-label="問題の図"></svg>
+<div class="tools"><button id="tl">線を引く</button><button id="tp">ペン</button><button id="un">1つ戻す</button><button id="cl">線を消す</button></div><p id="tip"></p></section>
+<section class="pane" id="side"><div id="say"><div id="pet"></div><p id="msg" aria-live="polite"></p></div><div id="ans"></div><div class="act"><button id="hint">ヒント</button><button class="go" id="ok">こたえる</button></div><div id="hints"></div></section>
+<section class="pane" id="res" hidden></section>
+</div></main>
+<canvas id="fx"></canvas>
+<script>
+// 図形パズル 100問。座標は cm 単位（y は上向き）。ang/len/eq/par の値は座標と一致させてある。
+// type: num(数字) choice(先頭が正解) fill({正解|誤|誤}) order([組,文]) draw(target を引く)
+const G = (() => {
+  const R = Math.PI / 180;
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+  const pol = (o, r, d) => [o[0] + r * Math.cos(d * R), o[1] + r * Math.sin(d * R)];
+  const mid = (a, b, t = .5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const X = (a, b, c, d) => {
+    const u = sub(b, a), v = sub(d, c), k = u[0] * v[1] - u[1] * v[0];
+    if (Math.abs(k) < 1e-9) return null;
+    const w = sub(c, a), t = (w[0] * v[1] - w[1] * v[0]) / k;
+    return [a[0] + u[0] * t, a[1] + u[1] * t];
+  };
+  const foot = (p, a, b) => { const u = sub(b, a), w = sub(p, a), t = (u[0] * w[0] + u[1] * w[1]) / (u[0] ** 2 + u[1] ** 2); return mid(a, b, t); };
+  const refl = (p, a, b) => { const f = foot(p, a, b); return [2 * f[0] - p[0], 2 * f[1] - p[1]]; };
+  const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const ang = (a, o, b) => { const u = sub(a, o), v = sub(b, o); return Math.abs(Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1])) / R; };
+  const area = (...p) => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - a[1] * b[0]; }, 0)) / 2;
+  // 底辺 a と両端の角から頂点 A
+  const asa = (a, b, c) => X([0, 0], pol([0, 0], 1, b), [a, 0], pol([a, 0], 1, 180 - c));
+  // 3辺 BC=a CA=b AB=c から頂点 A
+  const sss = (a, b, c) => { const x = (a * a + c * c - b * b) / (2 * a); return [x, Math.sqrt(c * c - x * x)]; };
+  const reg = (n, r, s = 90) => Array.from({ length: n }, (_, i) => pol([0, 0], r, s + 360 / n * i));
+  return { R, add, sub, pol, mid, X, foot, refl, len, ang, area, asa, sss, reg };
+})();
+
+const WORLDS = [
+  { t: '角のきほん', g: '小4〜5', a: 'さかな' },
+  { t: '多角形の角', g: '小5〜中2', a: 'ねこ' },
+  { t: '平行線と角', g: '中2', a: 'ちょう' },
+  { t: '面積パズル', g: '小4〜6', a: 'うさぎ' },
+  { t: '円とおうぎ形', g: '小5〜6', a: 'かめ' },
+  { t: '補助線チャレンジ', g: '小5〜中2', a: 'きつね' },
+  { t: '合同の証明', g: '中2', a: 'ペンギン' },
+  { t: '平行と四角形の証明', g: '中2', a: 'くじら' },
+  { t: '相似', g: '中3', a: 'つる' },
+  { t: '名人への道', g: '中3', a: 'ライオン' },
+];
+
+const PROBLEMS = (() => {
+  const { pol, mid, X, foot, refl, len, ang, area, asa, sss, reg } = G, O = [0, 0];
+  const W = [];
+
+  /* ───── 1 角のきほん ───── */
+  W.push([
+    { t: 'まっすぐな線の上', q: 'A、O、B は一直線にならんでいます。角 x は何度？', p: { O, A: pol(O, 5, 180), B: pol(O, 5, 0), C: pol(O, 4.5, 130) }, d: 'AB OC', ang: 'AOC=50 COB=x', ans: 130, u: '°', v: p => ang(p.C, p.O, p.B),
+      h: ['一直線の角は 180° です。', '180° から 50° をひいてみましょう。'], e: '一直線は 180°。\n180 − 50 = 130°' },
+    { t: 'バッテンの角', q: '2本の直線が交わっています。角 x は何度？', p: { O, A: pol(O, 5, 0), B: pol(O, 5, 180), C: pol(O, 4, 65), D: pol(O, 4, 245) }, d: 'AB CD', ang: 'AOC=65 BOD=x', ans: 65, u: '°', v: p => ang(p.B, p.O, p.D),
+      h: ['向かい合った角どうしを見くらべましょう。', '向かい合う角（対頂角）は等しくなります。'], e: '向かい合う角を「対頂角」といい、いつも等しくなります。\nx = 65°' },
+    { t: '直角を分ける', q: '角 AOB は直角です。角 x は何度？', p: { O, A: pol(O, 5, 0), B: pol(O, 5, 90), C: pol(O, 5, 35) }, d: 'OA OB OC', ang: 'AOC=35 BOC=x', ans: 55, u: '°', v: p => ang(p.B, p.O, p.C),
+      h: ['直角は 90° です。'], e: '直角は 90°。\n90 − 35 = 55°' },
+    { t: '三角定規を合わせて', q: '1組の三角定規をぴったりくっつけました。角 AOC は何度？', p: { O, B: pol(O, 6, 30), A: pol(O, 6 * Math.cos(45 * G.R), 75), C: pol(O, 6 * Math.cos(30 * G.R), 0) }, d: 'OA AB OB BC OC', ang: 'OAB=90 OCB=90 OBA=45 OBC=60', fill: 'OAB OBC', ans: 75, u: '°', v: p => ang(p.A, p.O, p.C),
+      h: ['三角定規の角は「45°・45°・90°」と「30°・60°・90°」です。', '角 AOB は 45°、角 BOC は 30° です。'], e: '角 AOB = 45°、角 BOC = 30°。\n45 + 30 = 75°' },
+    { t: '4時ぴったり', q: '時計が4時をさしています。長い針と短い針の間の小さいほうの角は何度？', p: { O, a: pol(O, 4, 90), b: pol(O, 2.8, -30) }, d: 'Oa Ob', bold: 'Oa Ob', circ: [['O', 5]], txt: Array.from({ length: 12 }, (_, i) => [String(i + 1), pol(O, 4.4, 60 - 30 * i)]), ang: 'aOb=x', nm: { O: '' }, ans: 120, u: '°', v: p => ang(p.a, p.O, p.b),
+      h: ['時計ひとまわりは 360°。数字は 12 個あります。', '数字1つ分は 360 ÷ 12 = 30° です。'], e: '数字1つ分は 30°。12 から 4 までは4つ分。\n30 × 4 = 120°' },
+    { t: '三角形の3つの角', q: '角 x は何度？', p: { B: O, C: [7, 0], A: asa(7, 60, 70) }, d: 'AB BC CA', ang: 'ABC=60 ACB=70 BAC=x', ans: 50, u: '°', v: p => ang(p.B, p.A, p.C),
+      h: ['三角形の3つの角をたすと 180° です。'], e: '180 − (60 + 70) = 50°' },
+    { t: '二等辺三角形のてっぺん', q: 'AB = AC の二等辺三角形です。角 x は何度？', p: { B: O, C: [6, 0], A: asa(6, 65, 65) }, d: 'AB BC CA', eq: 'AB=AC', ang: 'ABC=65 BAC=x', ans: 50, u: '°', v: p => ang(p.B, p.A, p.C),
+      h: ['二等辺三角形では、下の2つの角が等しくなります。', '角 C も 65° です。'], e: '角 C も 65°。\n180 − 65 × 2 = 50°' },
+    { t: '二等辺三角形の足もと', q: 'AB = AC の二等辺三角形です。角 x は何度？', p: { B: O, C: [5, 0], A: asa(5, 70, 70) }, d: 'AB BC CA', eq: 'AB=AC', ang: 'BAC=40 ABC=x', ans: 70, u: '°', v: p => ang(p.A, p.B, p.C),
+      h: ['まず、下の2つの角の合計を出しましょう。', '180 − 40 = 140°。これを2等分します。'], e: '下の2つの角は等しいので\n(180 − 40) ÷ 2 = 70°' },
+    { t: '外にはみ出した角', q: '辺 BC をのばしました。角 x は何度？', p: { B: O, C: [6, 0], D: [9.5, 0], A: asa(6, 60, 65) }, d: 'AB BD CA', ang: 'BAC=55 ABC=60 ACD=x', ans: 115, u: '°', v: p => ang(p.A, p.C, p.D),
+      h: ['まず三角形の残りの角を求めてみましょう。', '外の角は、となりにない2つの内側の角の和と等しくなります。'], e: '三角形の外角は、となりにない2つの内角の和。\n55 + 60 = 115°' },
+    { t: '四角形の4つの角', q: '角 x は何度？', p: (() => { const A = O, B = [6, 0], D = pol(A, 5, 80); return { A, B, D, C: X(D, pol(D, 1, -25), B, pol(B, 1, 85)) }; })(), d: 'AB BC CD DA', ang: 'DAB=80 ABC=95 BCD=110 ADC=x', ans: 75, u: '°', v: p => ang(p.A, p.D, p.C), keys: ['AC', 'BD'], keyAny: 1,
+      h: ['対角線を1本引くと、三角形が2つできます。', '四角形の4つの角をたすと 180 × 2 = 360° です。'], e: '対角線で三角形2つに分かれるので、角の和は 360°。\n360 − (80 + 95 + 110) = 75°' },
+  ]);
+
+  /* ───── 2 多角形の角 ───── */
+  const R5 = reg(5, 4), R6 = reg(6, 4, 120), R8 = reg(8, 4, 112.5);
+  const named = (a, s = 'ABCDEFGH') => Object.fromEntries(a.map((q, i) => [s[i], q]));
+  W.push([
+    { t: '五角形の角ぜんぶ', q: '五角形の5つの内角をぜんぶたすと何度？', p: { A: [2.5, 6], B: [-.6, 3.8], C: [.4, 0], D: [5.2, -.4], E: [6.3, 3.4] }, d: 'AB BC CD DE EA', fill: 'ABCDE', ans: 540, u: '°', v: p => ang(p.E, p.A, p.B) + ang(p.A, p.B, p.C) + ang(p.B, p.C, p.D) + ang(p.C, p.D, p.E) + ang(p.D, p.E, p.A), keys: ['AC', 'AD'],
+      h: ['1つの頂点から対角線を引いて、三角形に分けましょう。', '五角形は三角形3つに分けられます。'], e: 'A から対角線を2本引くと三角形が3つ。\n180 × 3 = 540°' },
+    { t: 'ハチの巣の角', q: '正六角形の1つの内角 x は何度？', p: named(R6), d: 'AB BC CD DE EF FA', fill: 'ABCDEF', ang: 'BCD=x', ans: 120, u: '°', v: p => ang(p.B, p.C, p.D), keys: ['AC', 'AD', 'AE'],
+      h: ['六角形は三角形4つに分けられます。', '内角の和は 180 × 4 = 720° です。'], e: '内角の和は 180 × 4 = 720°。\n720 ÷ 6 = 120°' },
+    { t: '正八角形の外角', q: '正八角形の1つの外角 x は何度？', p: (() => { const p = named(R8); return { ...p, k: mid(p.D, p.E, 2.1) }; })(), d: 'AB BC CD Dk EF FG GH HA', fill: 'ABCDEFGH', ang: 'kEF=x', ans: 45, u: '°', v: p => ang(p.k, p.E, p.F),
+      h: ['どんな多角形でも、外角をぜんぶたすと 360° です。'], e: '外角の和は何角形でも 360°。\n360 ÷ 8 = 45°' },
+    { t: '平行四辺形のとなりの角', q: '平行四辺形 ABCD で、角 x は何度？', p: { B: O, C: [7, 0], A: pol(O, 4, 70), D: G.add(pol(O, 4, 70), [7, 0]) }, d: 'AB BC CD DA', par: 'AD=BC AB=DC', ang: 'BAD=110 ABC=x', ans: 70, u: '°', v: p => ang(p.A, p.B, p.C),
+      h: ['平行四辺形のとなり合う角をたすと 180° です。'], e: 'となり合う角の和は 180°。\n180 − 110 = 70°' },
+    { t: 'ひし形と対角線', q: 'ひし形 ABCD に対角線 AC を引きました。角 x は何度？', p: (() => { const a = 5 * Math.cos(35 * G.R), b = 5 * Math.sin(35 * G.R); return { A: [-a, 0], C: [a, 0], B: [0, -b], D: [0, b] }; })(), d: 'AB BC CD DA AC', eq: 'AB=BC=CD=DA', ang: 'BAC=35 ABC=x', ans: 110, u: '°', v: p => ang(p.A, p.B, p.C),
+      h: ['ひし形は4つの辺が等しいので、三角形 ABC は二等辺三角形です。', '角 ACB も 35° です。'], e: 'BA = BC なので角 ACB も 35°。\n180 − 35 × 2 = 110°' },
+    { t: '正五角形の中の三角形', q: '正五角形に対角線を2本引きました。角 x は何度？', p: named(R5), d: 'AB BC CD DE EA AC AD', ang: 'CAD=x', ans: 36, u: '°', v: p => ang(p.C, p.A, p.D),
+      h: ['正五角形の1つの内角は 540 ÷ 5 = 108° です。', '三角形 ABC は二等辺三角形なので、角 BAC = (180 − 108) ÷ 2 = 36° です。'], e: '角 BAE = 108°、角 BAC = 角 EAD = 36°。\n108 − 36 × 2 = 36°' },
+    { t: '正方形の外の正三角形', q: '正方形 ABCD の外側に正三角形 BEC をくっつけました。角 x は何度？', p: { A: [0, 4], B: O, C: [4, 0], D: [4, 4], E: [2, -4 * Math.sin(60 * G.R)] }, d: 'AB BC CD DA BE CE AE', eq: 'AB=BC=BE=CE', ang: 'BAE=x', lab: { E: 270 }, ans: 15, u: '°', v: p => ang(p.B, p.A, p.E),
+      h: ['角 ABE = 90 + 60 = 150° です。', 'BA = BE なので、三角形 ABE は二等辺三角形です。'], e: '角 ABE = 150°、BA = BE。\n(180 − 150) ÷ 2 = 15°' },
+    { t: '正方形の中の正三角形', q: '正方形 ABCD の内側に正三角形 EBC をかきました。角 x は何度？', p: { A: [0, 6], B: O, C: [6, 0], D: [6, 6], E: [3, 6 * Math.sin(60 * G.R)] }, d: 'AB BC CD DA EB EC EA', eq: 'AB=BC=EB=EC', ang: 'EBC=60 AEB=x', ans: 75, u: '°', v: p => ang(p.A, p.E, p.B),
+      h: ['角 ABE = 90 − 60 = 30° です。', 'BA = BE なので、三角形 BAE は二等辺三角形です。'], e: '角 ABE = 30°、BA = BE。\n(180 − 30) ÷ 2 = 75°' },
+    { t: '星のとんがり', q: '星形の5つの先っぽの角をぜんぶたすと何度？', p: { A: [.2, 5], B: [-4.4, 1.2], C: [-3, -4.2], D: [3.4, -3.8], E: [4.6, 1.8] }, d: 'AC AD BD BE CE', ang: 'CAD=● DBE=● ACE=● ADB=● BEC=●', free: 1, ans: 180, u: '°', v: p => ang(p.C, p.A, p.D) + ang(p.D, p.B, p.E) + ang(p.A, p.C, p.E) + ang(p.A, p.D, p.B) + ang(p.B, p.E, p.C), keys: ['CD'],
+      h: ['三角形の外角を使うと、5つの角を1つの三角形に集められます。', 'または C と D を結ぶと、角 B と角 E が三角形の足もとに移ります。'], e: 'C と D を結ぶと、角 B + 角 E = 角 ECD + 角 BDC。\n5つの角が三角形 ACD にすっぽり集まるので 180°' },
+    { t: '折り紙を折ると', q: '長方形の紙を EF で折りました。角 DEF が 65° のとき、角 x は何度？', p: (() => { const E = [4.5, 4], F = [4.5 + 4 / Math.tan(65 * G.R), 0], D = [10, 4], C = [10, 0]; return { A: [0, 4], B: O, C, D, E, F, G: refl(D, E, F), H: refl(C, E, F) }; })(), d: 'AE AB BF EF EG GH HF', dash: 'ED DC CF', fill: 'EGHF', ang: 'DEF=65 AEG=x', ans: 50, u: '°', v: p => ang(p.A, p.E, p.G),
+      h: ['折った角は、折る前の角と同じ大きさです。', '角 GEF も 65° です。'], e: '折り返した角 GEF = 65°。\n180 − 65 × 2 = 50°' },
+  ]);
+
+  /* ───── 3 平行線と角 ───── */
+  const two = (deg, h = 3) => { const F = O, E = [h / Math.tan(deg * G.R), h]; return { a: [-4.5, h], b: [5.5, h], c: [-4.5, 0], d: [5.5, 0], E, F, g: pol(E, 2.2, deg), k: pol(F, 2.2, deg + 180) }; };
+  const lm = (h, l = 'ℓ', m = 'm') => [[l, [5.9, h]], [m, [5.9, 0]]];
+  W.push([
+    { t: '同じ位置の角', q: 'ℓ // m です。角 x は何度？', p: two(62), d: 'ab cd gk', par: 'ab=cd', txt: lm(3), nm: { E: '', F: '' }, ang: 'gEb=62 EFd=x', ans: 62, u: '°', v: p => ang(p.E, p.F, p.d),
+      h: ['同じ位置にある角を「同位角」といいます。', '平行線の同位角は等しくなります。'], e: '平行線の同位角は等しいので x = 62°' },
+    { t: 'Zの形をさがせ', q: 'ℓ // m です。角 x は何度？', p: two(48), d: 'ab cd gk', par: 'ab=cd', txt: lm(3), nm: { E: '', F: '' }, ang: 'aEF=48 EFd=x', ans: 48, u: '°', v: p => ang(p.E, p.F, p.d),
+      h: ['アルファベットの Z の形を見つけましょう。', '平行線の錯角は等しくなります。'], e: 'Z の形の内側にある角が「錯角」。平行なら等しいので x = 48°' },
+    { t: 'コの字の角', q: 'ℓ // m です。角 x は何度？', p: two(70), d: 'ab cd gk', par: 'ab=cd', txt: lm(3), nm: { E: '', F: '' }, ang: 'EFd=70 bEF=x', ans: 110, u: '°', v: p => ang(p.b, p.E, p.F),
+      h: ['70° の角の同位角や錯角をさがしましょう。', '70° と x は、上の直線の上でとなり合います。'], e: '錯角 aEF に 70° が移り、x とあわせて一直線。\n180 − 70 = 110°'.replace('aEF ', '') },
+    { t: 'どれとどれが平行？', q: '3本の直線 ℓ、m、n のうち、平行なのはどれとどれ？', p: (() => { const T = pol(O, 7.6, 72), M = pol(O, 3.6, 72), L = pol(O, 6.4, 72); return { T, S: pol(O, 1.4, 252), L, M, N: O, a: pol(L, 3, 180), b: pol(L, 4.6, 0), c: pol(M, 3, 177), d: pol(M, 4.6, -3), e: pol(O, 3, 180), f: pol(O, 4.6, 0) }; })(), d: 'TS ab cd ef', nm: { T: '', S: '', L: '', M: '', N: '' }, ang: 'TLb=72 TMd=75 TNf=72', txt: [['ℓ', [6.9, 6.09]], ['m', [6.05, 3.15]], ['n', [5, 0]]], type: 'choice', opt: ['ℓ と n', 'ℓ と m', 'm と n', '平行な組はない'],
+      h: ['同位角が等しい2直線は平行です。'], e: 'ℓ と n は同位角がどちらも 72° で等しいので平行。\nm だけ 75° なので少しかたむいています。' },
+    { t: '折れ線のひみつ', q: 'ℓ // m です。角 x は何度？', p: (() => { const P = [4, 0], E = [4 - 3 / Math.tan(35 * G.R), 3], F = [4 - 2.5 / Math.tan(40 * G.R), -2.5]; return { P, E, F, a: [-2, 3], b: [6, 3], c: [-2, -2.5], d: [6, -2.5], q: [-2, 0] }; })(), d: 'ab cd EP PF', par: 'ab=cd', nm: { E: '', F: '' }, txt: [['ℓ', [6.4, 3]], ['m', [6.4, -2.5]]], ang: 'bEP=35 dFP=40 EPF=x', ans: 75, u: '°', v: p => ang(p.E, p.P, p.F), keys: ['Pq'],
+      h: ['点 P を通って ℓ に平行な補助線を引いてみましょう。', '補助線の上側と下側に、錯角が1つずつ移ります。'], e: 'P を通る平行線を引くと、錯角で 35° と 40° に分かれます。\n35 + 40 = 75°' },
+    { t: 'なぜ180°になるの？', q: 'A を通り BC に平行な直線 DE を引きました。角 x は何度？', p: (() => { const A = asa(7, 50, 65); return { B: O, C: [7, 0], A, D: G.add(A, [-4, 0]), E: G.add(A, [4, 0]) }; })(), d: 'AB BC CA DE', par: 'DE=BC', ang: 'ABC=50 CAE=65 BAC=x', ans: 65, u: '°', v: p => ang(p.B, p.A, p.C),
+      h: ['角 DAB は、角 ABC の錯角です。', 'D、A、E は一直線なので、3つの角の和は 180° です。'], e: '錯角で角 DAB = 50°。\n180 − 50 − 65 = 65°' },
+    { t: '折れ線2回', q: 'ℓ // m です。角 x は何度？', p: (() => { const E = O, P = pol(E, 5, -30), Q = pol(P, 4, 210), F = pol(Q, 5, -20); return { E, P, Q, F, a: [-2, 0], b: [7.5, 0], c: [-2, F[1]], d: [7.5, F[1]], r: [-2, P[1]], s: [7.5, Q[1]] }; })(), d: 'ab cd EP PQ QF', par: 'ab=cd', nm: { E: '', F: '' }, txt: [['ℓ', [7.9, 0]], ['m', [7.9, -6.21]]], ang: 'bEP=30 PQF=50 cFQ=20 EPQ=x', ans: 60, u: '°', v: p => ang(p.E, p.P, p.Q), keys: ['Pr', 'Qs'],
+      h: ['折れ曲がる点 P と Q に、それぞれ平行線を引きましょう。', 'Q の 50° は 20° と 30° に分かれます。その 30° が P に移ります。'], e: 'Q の 50° は 20° + 30°。その 30° が錯角で P へ。\nx = 30 + 30 = 60°' },
+    { t: '平行四辺形と二等分線', q: '平行四辺形 ABCD で、AE は角 A の二等分線です。角 x は何度？', p: { B: O, C: [7, 0], A: pol(O, 4, 70), D: G.add(pol(O, 4, 70), [7, 0]), E: [4, 0] }, d: 'AB BC CD DA AE', par: 'AD=BC', ang: 'ABC=70 AEB=x BAE=● DAE=●', ans: 55, u: '°', v: p => ang(p.A, p.E, p.B),
+      h: ['角 BAD は 180 − 70 = 110° です。', '角 AEB は角 DAE の錯角です。'], e: '角 BAD = 110°、半分は 55°。\nAD // BC の錯角なので x = 角 DAE = 55°' },
+    { t: '平行線にはさまった正三角形', q: 'ℓ // m で、三角形 ABC は正三角形です。角 x は何度？', p: (() => { const B = O, C = pol(B, 5, 22), A = pol(B, 5, 82); return { A, B, C, a: [-2.5, A[1]], b: [6.5, A[1]], c: [-2.5, 0], d: [6.5, 0], q: [-1.5, C[1]] }; })(), d: 'ab cd AB BC CA', par: 'ab=cd', eq: 'AB=BC=CA', txt: [['ℓ', [6.9, 4.95]], ['m', [6.9, 0]]], ang: 'CBd=22 bAC=x', ans: 38, u: '°', v: p => ang(p.b, p.A, p.C), keys: ['Cq'],
+      h: ['正三角形の1つの角は 60° です。', 'C を通る平行線を引くと、60° が 22° と x に分かれます。'], e: 'C を通る平行線で、角 ACB = 60° は 22° と x に分かれます。\n60 − 22 = 38°' },
+    { t: '証明：内角の和は180°', type: 'fill', q: '三角形の内角の和が 180° であることを証明します。空らんをうめましょう。', p: (() => { const A = asa(7, 55, 60); return { B: O, C: [7, 0], A, D: G.add(A, [-4, 0]), E: G.add(A, [4, 0]) }; })(), d: 'AB BC CA DE', par: 'DE=BC', ang: 'ABC=○ BCA=● DAB=○ EAC=●',
+      pf: 'A を通り BC に{平行|垂直|等しい}な直線 DE を引く。\n平行線の{錯角|同位角|対頂角}は等しいので\n∠ABC = {∠DAB|∠EAC|∠BAC} … ①\n∠BCA = {∠EAC|∠DAB|∠BAC} … ②\nD、A、E は一直線上にあるから\n∠DAB + ∠BAC + ∠EAC = {180°|90°|360°} … ③\n①②③より、三角形の内角の和は 180° である。',
+      h: ['Z の形ができるのはどの角どうし？', '○どうし、●どうしが等しい角です。'], e: '下の2つの角を、平行線の錯角で A のまわりに集めるのがポイント。3つの角が一直線にならぶので 180° です。' },
+  ]);
+
+  /* ───── 4 面積パズル ───── */
+  W.push([
+    { t: 'L字の面積', q: 'この図形の面積は何 cm²？', p: { A: [0, 6], B: O, C: [8, 0], D: [8, 3], E: [4, 3], F: [4, 6], g: [4, 0], k: [0, 3] }, d: 'AB BC CD DE EF FA', fill: 'ABCDEF', len: 'AB=6 BC=8 CD=3 AF=4', ans: 36, u: 'cm²', v: p => area(p.A, p.B, p.C, p.D, p.E, p.F), keys: ['Eg', 'Ek'], keyAny: 1,
+      h: ['補助線を1本引いて、長方形2つに分けましょう。', 'E からまっすぐ下に線を引くと、6 × 4 と 3 × 4 です。'], e: '縦に切ると 6 × 4 + 3 × 4\n= 24 + 12 = 36 cm²' },
+    { t: '三角形の面積', q: '三角形 ABC の面積は何 cm²？', p: { B: O, C: [8, 0], A: [3, 5], H: [3, 0] }, d: 'AB BC CA', dash: 'AH', fill: 'ABC', ang: 'AHC=90', len: 'BC=8 AH=5', ans: 20, u: 'cm²', v: p => area(p.A, p.B, p.C),
+      h: ['三角形の面積 = 底辺 × 高さ ÷ 2'], e: '8 × 5 ÷ 2 = 20 cm²' },
+    { t: '平行四辺形の面積', q: '平行四辺形 ABCD の面積は何 cm²？', p: { B: O, C: [7, 0], A: [3, 4], D: [10, 4], H: [3, 0] }, d: 'AB BC CD DA', dash: 'AH', fill: 'ABCD', ang: 'AHC=90', len: 'BC=7 AH=4 AB=5', lenAt: { BC: .72 }, ans: 28, u: 'cm²', v: p => area(p.A, p.B, p.C, p.D),
+      h: ['高さは、底辺に垂直な長さです。ななめの 5cm にまどわされないで。'], e: '底辺 × 高さ = 7 × 4 = 28 cm²\n（5cm は使いません）' },
+    { t: '台形の面積', q: '台形 ABCD の面積は何 cm²？', p: { B: O, C: [8, 0], A: [2, 5], D: [6, 5], H: [2, 0] }, d: 'AB BC CD DA', dash: 'AH', fill: 'ABCD', ang: 'AHC=90', len: 'BC=8 AD=4 AH=5', ans: 30, u: 'cm²', v: p => area(p.A, p.B, p.C, p.D), keys: ['AC', 'BD'], keyAny: 1,
+      h: ['対角線を引くと、三角形が2つになります。', '(上底 + 下底) × 高さ ÷ 2'], e: '(4 + 8) × 5 ÷ 2 = 30 cm²\n対角線で分けて 4×5÷2 + 8×5÷2 = 10 + 20 でもOK。' },
+    { t: 'ひし形の面積', q: '対角線が 6cm と 10cm のひし形です。面積は何 cm²？', p: { A: [0, 3], B: [-5, 0], C: [0, -3], D: [5, 0] }, d: 'AB BC CD DA', dash: 'AC BD', fill: 'ABCD', len: 'AC=6 BD=10', lenAt: { AC: .22, BD: .74 }, ans: 30, u: 'cm²', v: p => area(p.A, p.B, p.C, p.D),
+      h: ['ひし形をちょうど囲む長方形を考えてみましょう。', 'ひし形は、その長方形の半分です。'], e: '囲む長方形は 6 × 10 = 60。ひし形はその半分。\n60 ÷ 2 = 30 cm²' },
+    { t: '高さが同じ三角形', q: '三角形 ABC の面積は 30 cm² です。三角形 ABD の面積は何 cm²？', p: { B: O, C: [10, 0], D: [4, 0], A: [5.5, 6] }, d: 'AB BC CA AD', fill: 'ABD', len: 'BD=4 DC=6', ans: 12, u: 'cm²', v: p => area(p.A, p.B, p.D),
+      h: ['2つの三角形は高さが同じです。', '高さが同じなら、面積の比は底辺の比 4 : 6 と同じです。'], e: '面積の比は 4 : 6 = 2 : 3。\n30 × 2/5 = 12 cm²' },
+    { t: '畑の中の道', q: 'たて 8m、よこ 10m の畑に、はば 2m の道が十字に通っています。道をのぞいた畑の面積は何 m²？', p: { A: [0, 8], B: O, C: [10, 0], D: [10, 8], a: [3, 8], b: [3, 5], c: [0, 5], e: [5, 8], f: [5, 5], g: [10, 5], k: [0, 3], l: [3, 3], m: [3, 0], n: [5, 0], o: [5, 3], q: [10, 3] }, d: 'Aa ab bc cA ef fg gD De kB Bm ml lk on nC Cq qo', fill: 'Aabc efgD kBml onCq', dash: 'ae ck mn gq', len: 'mn=2 gq=2', unit: 'm', txt: [['10m', [5, 8.8]], ['8m', [-.9, 4]]], ans: 48, u: 'm²', v: p => area(p.A, p.a, p.b, p.c) + area(p.e, p.f, p.g, p.D) + area(p.k, p.B, p.m, p.l) + area(p.o, p.n, p.C, p.q),
+      h: ['4つの畑をすきまなく寄せたら、どんな形になる？', '寄せると、たて 8−2、よこ 10−2 の長方形です。'], e: '道を端に寄せると、畑は1つの長方形。\n(8 − 2) × (10 − 2) = 48 m²' },
+    { t: '切って半分', type: 'draw', q: 'A を通る線を1本引いて、三角形 ABC の面積をちょうど半分に分けましょう。', p: { B: O, C: [8, 0], A: [2.2, 5.5], M: [4, 0] }, hide: 'M', d: 'AB BC CA', fill: 'ABC', target: ['AM'],
+      h: ['高さが同じなら、底辺が半分のとき面積も半分になります。', 'BC のまん中（中点）と A を結びましょう。中点の近くで線が吸いつきます。'], e: 'BC の中点 M と A を結ぶと、底辺も高さも同じ三角形が2つ。面積はぴったり半分です。' },
+    { t: '長方形の中の点', q: '長方形の中に点 P があります。色のついた2つの三角形の面積の合計は何 cm²？', p: { A: [0, 6], B: O, C: [10, 0], D: [10, 6], P: [6.5, 2.2], e: [0, 2.2], f: [10, 2.2] }, d: 'AB BC CD DA PA PB PC PD', fill: 'PAD PBC', len: 'AB=6 BC=10', ans: 30, u: 'cm²', v: p => area(p.P, p.A, p.D) + area(p.P, p.B, p.C), keys: ['ef'],
+      h: ['P を通って、辺 BC に平行な線を引いてみましょう。', '上の三角形は上の長方形の半分、下の三角形は下の長方形の半分です。'], e: 'P を通る横線で長方形が2つ。色の部分はそれぞれの半分。\n6 × 10 ÷ 2 = 30 cm²' },
+    { t: '正方形の中の正方形', q: '1辺 10cm の正方形の、各辺のまん中を結びました。色の部分の面積は何 cm²？', p: { A: [0, 10], B: O, C: [10, 0], D: [10, 10], P: [0, 5], Q: [5, 0], R: [10, 5], S: [5, 10] }, d: 'AB BC CD DA PQ QR RS SP', fill: 'PQRS', len: 'CD=10', lenAt: { CD: .24 }, ans: 50, u: 'cm²', v: p => area(p.P, p.Q, p.R, p.S), keys: ['PR', 'QS'],
+      h: ['中の正方形に対角線を2本引いてみましょう。', '同じ大きさの三角形が8つできます。色の部分はそのうち4つです。'], e: '対角線を引くと同じ三角形が8つ、色の部分は4つ。\n10 × 10 ÷ 2 = 50 cm²' },
+  ]);
+
+  /* ───── 5 円とおうぎ形 ───── */
+  const π = 3.14, sq = { A: [0, 10], B: O, C: [10, 0], D: [10, 10] };
+  W.push([
+    { t: '円のまわり', q: '直径 10cm の円の円周は何 cm？（円周率は 3.14）', p: { O, A: [-5, 0], B: [5, 0] }, circ: [['O', 5]], d: 'AB', len: 'AB=10', ans: 31.4, u: 'cm', v: p => π * len(p.A, p.B),
+      h: ['円周 = 直径 × 3.14'], e: '10 × 3.14 = 31.4 cm' },
+    { t: '円の面積', q: '半径 10cm の円の面積は何 cm²？（円周率は 3.14）', p: { O, A: [10, 0] }, circ: [['O', 10]], cfill: 1, d: 'OA', len: 'OA=10', ans: 314, u: 'cm²', v: p => π * len(p.O, p.A) ** 2,
+      h: ['円の面積 = 半径 × 半径 × 3.14'], e: '10 × 10 × 3.14 = 314 cm²' },
+    { t: '半円のまわり', q: '直径 20cm の半円の、まわりの長さは何 cm？（円周率は 3.14）', p: { A: [-10, 0], B: [10, 0], c: [0, 10] }, d: 'AB', path: [['M', 'B', 'A', 10, 0, 1, 'A', 'Z']], len: 'AB=20', ans: 51.4, u: 'cm', v: p => π * 20 / 2 + len(p.A, p.B),
+      h: ['曲がった部分は、円周の半分です。', 'まっすぐな部分もわすれずに！'], e: '曲線 20 × 3.14 ÷ 2 = 31.4、直線 20。\n31.4 + 20 = 51.4 cm' },
+    { t: 'おうぎ形の面積', q: '半径 10cm、中心角 72° のおうぎ形です。面積は何 cm²？（円周率は 3.14）', p: { O, A: [10, 0], B: pol(O, 10, 72) }, d: 'OA OB', path: [['M', 'O', 'L', 'A', 'A', 10, 0, 1, 'B', 'Z']], ang: 'AOB=72', len: 'OA=10', ans: 62.8, u: 'cm²', v: p => π * 100 * ang(p.A, p.O, p.B) / 360,
+      h: ['72° は 360° の何分の1でしょう？', '72 ÷ 360 = 1/5 です。'], e: '円の 1/5 です。\n10 × 10 × 3.14 ÷ 5 = 62.8 cm²' },
+    { t: 'ドーナツ', q: '半径 5cm の円から半径 3cm の円をくりぬきました。色の部分の面積は何 cm²？（円周率は 3.14）', p: { O, a: [-5, 0], b: [5, 0], c: [-3, 0], e: [3, 0], f: pol(O, 5, 50), g: pol(O, 3, 160) }, d: 'Of Og', path: [['M', 'a', 'A', 5, 0, 1, 'b', 'A', 5, 0, 1, 'a', 'Z', 'M', 'c', 'A', 3, 0, 1, 'e', 'A', 3, 0, 1, 'c', 'Z']], box: [[-5, -5], [5, 5]], len: 'Of=5 Og=3', ans: 50.24, u: 'cm²', v: p => π * (len(p.O, p.b) ** 2 - len(p.O, p.e) ** 2),
+      h: ['大きい円から小さい円をひきます。', '(5 × 5 − 3 × 3) × 3.14 とまとめると楽です。'], e: '(25 − 9) × 3.14 = 16 × 3.14 = 50.24 cm²' },
+    { t: '四すみの残り', q: '1辺 10cm の正方形に、円がぴったり入っています。色の部分の面積は何 cm²？（円周率は 3.14）', p: { ...sq, O: [5, 5], l: [0, 5], r: [10, 5] }, d: 'AB BC CD DA', path: [['M', 'A', 'L', 'B', 'L', 'C', 'L', 'D', 'Z', 'M', 'l', 'A', 5, 0, 1, 'r', 'A', 5, 0, 1, 'l', 'Z']], len: 'BC=10', ans: 21.5, u: 'cm²', v: p => 100 - π * 25,
+      h: ['円の半径は 5cm です。', '正方形の面積から円の面積をひきます。'], e: '10 × 10 − 5 × 5 × 3.14\n= 100 − 78.5 = 21.5 cm²' },
+    { t: '弓の形', q: '半径 10cm の円の 1/4 から三角形をとりました。色の部分の面積は何 cm²？（円周率は 3.14）', p: { O, A: [10, 0], B: [0, 10] }, d: 'OA OB AB', path: [['M', 'A', 'A', 10, 0, 1, 'B', 'Z']], ang: 'AOB=90', len: 'OA=10 OB=10', ans: 28.5, u: 'cm²', v: p => π * 100 / 4 - area(p.O, p.A, p.B),
+      h: ['1/4 の円から、直角三角形をひきます。'], e: '10 × 10 × 3.14 ÷ 4 − 10 × 10 ÷ 2\n= 78.5 − 50 = 28.5 cm²' },
+    { t: 'はっぱの形', q: '1辺 10cm の正方形に、1/4 の円を2つかきました。色の部分の面積は何 cm²？（円周率は 3.14）', p: sq, d: 'AB BC CD DA', path: [['M', 'A', 'A', 10, 0, 0, 'C', 'A', 10, 0, 0, 'A', 'Z']], len: 'BC=10', ans: 57, u: 'cm²', v: p => 2 * (π * 100 / 4 - 50), keys: ['AC'],
+      h: ['A と C を結ぶと、はっぱは2つの「弓の形」に分かれます。', '弓の形1つは 78.5 − 50 = 28.5 cm² です。'], e: '対角線 AC で切ると、弓の形が2つ。\n28.5 × 2 = 57 cm²' },
+    { t: 'へこみとふくらみ', q: '1辺 10cm の正方形の左が半円の形にへこみ、右に同じ半円がふくらんでいます。色の部分の面積は何 cm²？', p: sq, d: 'AD BC', dash: 'AB CD', path: [['M', 'B', 'L', 'C', 'A', 5, 0, 1, 'D', 'L', 'A', 'A', 5, 0, 0, 'B', 'Z']], len: 'BC=10', ans: 100, u: 'cm²', v: p => area(p.A, p.B, p.C, p.D),
+      h: ['右のふくらみを切って、動かしてみましょう。', 'ふくらみは、左のへこみにぴったりはまります。'], e: 'ふくらみをへこみに移すと、正方形にもどります。\n10 × 10 = 100 cm²' },
+    { t: '円の中の正方形', q: '半径 10cm の円の中に、正方形がぴったり入っています。色の部分の面積は何 cm²？（円周率は 3.14）', p: { O, A: pol(O, 10, 135), B: pol(O, 10, 225), C: pol(O, 10, 315), D: pol(O, 10, 45), l: [-10, 0], r: [10, 0] }, d: 'AB BC CD DA', path: [['M', 'l', 'A', 10, 0, 1, 'r', 'A', 10, 0, 1, 'l', 'Z', 'M', 'A', 'L', 'B', 'L', 'C', 'L', 'D', 'Z']], box: [[-10, -10], [10, 10]], txt: [['半径10cm', [0, -11.6]]], ans: 114, u: 'cm²', v: p => π * 100 - area(p.A, p.B, p.C, p.D), keys: ['AC', 'BD'],
+      h: ['正方形に対角線を引きましょう。長さは円の直径と同じです。', '正方形の面積 = 対角線 × 対角線 ÷ 2 = 200 cm²'], e: '対角線は 20cm なので、正方形は 20 × 20 ÷ 2 = 200。\n314 − 200 = 114 cm²' },
+  ]);
+
+  /* ───── 6 補助線チャレンジ ───── */
+  W.push([
+    { t: 'ブーメランの角', q: '角 x は何度？', p: (() => { const A = [0, 6], B = pol(A, 8, -115), C = pol(A, 8, -65), D = X(B, pol(B, 1, 35), C, pol(C, 1, 140)); return { A, B, C, D, E: X(A, D, B, C) }; })(), hide: 'E', d: 'AB BD DC CA', fill: 'ABDC', ang: 'BAC=50 ABD=30 ACD=25 BDC=x', ans: 105, u: '°', v: p => ang(p.B, p.D, p.C), keys: ['AE', 'BE', 'CE'], keyAny: 1, model: ['AE'],
+      h: ['A と D を通る線をのばしてみましょう。', '三角形の外角の性質を2回使います。'], e: 'A から D を通る線を引くと、外角の性質から\nx = 50 + 30 + 25 = 105°' },
+    { t: 'ふくらんだ折れ線', q: 'ℓ // m です。角 x は何度？', p: (() => { const P = [4, 0]; return { P, E: [4 - 3 / Math.tan(50 * G.R), 3], F: [4 - 3 / Math.tan(60 * G.R), -3], a: [-3, 3], c: [-3, -3], q: [-3, 0] }; })(), d: 'aE cF EP PF', par: 'aE=cF', txt: [['ℓ', [-3.5, 3]], ['m', [-3.5, -3]]], ang: 'aEP=130 cFP=120 EPF=x', ans: 110, u: '°', v: p => ang(p.E, p.P, p.F), keys: ['Pq'],
+      h: ['P を通って ℓ に平行な線を引きましょう。', '180 − 130 = 50° と、180 − 120 = 60° が P に集まります。'], e: 'P を通る平行線で、x は 50° と 60° に分かれます。\n50 + 60 = 110°' },
+    { t: 'かくれた二等辺三角形', q: 'OA = OB = OC です。角 x は何度？', p: { O, B: pol(O, 5, 90), A: pol(O, 5, 220), C: pol(O, 5, 340) }, d: 'OA AB BC CO', eq: 'OA=OC', fill: 'OABC', ang: 'OAB=25 OCB=35 AOC=x', ans: 120, u: '°', v: p => ang(p.A, p.O, p.C), keys: ['OB'],
+      h: ['OB を結んでみましょう。', '二等辺三角形が2つ現れて、角 ABC = 25 + 35 = 60° とわかります。'], e: 'OB を引くと二等辺三角形が2つ。角 ABC = 60°。\nブーメランの性質で x = 25 + 60 + 35 = 120°' },
+    { t: '高さはどこ？', q: 'AB = AC = 10cm、角 A が 30° の二等辺三角形です。面積は何 cm²？', p: (() => { const A = O, C = [10, 0], B = pol(O, 10, 30); return { A, B, C, H: [B[0], 0], K: [B[0], -B[1]] }; })(), hide: 'HK', d: 'AB BC CA', fill: 'ABC', ang: 'BAC=30', len: 'AB=10 AC=10', ans: 25, u: 'cm²', v: p => area(p.A, p.B, p.C), keys: ['BH'],
+      h: ['B から AC に垂直な線を引きましょう。', '30°・60°・90° の三角形では、いちばん短い辺は長い辺の半分です。'], e: 'B から垂線 BH を引くと、BH は AB の半分で 5cm。\n10 × 5 ÷ 2 = 25 cm²' },
+    { t: '2つの直角', q: '四角形 ABCD の面積は何 cm²？', p: (() => { const A = [0, 7], B = O, C = [9, 0], s = Math.sqrt(130), a = Math.atan2(-7, 9) / G.R, t = Math.acos(11 / s) / G.R; return { A, B, C, D: pol(A, 11, a + t) }; })(), d: 'AB BC CD DA', fill: 'ABCD', ang: 'ABC=90 ADC=90', len: 'AB=7 BC=9 CD=3 DA=11', ans: 48, u: 'cm²', v: p => area(p.A, p.B, p.C, p.D), keys: ['AC'],
+      h: ['対角線を1本引いて、直角三角形を2つ作りましょう。'], e: 'AC で切ると直角三角形が2つ。\n7 × 9 ÷ 2 + 3 × 11 ÷ 2 = 31.5 + 16.5 = 48 cm²' },
+    { t: 'リボンの角', q: '角 x は何度？', p: (() => { const s = d => Math.sin(d * G.R), a = 3.4, b = a * s(50) / s(35), d = 3.6, c = d * s(40) / s(45); return { O, A: pol(O, a, 132.5), B: pol(O, b, 227.5), D: pol(O, d, 312.5), C: pol(O, c, 47.5) }; })(), d: 'AD BC AB CD', fill: 'OAB OCD', nm: { O: '' }, ang: 'OAB=50 OBA=35 OCD=45 ODC=x', ans: 40, u: '°', v: p => ang(p.O, p.D, p.C),
+      h: ['まん中で交わる角（対頂角）は等しいです。', 'だから、左の2つの角の和 = 右の2つの角の和です。'], e: '対頂角が等しいので 50 + 35 = 45 + x。\nx = 40°' },
+    { t: 'つながる二等辺三角形', q: 'AB = AC、AD = BD = BC です。角 x は何度？', p: (() => { const A = asa(4, 72, 72), B = O, C = [4, 0]; return { A, B, C, D: X(B, pol(B, 1, 36), A, C) }; })(), d: 'AB BC CA BD', eq: 'AD=BD=BC', ang: 'BAC=x', ans: 36, u: '°', v: p => ang(p.B, p.A, p.C),
+      h: ['角 x と等しい角に印をつけていきましょう。', '角 BDC は 2x、角 C も 2x、角 ABC も 2x です。'], e: '角 ABD = x、角 BDC = 角 C = 2x、角 ABC = 2x。\nx + 2x + 2x = 180 より x = 36°' },
+    { t: '六角形の中の三角形', q: '正六角形の面積は 60 cm² です。色の部分の面積は何 cm²？', p: (() => { const k = Math.sqrt(60 / (1.5 * Math.sqrt(3))); return { ...named(reg(6, k, 90)), O }; })(), hide: 'O', d: 'AB BC CD DE EF FA AC CE EA', fill: 'ACE', ans: 30, u: 'cm²', v: p => area(p.A, p.C, p.E), keys: ['OA', 'OC', 'OE', 'AD', 'BE', 'CF'], keyAny: 1, model: ['OA', 'OC', 'OE'],
+      h: ['六角形のまん中から、A、C、E に線を引いてみましょう。', '外側の三角形を内側に折ると、どうなる？'], e: '中心 O と A、C、E を結ぶと、内側の3つと外側の3つが同じ形。\n60 ÷ 2 = 30 cm²' },
+    { t: '六角形を切り分けよう', type: 'draw', q: '線を3本引いて、正六角形を同じ大きさの正三角形6つに分けましょう。', p: named(R6), d: 'AB BC CD DE EF FA', fill: 'ABCDEF', target: ['AD', 'BE', 'CF'],
+      h: ['向かい合う頂点どうしを結びましょう。'], e: '向かい合う頂点を結ぶ3本の対角線で、正三角形が6つ。中心のまわりは 60° × 6 = 360° です。' },
+    { t: '角がぜんぶ120°', q: 'どの角も 120° の六角形です。EF の長さは何 cm？', p: (() => { const L = [3, 5, 4, 2, 6], P = [O]; L.forEach((l, i) => P.push(pol(P[i], l, 60 * i))); const p = named(P); return { ...p, X: X(p.A, p.B, p.C, p.D), Y: X(p.C, p.D, p.E, p.F), Z: X(p.E, p.F, p.A, p.B) }; })(), hide: 'XYZ', d: 'AB BC CD DE EF FA', fill: 'ABCDEF', ang: 'ABC=120 CDE=120', len: 'AB=3 BC=5 CD=4 DE=2 EF=x', ans: 6, u: 'cm', v: p => len(p.E, p.F), keys: ['BX', 'CX', 'DY', 'EY', 'FZ', 'AZ'], keyAny: 1, model: ['ZX', 'XY', 'YZ'],
+      h: ['辺を1つおきにのばしてみましょう。大きな三角形が現れます。', '角にできる小さな三角形もすべて正三角形です。大きな正三角形の1辺は 5 + 4 + 2 = 11cm。'], e: '辺をのばすと1辺 5+4+2 = 11cm の正三角形。A 側の小さな正三角形の1辺は 11 − 3 − 5 = 3cm。\nEF = 11 − 2 − 3 = 6 cm' },
+  ]);
+
+  /* ───── 7 合同の証明 ───── */
+  const shift = (q, dx, dy = 0) => [q[0] + dx, q[1] + dy];
+  const pair = (A, C, dx) => ({ A, B: O, C, D: shift(A, dx), E: [dx, 0], F: shift(C, dx) });
+  const T3 = ['3組の辺がそれぞれ等しい', '2組の辺とその間の角がそれぞれ等しい', '1組の辺とその両端の角がそれぞれ等しい'];
+  W.push([
+    { t: '合同条件 その1', type: 'choice', q: '△ABC と △DEF が合同といえるのは、どの条件から？', p: pair(sss(5, 4, 4.5), [5, 0], 7), d: 'AB BC CA DE EF FD', eq: 'AB=DE BC=EF CA=FD', opt: T3,
+      h: ['等しい印がついているのは、辺？ 角？'], e: '辺に3種類の印がそろっているので「3組の辺がそれぞれ等しい」です。' },
+    { t: '合同条件 その2', type: 'choice', q: '△ABC と △DEF が合同といえるのは、どの条件から？', p: pair(pol(O, 4.5, 60), [5, 0], 7), d: 'AB BC CA DE EF FD', eq: 'AB=DE BC=EF', ang: 'ABC=60 DEF=60', opt: [T3[1], T3[0], T3[2]],
+      h: ['60° の角は、2つの辺の「間」にあります。'], e: '辺2組と、その間の角 60° が等しいので「2組の辺とその間の角がそれぞれ等しい」です。' },
+    { t: '合同条件 その3', type: 'choice', q: '△ABC と △DEF が合同といえるのは、どの条件から？', p: pair(asa(5, 50, 65), [5, 0], 7), d: 'AB BC CA DE EF FD', eq: 'BC=EF', ang: 'ABC=50 DEF=50 ACB=65 DFE=65', opt: [T3[2], T3[1], T3[0]],
+      h: ['等しい辺は1組だけ。その両はしに等しい角があります。'], e: '辺 BC = EF とその両端の角が等しいので「1組の辺とその両端の角がそれぞれ等しい」です。' },
+    { t: 'ふたごをさがせ', type: 'choice', q: '△ABC と必ず合同になる三角形はどれ？', p: (() => { const s = (o, m, dir) => { const B = o, C = shift(o, dir * 6), A = pol(o, 5, dir > 0 ? m : 180 - m); return [A, B, C]; }; const [A, B, C] = s(O, 50, 1), [d, e, f] = s([9, 0], 60, 1), [g, h, i] = s([6, -8], 50, -1);
+      const j = [9, -8], l = pol(j, 5, 50), k0 = 5 * Math.cos(50 * G.R), k1 = 5 * Math.sin(50 * G.R), k = [9 + k0 + Math.sqrt(36 - k1 * k1), -8]; return { A, B, C, d, e, f, g, h, i, l, j, k }; })(), d: 'AB BC CA de ef fd gh hi ig lj jk kl', ang: 'ABC=50 def=60 ghi=50 ljk=50', len: 'AB=5 BC=6! de=5 ef=6! gh=5! hi=6 lj=5! lk=6', txt: [['ア', [11.5, 5.3]], ['イ', [2.8, -3.2]], ['ウ', [12.2, -3.2]]], opt: ['イ', 'ア', 'ウ', 'どれも合同ではない'],
+      h: ['「2組の辺とその間の角」がそろうものをさがしましょう。', '裏返しになっていても合同です。'], e: 'イは裏返しですが、5cm と 6cm の間の角が 50° で合同。\nアは角がちがい、ウの 50° は2辺の間の角ではありません。' },
+    { t: '対応する角', q: '△ABC ≡ △DEF です。角 x は何度？', p: pair(asa(5, 40, 60), [5, 0], 7), d: 'AB BC CA DE EF FD', ang: 'BAC=80 ABC=40 DFE=x', ans: 60, u: '°', v: p => ang(p.D, p.F, p.E),
+      h: ['F と対応する頂点は C です。'], e: '角 F は角 C と対応します。\n180 − 80 − 40 = 60°' },
+    { t: '証明：交わる2本の線', type: 'fill', q: '線分 AD と BC が O で交わり、OA = OD、OB = OC です。△OAB ≡ △ODC を証明しましょう。', p: { O, A: pol(O, 3, 150), D: pol(O, 3, 330), B: pol(O, 4, 210), C: pol(O, 4, 30) }, d: 'AD BC AB CD', eq: 'OA=OD OB=OC',
+      pf: '△OAB と △ODC で\n仮定より OA = {OD|OC|DC} … ①\n仮定より OB = {OC|OD|AB} … ②\n{対頂角|錯角|同位角}は等しいので\n∠AOB = {∠DOC|∠OCD|∠ODC} … ③\n①②③より\n{2組の辺とその間の角|3組の辺|1組の辺とその両端の角}がそれぞれ等しいので\n△OAB ≡ △ODC',
+      h: ['O のところで向かい合う角に注目！'], e: '2組の辺と、その間にある対頂角がそろうのが決め手です。' },
+    { t: '証明：二等辺三角形の底角', type: 'fill', q: 'AB = AC の三角形で、∠B = ∠C を証明します。', p: { B: O, C: [6, 0], A: [3, 5.5], D: [3, 0] }, d: 'AB BC CA', dash: 'AD', eq: 'AB=AC', ang: 'BAD=● CAD=●',
+      pf: '∠A の二等分線を引き、BC との交点を D とする。\n△ABD と △ACD で\n仮定より AB = {AC|BC|AD} … ①\nAD は∠A の二等分線だから\n∠BAD = {∠CAD|∠ADB|∠ACD} … ②\n共通な辺だから {AD = AD|BD = CD|BC = BC} … ③\n①②③より{2組の辺とその間の角|3組の辺|1組の辺とその両端の角}がそれぞれ等しいので\n△ABD ≡ △ACD\n合同な図形の対応する角は等しいので ∠B = ∠C',
+      h: ['BD = CD は、まだわかっていないことです。', '補助線 AD は、両方の三角形に入っています。'], e: '二等分線という補助線で、左右2つの合同な三角形を作るのがポイントです。' },
+    { t: '証明をならべよう', type: 'order', q: 'AB = CD、BC = DA のとき、△ABC ≡ △CDA を証明します。カードを正しい順にタップしましょう。', p: { A: [2, 4], B: O, C: [7, 0], D: [9, 4] }, d: 'AB BC CD DA AC', eq: 'AB=CD BC=DA', steps: [[0, '△ABC と △CDA で'], [1, '仮定より AB = CD … ①'], [1, '仮定より BC = DA … ②'], [1, '共通な辺だから AC = CA … ③'], [2, '①②③より、3組の辺がそれぞれ等しいので'], [3, '△ABC ≡ △CDA']],
+      h: ['証明は「どの三角形か → 根拠 → 合同条件 → 結論」の順です。'], e: 'まず比べる三角形を書き、等しいものを3つ、合同条件、結論の順です。①②③の順番は入れかわってもかまいません。' },
+    { t: '証明：角の二等分線からの距離', type: 'fill', q: 'P は ∠XOY の二等分線上の点で、PA ⊥ OX、PB ⊥ OY です。PA = PB を証明しましょう。', p: (() => { const P = [7, 0], a = 30; return { O, X: pol(O, 8, a), Y: pol(O, 8, -a), P, A: foot(P, O, pol(O, 1, a)), B: foot(P, O, pol(O, 1, -a)) }; })(), d: 'OX OY OP PA PB', ang: 'OAP=90 OBP=90 XOP=● YOP=●',
+      pf: '△PAO と △PBO で\n仮定より ∠PAO = ∠PBO = {90°|60°|45°} … ①\n仮定より ∠AOP = {∠BOP|∠APO|∠BPO} … ②\n共通な辺だから {PO = PO|OA = OB|PA = PB} … ③\n①②③より、直角三角形の\n{斜辺と1つの鋭角|斜辺と他の1辺|3組の辺}がそれぞれ等しいので\n△PAO ≡ △PBO\nよって PA = PB',
+      h: ['直角の向かいにある、いちばん長い辺が「斜辺」です。', 'PA = PB は最後に証明したいことなので、途中では使えません。'], e: '直角三角形には特別な合同条件が2つあります。ここでは「斜辺と1つの鋭角」を使いました。' },
+    { t: '証明：正三角形が2つ', type: 'fill', q: 'B、C、D は一直線上にあり、△ABC と △ECD は正三角形です。△ACD ≡ △BCE を証明しましょう。', p: { B: [-5, 0], C: O, D: [3.5, 0], A: pol(O, 5, 120), E: pol(O, 3.5, 60) }, d: 'AB BD CA CE ED AD BE', eq: 'AC=BC CD=CE',
+      pf: '△ACD と △BCE で\n△ABC は正三角形だから AC = {BC|CE|AD} … ①\n△ECD は正三角形だから CD = {CE|AC|BE} … ②\n∠ACD = ∠ACE + {60°|90°|45°}\n∠BCE = ∠ACE + 60°\nよって ∠ACD = {∠BCE|∠BAC|∠ACE} … ③\n①②③より{2組の辺とその間の角|1組の辺とその両端の角|3組の辺}がそれぞれ等しいので\n△ACD ≡ △BCE',
+      h: ['△ACD を C のまわりに 60° 回すと、△BCE に重なります。'], e: 'どちらの角も「共通の角 + 60°」。回転して重なる三角形を見つけるのがコツです。' },
+  ]);
+
+  /* ───── 8 平行と四角形の証明 ───── */
+  const pg = (() => { const B = O, C = [7, 0], A = [2, 4], D = [9, 4]; return { A, B, C, D, O: mid(A, C) }; })();
+  W.push([
+    { t: '平行といえる理由', type: 'choice', q: 'ℓ // m といえるのはなぜ？', p: two(55), d: 'ab cd gk', nm: { E: '', F: '' }, txt: lm(3), ang: 'aEF=55 EFd=55', opt: ['錯角が等しいから', '対頂角が等しいから', '同位角が等しいから', '長さが等しいから'],
+      h: ['2つの 55° は Z の形の内側にあります。'], e: 'Z の形の内側にある「錯角」が等しいので、2直線は平行です。' },
+    { t: '平行四辺形にならないのは？', type: 'choice', q: '四角形 ABCD が、平行四辺形になるとは限らないのはどれ？', p: pg, nm: { O: '' }, d: 'AB BC CD DA', opt: ['AD // BC、AB = DC', 'AB // DC、AD // BC', 'AB = DC、AD = BC', 'AD // BC、AD = BC'],
+      h: ['左右の足の長さが同じ台形を思いうかべてみましょう。'], e: 'AD // BC、AB = DC だけだと、左右対称の台形（等脚台形）になることがあります。' },
+    { t: '証明：対角線から平行へ', type: 'fill', q: 'OA = OC、OB = OD のとき、AB // DC を証明しましょう。', p: pg, d: 'AB CD AC BD', eq: 'OA=OC OB=OD',
+      pf: '△OAB と △OCD で\n仮定より OA = {OC|OD|OB} … ①\n仮定より OB = {OD|OC|OA} … ②\n対頂角は等しいので ∠AOB = {∠COD|∠AOD|∠BOC} … ③\n①②③より{2組の辺とその間の角|3組の辺|1組の辺とその両端の角}がそれぞれ等しいので\n△OAB ≡ △OCD\nよって ∠OAB = {∠OCD|∠ODC|∠OBA}\n{錯角|同位角|対頂角}が等しいので AB // DC',
+      h: ['平行を示すには、錯角か同位角が等しいことをいえばOK。'], e: '「合同 → 角が等しい → 錯角が等しい → 平行」は、平行の証明の黄金ルートです。' },
+    { t: '二等分線がつくる長さ', q: '平行四辺形 ABCD で、AE は ∠A の二等分線です。EC の長さは何 cm？', p: { B: O, C: [10, 0], A: pol(O, 6, 70), D: G.add(pol(O, 6, 70), [10, 0]), E: [6, 0] }, d: 'AB BC CD DA AE', par: 'AD=BC', ang: 'BAE=● DAE=●', len: 'AB=6 AD=10 EC=x', ans: 4, u: 'cm', v: p => len(p.E, p.C),
+      h: ['錯角に●の印をうつしてみましょう。', '△BAE は二等辺三角形で、BE = BA = 6cm です。'], e: '錯角で ∠BEA も●。よって BE = BA = 6cm。\n10 − 6 = 4 cm' },
+    { t: '四角形のなかま', type: 'choice', q: '平行四辺形の対角線が「長さが等しく、垂直に交わる」とき、どんな四角形になる？', p: { A: [0, 5], B: O, C: [5, 0], D: [5, 5], O: [2.5, 2.5] }, d: 'AC BD', dash: 'AB BC CD DA', eq: 'AC=BD', ang: 'AOB=90', opt: ['正方形', '長方形', 'ひし形', '台形'],
+      h: ['対角線の長さが等しい → 長方形。垂直に交わる → ひし形。'], e: '長方形でもあり、ひし形でもある四角形は「正方形」です。' },
+    { t: '証明をならべよう2', type: 'order', q: 'AB = DC、AD = BC のとき、AB // DC を証明します。正しい順にタップしましょう。', p: pg, nm: { O: '' }, d: 'AB BC CD DA', dash: 'AC', eq: 'AB=DC AD=BC', steps: [[0, '対角線 AC を引く。△ABC と △CDA で'], [1, '仮定より AB = CD … ①'], [1, '仮定より BC = DA … ②'], [1, '共通な辺だから AC = CA … ③'], [2, '3組の辺がそれぞれ等しいので △ABC ≡ △CDA'], [3, '対応する角だから ∠BAC = ∠DCA'], [4, '錯角が等しいので AB // DC']],
+      h: ['まず補助線を引いて三角形を作ります。', '平行の証明の最後は「錯角（同位角）が等しいので」。'], e: '補助線 → 合同 → 対応する角 → 錯角 → 平行、という流れです。' },
+    { t: '証明：1組の対辺', type: 'fill', q: 'AD // BC、AD = BC のとき、AB // DC を証明しましょう。', p: pg, nm: { O: '' }, d: 'AB BC CD DA AC', par: 'AD=BC', eq: 'AD=BC',
+      pf: '△ABC と △CDA で\n仮定より BC = {DA|AB|CD} … ①\n共通な辺だから AC = {CA|BD|BC} … ②\nAD // BC の錯角だから ∠ACB = {∠CAD|∠ACD|∠BAC} … ③\n①②③より{2組の辺とその間の角|3組の辺|1組の辺とその両端の角}がそれぞれ等しいので\n△ABC ≡ △CDA\nよって ∠BAC = {∠DCA|∠CAD|∠ADC}\n錯角が等しいので AB // DC',
+      h: ['AD // BC の Z の形で等しくなるのは、AC の両側の角です。'], e: '1つ目の平行（AD // BC）から錯角 → 合同 → 別の錯角 → 2つ目の平行（AB // DC）とつながりました。' },
+    { t: '同じ面積の三角形', type: 'choice', q: 'AD // BC の台形です。△ABC と面積が等しい三角形はどれ？', p: { B: O, C: [8, 0], A: [2, 4.5], D: [6.5, 4.5], O: X([2, 4.5], [8, 0], O, [6.5, 4.5]) }, d: 'AB BC CD DA AC BD', par: 'AD=BC', fill: 'ABC', opt: ['△DBC', '△ACD', '△OBC', '△ABD'],
+      h: ['底辺 BC が共通で、高さが同じ三角形をさがしましょう。'], e: 'AD // BC なので、A と D は BC から同じ高さ。底辺も BC で共通だから △ABC = △DBC です。' },
+    { t: '形を変えて面積そのまま', type: 'draw', q: '四角形 ABCD を、同じ面積の三角形に変えたい。そのために必要な「D を通り AC に平行な直線」を引きましょう。', p: (() => { const A = [2, 5], B = O, C = [6, 0], D = [7, 3.4]; return { A, B, C, D, E: X(D, G.add(D, G.sub(C, A)), B, C), r: [11, 0] }; })(), hide: 'E', d: 'AB BC CD DA AC', dash: 'Cr', nm: { r: '' }, fill: 'ABCD', target: ['DE'], loose: 1,
+      h: ['D から線を引きはじめ、AC と同じかたむきになるように動かしましょう。平行になると吸いつきます。'], e: 'D を通る平行線と BC の延長との交点を E とすると、△ACD = △ACE。\nだから四角形 ABCD = △ABE になります。' },
+    { t: '証明：まん中を結ぶと', type: 'fill', q: '四角形 ABCD の各辺の中点を P、Q、R、S とします。四角形 PQRS が平行四辺形であることを証明しましょう。', p: (() => { const A = [1.5, 6], B = O, C = [8, -.5], D = [7, 4.5]; return { A, B, C, D, P: mid(A, B), Q: mid(B, C), R: mid(C, D), S: mid(D, A) }; })(), d: 'AB BC CD DA PQ QR RS SP', dash: 'AC', fill: 'PQRS',
+      pf: '対角線 AC を引く。\n△BAC で、P、Q は辺 BA、BC の中点だから\n{中点連結定理|三平方の定理|円周角の定理}より\nPQ // {AC|BD|RS}、PQ = {1/2 AC|AC|2AC} … ①\n△DAC で同じように\nSR // {AC|BD|PQ}、SR = 1/2 AC … ②\n①②より PQ // SR、PQ = {SR|QR|PS}\n{1組の対辺が平行で長さが等しい|2組の対角が等しい|対角線が垂直に交わる}ので\n四角形 PQRS は平行四辺形である。',
+      h: ['三角形の2辺の中点を結ぶ線は、残りの辺に平行で、長さは半分です。'], e: 'どんな四角形でも、中点を結ぶと必ず平行四辺形。AC という1本の補助線がカギでした。' },
+  ]);
+
+  /* ───── 9 相似 ───── */
+  const S3 = ['2組の角がそれぞれ等しい', '3組の辺の比がすべて等しい', '2組の辺の比とその間の角がそれぞれ等しい'];
+  W.push([
+    { t: '小さい三角形、大きい三角形', q: 'DE // BC です。DE の長さは何 cm？', p: (() => { const A = sss(9, 8, 6), B = O, C = [9, 0]; return { A, B, C, D: mid(A, B, 4 / 6), E: mid(A, C, 4 / 6) }; })(), d: 'AB BC CA DE', par: 'DE=BC', len: 'AD=4 DB=2 BC=9 DE=x', ans: 6, u: 'cm', v: p => len(p.D, p.E),
+      h: ['△ADE と △ABC は相似です。', 'AD : AB = 4 : 6 = 2 : 3 です。'], e: '相似比は 4 : 6 = 2 : 3。\nDE = 9 × 2/3 = 6 cm' },
+    { t: '砂時計の形', q: 'AB // CD です。CD の長さは何 cm？', p: (() => { const A = sss(6, 4, 5).slice(), Q = A; return { O, A: [-Q[0], Q[1]], B: [6 - Q[0], Q[1]], C: [-1.5 * (6 - Q[0]), -1.5 * Q[1]], D: [1.5 * Q[0], -1.5 * Q[1]] }; })(), d: 'AB CD AD BC', par: 'AB=CD', len: 'AB=6 OB=4 OC=6 CD=x', ans: 9, u: 'cm', v: p => len(p.C, p.D),
+      h: ['△OAB と △ODC は相似です。', 'OB : OC = 4 : 6 = 2 : 3'], e: '相似比は 4 : 6 = 2 : 3。\nCD = 6 × 3/2 = 9 cm' },
+    { t: '相似条件 その1', type: 'choice', q: '△ABC ∽ △DEF といえるのは、どの条件から？', p: { ...pair(asa(6, 50, 70), [6, 0], 8), D: shift(asa(4, 50, 70), 8), E: [8, 0], F: [12, 0] }, d: 'AB BC CA DE EF FD', ang: 'ABC=50 ACB=70 DEF=50 DFE=70', opt: S3,
+      h: ['わかっているのは角だけです。'], e: '2組の角が等しければ残りの角も等しく、形が同じになります。' },
+    { t: '相似条件 その2', type: 'choice', q: '△ABC ∽ △DEF といえるのは、どの条件から？', p: { A: sss(9, 7.5, 6), B: O, C: [9, 0], D: shift(sss(6, 5, 4), 12.5), E: [12.5, 0], F: [18.5, 0] }, d: 'AB BC CA DE EF FD', len: 'AB=6 BC=9 CA=7.5! DE=4! EF=6 FD=5', opt: [S3[1], S3[0], S3[2]],
+      h: ['6 : 4、9 : 6、7.5 : 5 をくらべてみましょう。'], e: 'どれも 3 : 2。「3組の辺の比がすべて等しい」ので相似です。' },
+    { t: '木の高さをはかる', q: '高さ 1m の棒のかげが 1.5m のとき、木のかげは 6m でした。木の高さは何 m？', p: { A: [0, 4], B: O, C: [6, 0], D: [8, 1], E: [8, 0], F: [9.5, 0] }, d: 'AB BC CA DE EF FD', bold: 'AB DE', unit: 'm', ang: 'ABC=90 DEF=90', len: 'BC=6 DE=1! EF=1.5 AB=x', ans: 4, u: 'm', v: p => len(p.A, p.B),
+      h: ['太陽の光は平行なので、2つの三角形は相似です。', 'かげの長さは 6 ÷ 1.5 = 4 倍です。'], e: 'かげが 4 倍だから、高さも 4 倍。\n1 × 4 = 4 m' },
+    { t: '証明：平行線と相似', type: 'fill', q: 'AB // CD のとき、△OAB ∽ △ODC を証明しましょう。', p: { O, A: [-2.5, 2], B: [1.8, 2], C: [-2.7, -3], D: [3.75, -3] }, d: 'AB CD AD BC', par: 'AB=CD',
+      pf: '△OAB と △ODC で\n{対頂角|錯角|同位角}は等しいので ∠AOB = {∠DOC|∠ODC|∠OCD} … ①\nAB // CD の{錯角|対頂角|同位角}は等しいので\n∠OAB = {∠ODC|∠OCD|∠DOC} … ②\n①②より{2組の角|3組の辺の比|2組の辺の比とその間の角}がそれぞれ等しいので\n△OAB ∽ △ODC',
+      h: ['A から O を通って D へ、Z の形をなぞってみましょう。'], e: '相似の証明のほとんどは「2組の角」。平行線を見たら錯角・同位角をさがしましょう。' },
+    { t: '中点を結ぶ線', q: 'M、N は辺 AB、AC の中点です。MN の長さは何 cm？', p: (() => { const A = [4, 8], B = O, C = [14, 0]; return { A, B, C, M: mid(A, B), N: mid(A, C) }; })(), d: 'AB BC CA MN', eq: 'AM=MB AN=NC', len: 'BC=14 MN=x', ans: 7, u: 'cm', v: p => len(p.M, p.N),
+      h: ['△AMN と △ABC は相似で、相似比は 1 : 2 です。'], e: '中点連結定理：MN = BC ÷ 2。\n14 ÷ 2 = 7 cm' },
+    { t: '証明：直角三角形の中の相似', type: 'fill', q: '∠A = 90° の直角三角形で、A から BC に垂線 AD を引きました。△ABC ∽ △DBA を証明しましょう。', p: (() => { const A = sss(10, 8, 6), B = O, C = [10, 0]; return { A, B, C, D: [A[0], 0] }; })(), d: 'AB BC CA AD', ang: 'BAC=90 ADC=90',
+      pf: '△ABC と △DBA で\n仮定より ∠BAC = {∠BDA|∠BAD|∠CAD} = 90° … ①\n共通な角だから {∠ABC = ∠DBA|∠ACB = ∠DAB|∠BAC = ∠DAC} … ②\n①②より{2組の角|3組の辺の比|2組の辺の比とその間の角}がそれぞれ等しいので\n△ABC ∽ △DBA',
+      h: ['2つの三角形の両方に入っている角はどれ？'], e: '直角と共通の角で、2組の角がそろいます。じつは △DAC も相似で、同じ形の三角形が3つかくれています。' },
+    { t: '面積は2乗で増える', q: 'DE // BC、AD : DB = 1 : 2 です。△ADE の面積が 4 cm² のとき、色の部分（台形 DBCE）の面積は何 cm²？', p: (() => { const A = [3, 9], B = O, C = [8, 0]; return { A, B, C, D: mid(A, B, 1 / 3), E: mid(A, C, 1 / 3) }; })(), d: 'AB BC CA DE', par: 'DE=BC', fill: 'DBCE', txt: [['4cm²', [3.35, 6.55]]], ans: 32, u: 'cm²', v: p => area(p.D, p.B, p.C, p.E),
+      h: ['相似比は AD : AB = 1 : 3 です（1 : 2 ではありません）。', '面積の比は 1² : 3² = 1 : 9 です。'], e: '△ABC = 4 × 9 = 36 cm²。\n台形は 36 − 4 = 32 cm²' },
+    { t: 'はしごの交差', q: 'AB、EF、CD は平行です。EF の長さは何 cm？', p: (() => { const B = O, A = [0, 6], D = [11, 0], C = [11, 12], E = X(A, D, B, C); return { A, B, C, D, E, F: [E[0], 0] }; })(), d: 'AB CD BD AD BC EF', par: 'AB=EF=CD', len: 'AB=6 CD=12 EF=x', ans: 4, u: 'cm', v: p => len(p.E, p.F),
+      h: ['まず砂時計の形 △EAB と △EDC を見ましょう。比は 6 : 12 = 1 : 2。', 'BE : BC = 1 : 3 なので、△BEF と △BCD の比も 1 : 3 です。'], e: 'BE : EC = 1 : 2 だから BE : BC = 1 : 3。\nEF = 12 × 1/3 = 4 cm' },
+  ]);
+
+  /* ───── 10 名人への道 ───── */
+  W.push([
+    { t: '円周角の定理', q: 'O は円の中心です。角 x は何度？', p: { O, A: pol(O, 5, 100), B: pol(O, 5, 215), C: pol(O, 5, 325) }, circ: [['O', 5]], d: 'OB OC AB AC', ang: 'BOC=110 BAC=x', ans: 55, u: '°', v: p => ang(p.B, p.A, p.C),
+      h: ['同じ弧に対する円周角は、中心角の半分です。'], e: '円周角 = 中心角 ÷ 2。\n110 ÷ 2 = 55°' },
+    { t: '直径がつくる角', q: 'AB は円の直径です。角 x は何度？', p: { O, A: [-5, 0], B: [5, 0], C: pol(O, 5, 64) }, circ: [['O', 5]], d: 'AB BC CA', ang: 'BAC=32 ABC=x', ans: 58, u: '°', v: p => ang(p.A, p.B, p.C),
+      h: ['直径に対する円周角は 90° です。', '角 ACB = 90° です。'], e: '角 ACB = 90°。\n180 − 90 − 32 = 58°' },
+    { t: '円にぴったりの四角形', q: '4つの頂点が円周上にある四角形です。角 x は何度？', p: { O, A: pol(O, 5, 105), B: pol(O, 5, 190), D: pol(O, 5, 340), C: pol(O, 5, 270) }, nm: { O: '' }, circ: [['O', 5]], d: 'AB BC CD DA', ang: 'BAD=75 BCD=x', ans: 105, u: '°', v: p => ang(p.B, p.C, p.D), keys: ['OB', 'OD'],
+      h: ['円の中心から B と D に線を引いてみましょう。', '向かい合う角の和は、中心のひとまわり 360° の半分です。'], e: '円に内接する四角形の、向かい合う角の和は 180°。\n180 − 75 = 105°' },
+    { t: '三平方の定理', q: '直角三角形の斜辺 AC の長さは何 cm？', p: { B: O, C: [8, 0], A: [0, 6] }, d: 'AB BC CA', ang: 'ABC=90', len: 'AB=6 BC=8 AC=x', ans: 10, u: 'cm', v: p => len(p.A, p.C),
+      h: ['直角三角形では（斜辺）² =（残りの辺）² + （残りの辺）²', '6² + 8² = 36 + 64 = 100'], e: '6² + 8² = 100 = 10²。\nAC = 10 cm' },
+    { t: 'かくれた高さ', q: 'AB = AC = 13cm、BC = 10cm の三角形の面積は何 cm²？', p: { B: O, C: [10, 0], A: [5, 12], H: [5, 0] }, hide: 'H', d: 'AB BC CA', fill: 'ABC', len: 'AB=13 AC=13 BC=10', lenAt: { BC: .25 }, ans: 60, u: 'cm²', v: p => area(p.A, p.B, p.C), keys: ['AH'],
+      h: ['A から BC に垂線を引くと、BC が 5cm ずつに分かれます。', '高さ² = 13² − 5² = 169 − 25 = 144'], e: '垂線 AH を引くと BH = 5、AH² = 169 − 25 = 144 で AH = 12。\n10 × 12 ÷ 2 = 60 cm²' },
+    { t: '円の接線', q: 'PA は円 O の接線です。円の半径が 5cm、OP = 13cm のとき、PA の長さは何 cm？', p: (() => { const a = Math.acos(5 / 13) / G.R; return { O, P: [13, 0], A: pol(O, 5, a) }; })(), circ: [['O', 5]], d: 'OP PA', len: 'OP=13 PA=x', ans: 12, u: 'cm', v: p => len(p.P, p.A), keys: ['OA'],
+      h: ['中心 O と接点 A を結びましょう。', '接線と半径は垂直に交わります。直角三角形の完成です。'], e: '半径 OA を引くと ∠OAP = 90°。\nPA² = 13² − 5² = 144、PA = 12 cm' },
+    { t: 'いちばん短い道', q: 'A を出て、直線 ℓ 上の点 P に寄ってから B へ行きます。AP + PB がいちばん短くなるとき、その長さは何 cm？', p: (() => { const A = [0, 4], B = [12, 5], H = O, K = [12, 0], Z = [0, -4]; return { A, B, H, K, Z, P: X(Z, B, H, K), a: [-1.5, 0], b: [13.5, 0] }; })(), hide: 'Z', nm: { Z: 'A′' }, d: 'ab AP PB', dash: 'AH BK', txt: [['ℓ', [14.1, 0]]], ang: 'AHb=90 BKa=90', len: 'AH=4 BK=5 HK=12', lenAt: { HK: .72 }, ans: 15, u: 'cm', v: p => len(p.A, p.P) + len(p.P, p.B), keys: ['AZ', 'ZB', 'HZ'], keyAny: 1, model: ['HZ', 'ZB'],
+      h: ['A を直線 ℓ で折り返した点 A′ を考えましょう。', 'AP + PB = A′P + PB。A′ と B をまっすぐ結ぶと最短で、たて 4 + 5 = 9cm、よこ 12cm です。'], e: 'A を ℓ で折り返すと、最短の道は A′B の直線。\n9² + 12² = 225 = 15²、答えは 15 cm' },
+    { t: '回転する三角形', q: '△ABC と △ECD は正三角形で、B、C、D は一直線上にあります。AD と BE の交点を P とするとき、角 x は何度？', p: (() => { const B = [-6, 0], C = O, D = [4, 0], A = pol(O, 6, 120), E = pol(O, 4, 60); return { A, B, C, D, E, P: X(A, D, B, E) }; })(), d: 'AB BD CA CE ED AD BE', eq: 'AB=BC=CA CE=ED=DC', ang: 'APB=x', ans: 60, u: '°', v: p => ang(p.A, p.P, p.B),
+      h: ['△ACD ≡ △BCE でしたね。∠CAD = ∠CBE です。', 'BE と AC の交点のまわりに、リボンの形がかくれています。'], e: '∠CAD = ∠CBE なので、リボンの形から ∠APB = ∠ACB = 60°。\n△BCE は △ACD を 60° 回転したものだから、とも考えられます。' },
+    { t: '3つの正方形', q: '同じ大きさの正方形を3つならべました。3つの角 ●、■、▲ をたすと何度？', p: { A: [0, 3], B: O, a: [3, 3], C: [3, 0], b: [6, 3], D: [6, 0], c: [9, 3], E: [9, 0], q: [3, -3], r: [6, -3], s: [9, -3] }, d: 'AB AE'.replace('AE', 'Ac cE BE aC bD AC AD AE'), eq: 'AB=BC=CD=DE', ang: 'ACB=● ADB=■ AEB=▲', free: 1, ans: 90, u: '°', v: p => ang(p.A, p.C, p.B) + ang(p.A, p.D, p.B) + ang(p.A, p.E, p.B),
+      h: ['● は 45° です。残りの ■ + ▲ も 45° になる、と予想してみましょう。', '△ACD と △ECA は相似です（AC : CD = EC : CA = √2 : 1）。'], e: '1辺を1とすると AC = √2、CD = 1、CE = 2。\nAC : CD = EC : CA なので △ACD ∽ △ECA、∠CAD = ▲。\n● = ■ + ∠CAD = ■ + ▲ = 45° だから、合計 90°' },
+    { t: '伝説の難問', q: 'AB = AC の二等辺三角形で、∠A = 20° です。角 x は何度？（ラングレーの問題）', p: (() => { const B = O, C = [4, 0], A = asa(4, 80, 80), D = X(B, pol(B, 1, 60), A, C), E = X(C, pol(C, 1, 130), A, B), F = X(B, pol(B, 1, 20), A, C); return { A, B, C, D, E, F }; })(), hide: 'F', d: 'AB BC CA BD CE DE', eq: 'AB=AC', ang: 'DBC=60 ECB=50 BDE=x', ans: 30, u: '°', v: p => ang(p.B, p.D, p.E), keys: ['BF', 'EF'], keyAny: 1, model: ['BF', 'EF'],
+      h: ['AC 上に、∠CBF = 20° となる点 F をとって、B と F を結びましょう。', 'BC = BF = BE となり、△BEF は正三角形です。さらに FB = FD にも気づけますか？'], e: 'AC 上に ∠CBF = 20° の点 F をとると BC = BF = BE で、△BEF は正三角形。\n∠FBD = ∠FDB = 40° より FD = FB = FE。\n∠EFD = 40° だから ∠FDE = 70°、x = 70 − 40 = 30°' },
+  ]);
+  return W.flatMap((w, i) => w.map((q, j) => ({ type: 'num', ...q, id: `${i + 1}-${j + 1}`, w: i, n: j })));
+})();
+if (typeof module !== 'undefined') module.exports = { G, WORLDS, PROBLEMS };
+</script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const pick = a => a[Math.floor(Math.random() * a.length)], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mx = p => p.map(([x, y]) => [100 - x, y]);
+
+/* ── 折り紙の動物：1匹10ピース ── */
+const cat = [[[18,10],[16,42],[40,28]], [[16,42],[40,28],[50,50]], [[16,42],[50,50],[28,76]], [[28,76],[50,50],[50,92]]];
+const rab = [[[30,4],[42,10],[45,40],[28,38]], [[28,38],[45,40],[50,58],[20,62]], [[20,62],[50,58],[34,88]], [[34,88],[50,58],[50,95]]];
+const fox = [[[12,8],[10,44],[38,30]], [[38,30],[50,30],[50,56]], [[10,44],[38,30],[50,56]], [[10,44],[50,56],[42,80]]];
+const but = [[[48,34],[10,10],[6,40]], [[48,34],[6,40],[22,54],[48,52]], [[48,52],[22,54],[14,76]], [[48,52],[14,76],[34,90],[48,68]]];
+const both = a => a.flatMap(p => [p, mx(p)]);
+const oct = (r, i) => [50 + r * Math.cos((i * 45 + 22.5) * Math.PI / 180), 52 + r * Math.sin((i * 45 + 22.5) * Math.PI / 180)];
+const PETS = [
+  { c: ['#ff7a59','#ffa07a','#f2552c','#ffc3a0'], eye: [[25,47]], p: [[[8,50],[30,26],[42,50]],[[30,26],[55,22],[42,50]],[[55,22],[74,44],[42,50]],[[74,44],[74,56],[42,50]],[[74,56],[55,78],[42,50]],[[55,78],[30,74],[42,50]],[[30,74],[8,50],[42,50]],[[74,44],[95,22],[86,50],[74,50]],[[74,50],[86,50],[95,78],[74,56]],[[30,26],[46,6],[55,22]]] },
+  { c: ['#f59ab5','#ffc2d1','#ea6f95','#ffdce5'], eye: [[36,50],[64,50]], p: [...both(cat), [[40,28],[60,28],[50,50]], [[43,60],[57,60],[50,69]]] },
+  { c: ['#6fa8ff','#a9ccff','#3d7ff0','#c9a7ff'], eye: [], p: [...both(but), [[48,30],[52,30],[53,80],[47,80]], [[50,14],[56,23],[50,30],[44,23]]] },
+  { c: ['#c9a7ff','#e2d0ff','#a77cf2','#f3e9ff'], eye: [[36,60],[64,60]], p: [...both(rab), [[45,40],[55,40],[50,58]], [[44,68],[56,68],[50,76]]] },
+  { c: ['#58c08a','#8fdcb0','#2f9e68','#c4e59a'], eye: [[89,54]], p: [[[50,62],[14,62],[22,38]],[[50,62],[22,38],[42,22]],[[50,62],[42,22],[62,24]],[[50,62],[62,24],[78,42]],[[50,62],[78,42],[84,62]],[[80,50],[94,42],[99,58],[84,62]],[[14,62],[3,70],[22,66]],[[66,66],[82,62],[78,82],[66,82]],[[20,62],[36,66],[34,82],[22,82]],[[14,62],[84,62],[66,70],[34,70]]] },
+  { c: ['#ff9a3d','#ffbd7d','#ee7a14','#fff0dc'], eye: [[34,48],[66,48]], p: [...both(fox), [[42,80],[50,56],[58,80]], [[42,80],[58,80],[50,95]]] },
+  { c: ['#4d6bd8','#8ba2f0','#33499f','#eef2ff'], eye: [[43,18],[57,18]], p: [[[50,5],[66,20],[50,30],[34,20]],[[50,30],[66,56],[34,56]],[[44,24],[56,24],[50,34]],[[34,56],[66,56],[74,80],[50,89],[26,80]],[[34,20],[50,30],[34,56],[26,80],[29,40]],mx([[34,20],[50,30],[34,56],[26,80],[29,40]]),[[29,40],[10,66],[27,70]],mx([[29,40],[10,66],[27,70]]),[[29,82],[48,89],[28,96]],mx([[29,82],[48,89],[28,96]])] },
+  { c: ['#35a9c9','#7ccfe3','#1d86a6','#c5ecf5'], eye: [[22,48]], p: [[[6,52],[28,32],[40,56]],[[28,32],[58,33],[40,56]],[[58,33],[78,52],[40,56]],[[6,52],[40,56],[20,74]],[[20,74],[40,56],[56,76]],[[40,56],[78,52],[56,76]],[[78,52],[70,45],[88,28]],[[88,28],[70,16],[84,13]],[[88,28],[99,9],[99,27]],[[32,29],[20,8],[32,15],[44,8]]] },
+  { c: ['#ef5a6f','#ff96a3','#d43a52','#ffd3d8'], eye: [[18,27]], p: [[[22,20],[4,34],[28,31]],[[22,20],[28,31],[48,66],[40,70]],[[40,70],[51,58],[51,86]],[[51,58],[64,68],[51,86]],[[51,58],[34,8],[58,36]],[[51,58],[58,36],[64,68]],[[58,36],[76,5],[64,68]],[[76,5],[80,50],[64,68]],[[64,68],[97,28],[84,66]],[[64,68],[84,66],[60,78]]] },
+  { c: ['#f0a63a','#ffc870','#d9822b','#ffe3ad'], eye: [[41,48],[59,48]], p: [...Array.from({ length: 8 }, (_, i) => [oct(27, i), [50 + 46 * Math.cos((i * 45 + 45) * Math.PI / 180), 52 + 46 * Math.sin((i * 45 + 45) * Math.PI / 180)], oct(27, i + 1)]), Array.from({ length: 8 }, (_, i) => oct(27, i)), [[43,57],[57,57],[50,66]]] },
+];
+const NOSE = { 1: 9, 3: 9, 5: 9, 6: 2, 9: 9 };
+function pet(w, on, fresh = -1) {
+  const a = PETS[w];
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${WORLDS[w].a}">` + a.p.map((p, i) => {
+    const s = p.map(q => q.join()).join(' ');
+    const f = NOSE[w] === i ? (w === 6 ? '#ffb52e' : '#4a2b3a') : w === 5 && (i === 6 || i === 7) ? a.c[3] : w === 6 && (i === 1 || i === 3) ? a.c[3] : w === 9 && i === 8 ? a.c[3] : a.c[i % (w === 9 || w === 6 ? 3 : 4)];
+    return on(i) ? `<polygon points="${s}" fill="${f}" stroke="#fff" stroke-width=".7" stroke-linejoin="round"${i === fresh ? ' class="new"' : ''}/>` : `<polygon points="${s}" fill="var(--ink)" fill-opacity=".05" stroke="var(--ink)" stroke-opacity=".45" stroke-width=".7" stroke-dasharray="2 1.8"/>`;
+  }).join('') + (a.p.every((_, i) => on(i)) ? a.eye.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.7" fill="#26202e"/><circle cx="${x + .9}" cy="${y - .9}" r=".9" fill="#fff"/>`).join('') : '') + '</svg>';
+}
+
+/* ── ことば ── */
+const PRAISE = {
+  perfect: ['ひらめきが光った！一発正解！', 'おみごと！ヒントなしで満点です！', 'その目、図形が見えていますね！', 'すばらしい！名探偵の推理です！', '完ぺき！気持ちいい一発正解！', 'さすが！まよいのない正解です！', 'ブラボー！美しい解きっぷり！'],
+  aux: ['その補助線が決め手！おみごと！', '1本の線で世界が変わりましたね！', '補助線の名人あらわる！', 'カギの線を自分で見つけました！すごい！'],
+  comeback: ['あきらめない力、すばらしい！', 'まちがいを味方にしましたね！', 'ねばり勝ち！いちばん力がつく解き方です！', 'もう一度考えたのがえらい！正解！'],
+  hint: ['ヒントを上手に使えました！', 'なるほど、が1つふえましたね！', 'いい調子！次は自力でいけそう！', 'ヒントから答えまで、よくたどりました！'],
+  proof: ['すじ道の通った、りっぱな証明です！', '論理のリレー、ゴール！おみごと！', 'これでだれもが納得！名証明！'],
+  seen: ['解説を読んで解き直し、えらい！', '復習までできました！これで自分のものです！'],
+};
+const CHEER = [
+  ['おしい！もう一度、図をよく見てみよう。', 'ちょっとちがうみたい。でも、考え方は育っていますよ。', 'だいじょうぶ、ここからが面白いところ！', 'ナイスチャレンジ！ほかの見方もためしてみよう。'],
+  ['わかっている角や長さを、ペンで図に書きこんでみよう。', '線を1本足すと、見え方が変わるかも？', 'むずかしい問題ほど、解けたときうれしいですよ。', 'ヒントを見るのも、りっぱな作戦です。'],
+];
+const START = ['じっくりいこう。図がヒントをくれますよ。', 'さあ、どこから見えてくるかな？', '気になるところから、手を動かしてみよう。', 'わかる角や長さを1つずつふやしていこう。', '深呼吸して、図をながめてみよう。'];
+const RANKS = [[0, 'おりがみ見習い'], [10, 'さんかく探偵'], [25, '角度ハンター'], [40, '補助線つかい'], [60, '証明の達人'], [80, '図形の賢者'], [100, '伝説の図形名人']];
+
+/* ── 保存 ── */
+const KEY = 'origami-geo-v1', byId = Object.fromEntries(PROBLEMS.map(q => [q.id, q]));
+const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+let S = { s: {}, days: {}, aux: {}, ep: 0, last: '', snd: 1 };
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+let cloud = null, cloudReady = false, busy = false, dirty = false, sentAs = '';
+const shared = () => JSON.stringify({ s: S.s, days: S.days, aux: S.aux, ep: S.ep });
+const local = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+function save() { local(); dirty = true; push(); }
+async function push() {
+  if (!cloudReady || busy || !dirty) return;
+  const j = shared(); dirty = false; if (j === sentAs) return;
+  busy = true;
+  try { await cloud.set({ json: j }); sentAs = j; $('sync').textContent = '進みぐあいは自動で保存され、同じアカウントなら別の端末でも続きから遊べます。'; }
+  catch { dirty = true; $('sync').textContent = '進みぐあいは、この端末に保存しています。'; }
+  busy = false; if (dirty && sentAs === j) push();
+}
+function merge(r) {
+  if ((r.ep || 0) < S.ep) return;
+  if ((r.ep || 0) > S.ep) { S.s = r.s || {}; S.days = r.days || {}; S.aux = r.aux || {}; S.ep = r.ep; return; }
+  for (const k of ['s', 'days', 'aux']) for (const [i, v] of Object.entries(r[k] || {})) S[k][i] = Math.max(S[k][i] || 0, Number(v) || 0);
+}
+(async () => {
+  try {
+    const [user, db] = await Promise.all([window.claude.use('user'), window.claude.use('db')]);
+    if (!window.claude) return; const id = user && db && await user.id(); if (!id) return;
+    cloud = db.doc('data/users/' + id + '/progress');
+    cloud.onSnapshot(snap => {
+      if (snap.exists) try { const j = snap.data().json; if (j !== shared()) { merge(JSON.parse(j)); local(); if (!$('home').hidden) home(); } sentAs = j; } catch {}
+      if (!snap.metadata?.fromCache) { cloudReady = true; if (shared() !== sentAs && Object.keys(S.s).length + S.ep) dirty = true; push(); }
+    }, () => {});
+  } catch {}
+})();
+
+/* ── 音と紙ふぶき ── */
+let ac;
+function tone(ns, gap = .09, type = 'triangle') {
+  if (!S.snd) return;
+  try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); ns.forEach((n, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * gap; o.type = type; o.frequency.value = 440 * 2 ** (n / 12); g.gain.setValueAtTime(.13, t); g.gain.exponentialRampToValueAtTime(.001, t + .32); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .34); }); } catch {}
+}
+function confetti(n) {
+  if (still) return;
+  const c = $('fx'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, col = ['#ff5a36','#ffcf33','#3d7ff0','#58c08a','#f59ab5','#c9a7ff'];
+  const P = Array.from({ length: n }, () => ({ x: W * Math.random(), y: -20 - Math.random() * H * .5, v: 3 + Math.random() * 4, w: Math.random() * 6, s: 7 + Math.random() * 10, c: pick(col) })), t0 = performance.now(), D = n > 120 ? 4200 : 2400;
+  const f = t => { x.clearRect(0, 0, W, H); if (t - t0 > D) return; x.globalAlpha = Math.min(1, (D - t + t0) / 600); for (const p of P) { p.y += p.v; p.w += .08; p.x += Math.sin(p.w); x.save(); x.translate(p.x, p.y); x.rotate(p.w); x.scale(1, Math.cos(p.w * 1.7)); x.fillStyle = p.c; x.beginPath(); x.moveTo(0, -p.s); x.lineTo(p.s, p.s); x.lineTo(-p.s, p.s); x.fill(); x.restore(); } requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+
+/* ── ホーム ── */
+const done = q => S.s[q.id] > 0, count = w => PROBLEMS.filter(q => (w === undefined || q.w === w) && done(q)).length;
+function nextQ(from) {
+  const i = from ? PROBLEMS.indexOf(from) + 1 : 0, o = [...PROBLEMS.slice(i), ...PROBLEMS.slice(0, i)];
+  return o.find(q => !done(q)) || o.find(q => S.s[q.id] < 3) || o[0];
+}
+function streak() { let n = 0; const d = new Date(); if (!S.days[day(d)]) d.setDate(d.getDate() - 1); while (S.days[day(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
+const on = w => i => done(PROBLEMS[w * 10 + i]);
+function home() {
+  const n = count(), nx = nextQ(byId[S.last]), stars = Object.values(S.s).reduce((a, b) => a + b, 0), rank = RANKS.filter(r => r[0] <= n).pop()[1], up = RANKS.find(r => r[0] > n);
+  $('next').innerHTML = `${n === 100 ? '満点をめざす' : n ? 'つづきから' : 'さっそく始める'}<small>${nx.id}　${esc(nx.t)}</small>`;
+  $('next').onclick = () => open(nx);
+  $('bar').style.width = n + '%';
+  $('stat').innerHTML = [[n, '/ 100問'], [stars, '/ 300 ★'], [streak(), '日れんぞく'], [Object.keys(S.aux).length, '本のカギの線']].map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('') + `<div style="width:100%">称号「${rank}」${up ? `　あと${up[0] - n}問で「${up[1]}」` : ''}</div>`;
+  $('big').innerHTML = pet(nx.w, on(nx.w));
+  $('zoo').innerHTML = WORLDS.map((w, i) => `<article class="card" style="--c:${PETS[i].c[1]}"><div>${pet(i, on(i))}</div><div><h2>${i + 1}. ${w.t}</h2><small>${w.g}</small><br><small>${count(i) === 10 ? `${w.a}が完成！` : `${w.a}まで あと${10 - count(i)}枚`}</small><div class="nums">` +
+    PROBLEMS.slice(i * 10, i * 10 + 10).map(q => `<button data-q="${q.id}" class="${done(q) ? 'ok' : ''}${q === nx ? ' now' : ''}" aria-label="${q.id} ${esc(q.t)}${done(q) ? ` 星${S.s[q.id]}` : ''}">${q.n + 1}<i>${'★'.repeat(S.s[q.id] || 0)}</i></button>`).join('') + '</div></div></article>').join('');
+}
+$('zoo').onclick = e => { const b = e.target.closest('[data-q]'); if (b) open(byId[b.dataset.q]); };
+let armed = 0;
+$('reset').onclick = () => {
+  if (Date.now() - armed > 5000) { armed = Date.now(); $('reset').textContent = '記録がすべて消えます。もう一度おすと実行'; setTimeout(() => $('reset').textContent = '最初からやり直す', 5000); return; }
+  armed = 0; S = { ...S, s: {}, days: {}, aux: {}, ep: S.ep + 1, last: '' }; save(); $('reset').textContent = '最初からやり直す'; home(); scrollTo(0, 0);
+};
+function show(v) { $('home').hidden = v !== 'home'; $('play').hidden = v !== 'play'; scrollTo(0, 0); }
+$('back').onclick = () => { cur = null; home(); show('home'); };
+const sndLabel = () => $('snd').textContent = S.snd ? '音あり' : '音なし';
+$('snd').onclick = () => { S.snd = S.snd ? 0 : 1; local(); sndLabel(); tone([7]); };
+
+/* ── 図 ── */
+let cur = null, st = {}, M = {}, lines = [], tool = 'line', live = null, pend = null;
+const parts = s => (s || '').split(' ').filter(Boolean), W0 = 420;
+function setup(q) {
+  const xs = [], ys = [], put = ([x, y]) => { xs.push(x); ys.push(y); }, hid = q.hide || '';
+  for (const [k, v] of Object.entries(q.p)) if (!hid.includes(k) || q.w === 9 && k === 'Z') put(v);
+  for (const [o, r] of q.circ || []) { const [x, y] = q.p[o]; put([x - r, y - r]); put([x + r, y + r]); }
+  for (const t of q.txt || []) put(t[1]);
+  if (q.id === '5-9') put([15, 5]);
+  (q.box || []).forEach(put);
+  if (q.id === '6-10') for (const k of 'XYZ') put(q.p[k]);
+  if (q.id === '8-9') put(q.p.E);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), pad = 48;
+  const k = Math.min((W0 - 2 * pad) / (x1 - x0), 330 / (y1 - y0)), H = Math.max(210, (y1 - y0) * k + 2 * pad);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, T = ([x, y]) => [W0 / 2 + (x - cx) * k, H / 2 - (y - cy) * k];
+  M = { k, H, T, P: Object.fromEntries(Object.entries(q.p).map(([a, v]) => [a, T(v)])), segs: [...parts(q.d), ...parts(q.dash)] };
+}
+const vis = (q, c) => !(q.hide || '').includes(c) || st.solved;
+const L = (a, b, x = '') => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" ${x}/>`;
+const tx = (s, [x, y], a = '') => `<text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle" font-size="17" stroke="var(--paper)" stroke-width="4" paint-order="stroke" stroke-linejoin="round" ${a}>${esc(s)}</text>`;
+const unit = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+const shape = (l, [x, y]) => l === '■' ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" fill="var(--blue)"/>` : l === '▲' ? `<path d="M${x},${y - 6}l6,11h-12z" fill="var(--blue)"/>` : `<circle cx="${x}" cy="${y}" r="4.6" fill="${l === '●' ? 'var(--blue)' : 'var(--paper)'}" stroke="var(--blue)" stroke-width="2"/>`;
+const HOT = 'style="fill:var(--hot);font-size:21px;font-weight:900"';
+function figure(q) {
+  const P = M.P, o = [], late = [], sol = st.solved ? solution(q) : [], S1 = 'stroke="var(--line)" stroke-width="2.4" stroke-linecap="round"';
+  for (const f of parts(q.fill)) o.push(`<polygon points="${[...f].map(c => P[c].join()).join(' ')}" fill="var(--tint)"/>`);
+  if (q.path) o.push(...q.path.map(p => { const out = []; for (let i = 0; i < p.length;) { const c = p[i++]; if (c === 'Z') out.push('Z'); else if (c === 'M' || c === 'L') out.push(c + P[p[i++]].join()); else { const [r, big, ccw, e] = p.slice(i, i += 4); out.push(`A${r * M.k},${r * M.k} 0 ${big} ${ccw ? 0 : 1} ${P[e].join()}`); } } return `<path d="${out.join(' ')}" fill="var(--tint)" fill-rule="evenodd" ${S1}/>`; }));
+  for (const [c, r] of q.circ || []) o.push(`<circle cx="${P[c][0]}" cy="${P[c][1]}" r="${r * M.k}" fill="${q.cfill ? 'var(--tint)' : 'none'}" ${S1}/>`);
+  if (q.circ) o.push(`<circle cx="${P.O[0]}" cy="${P.O[1]}" r="3" fill="var(--line)"/>`);
+  for (const s of parts(q.dash)) o.push(L(P[s[0]], P[s[1]], 'stroke="var(--line)" stroke-width="1.8" stroke-dasharray="6 5"'));
+  for (const s of parts(q.d)) o.push(L(P[s[0]], P[s[1]], S1));
+  for (const s of parts(q.bold)) o.push(L(P[s[0]], P[s[1]], 'stroke="var(--line)" stroke-width="6" stroke-linecap="round"'));
+  // 角
+  for (const a of parts(q.ang)) {
+    const [n, l] = a.split('='), v = P[n[1]], u = unit(v, P[n[0]]), w = unit(v, P[n[2]]), deg = G.ang(q.p[n[0]], q.p[n[1]], q.p[n[2]]);
+    if (l === '90') { const s = 11, p1 = [v[0] + u[0] * s, v[1] + u[1] * s], p2 = [p1[0] + w[0] * s, p1[1] + w[1] * s], p3 = [v[0] + w[0] * s, v[1] + w[1] * s]; o.push(`<path d="M${p1}L${p2}L${p3}" fill="none" stroke="var(--line)" stroke-width="1.8"/>`); continue; }
+    const mark = '●○■▲'.includes(l), room = Math.min(...[n[0], n[2]].map(c => Math.hypot(P[c][0] - v[0], P[c][1] - v[1])));
+    const r = Math.min(deg < 25 ? 46 : deg < 45 ? 34 : 22, room * .6), d = Math.min(r + (mark ? 11 : deg < 25 ? 25 : deg < 60 ? 21 : 18), Math.max(room * .95, 30));
+    const s = u[0] * w[1] - u[1] * w[0] > 0 ? 1 : 0, col = l === 'x' ? 'var(--hot)' : 'var(--line)', b = unit([0, 0], [u[0] + w[0], u[1] + w[1]]);
+    o.push(`<path d="M${v}L${v[0] + u[0] * r},${v[1] + u[1] * r}A${r},${r} 0 0 ${s} ${v[0] + w[0] * r},${v[1] + w[1] * r}Z" fill="${col}" fill-opacity=".16"/><path d="M${v[0] + u[0] * r},${v[1] + u[1] * r}A${r},${r} 0 0 ${s} ${v[0] + w[0] * r},${v[1] + w[1] * r}" fill="none" stroke="${col}" stroke-width="1.8"/>`);
+    const c = [v[0] + b[0] * d, v[1] + b[1] * d];
+    late.push(mark ? shape(l, c) : tx(l === 'x' ? 'x' : l + '°', c, l === 'x' ? HOT : 'style="font-size:15px"'));
+  }
+  // 等しい長さ・平行
+  const tick = (s, i, par) => { const a = P[s[0]], b = P[s[1]], u = unit(a, b), t = par ? .78 : .5, m = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; for (let j = 0; j <= i; j++) { const z = (j - i / 2) * 5, c = [m[0] + u[0] * z, m[1] + u[1] * z]; o.push(par ? `<path d="M${c[0] - u[0] * 6 - u[1] * 5},${c[1] - u[1] * 6 + u[0] * 5}L${c}L${c[0] - u[0] * 6 + u[1] * 5},${c[1] - u[1] * 6 - u[0] * 5}" fill="none" stroke="var(--blue)" stroke-width="2.2"/>` : L([c[0] - u[1] * 7, c[1] + u[0] * 7], [c[0] + u[1] * 7, c[1] - u[0] * 7], 'stroke="var(--blue)" stroke-width="2.4"')); } };
+  parts(q.eq).forEach((g, i) => g.split('=').forEach(s => tick(s, i, 0)));
+  parts(q.par).forEach((g, i) => g.split('=').forEach(s => tick(s, i, 1)));
+  // 長さ
+  const ps = [...new Set(parts(q.d).join(''))].map(c => P[c]), G0 = [0, 1].map(i => ps.reduce((a, p) => a + p[i], 0) / ps.length);
+  for (const s of parts(q.len)) { const [n, l0] = s.split('='), l = l0.replace('!', ''), a = P[n[0]], b = P[n[1]], t = q.lenAt?.[n] || .5, u = unit(a, b), m = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], label = l === 'x' ? '?' : l + (q.unit || 'cm'); let nx = [-u[1], u[0]]; if ((m[0] - G0[0]) * nx[0] + (m[1] - G0[1]) * nx[1] < -.5) nx = [-nx[0], -nx[1]]; if (l0.includes('!')) nx = [-nx[0], -nx[1]]; const z = 14 + Math.abs(nx[0]) * (label.length * 4 - 2); late.push(tx(label, [Math.max(label.length * 4.5, Math.min(W0 - label.length * 4.5, m[0] + nx[0] * z)), m[1] + nx[1] * z], l === 'x' ? HOT : 'style="font-size:15px"')); }
+  for (const [s, at] of q.txt || []) late.push(tx(s, M.T(at)));
+  // 点の名前：いちばん広くあいた向きに置く
+  for (const c of Object.keys(P)) {
+    if (!/[A-Z]/.test(c) || !vis(q, c) || q.nm?.[c] === '') continue;
+    const v = P[c], dir = [], S2 = [...parts(q.d), ...parts(q.dash), ...(st.solved ? sol : [])];
+    for (const s of S2) { const a = P[s[0]], b = P[s[1]], la = Math.hypot(a[0] - v[0], a[1] - v[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]); if (Math.abs(la + lb - Math.hypot(a[0] - b[0], a[1] - b[1])) > .5) continue; for (const [e, z] of [[a, la], [b, lb]]) if (z > 2) dir.push(Math.atan2(e[1] - v[1], e[0] - v[0])); }
+    if (q.circ && c !== 'O') { const b = Math.atan2(P.O[1] - v[1], P.O[0] - v[0]); dir.push(b, b + 1.3, b - 1.3); }
+    if (q.path && !dir.length) dir.push(Math.atan2(M.H / 2 - v[1], W0 / 2 - v[0]));
+    let t = -Math.PI / 2;
+    if (dir.length) { const D = dir.map(a => (a + 9 * Math.PI) % (2 * Math.PI)).sort((a, b) => a - b); let g = -1; D.forEach((a, i) => { const n = i + 1 < D.length ? D[i + 1] : D[0] + 2 * Math.PI; if (n - a > g + .01) { g = n - a; t = (a + n) / 2 - Math.PI; } }); }
+    late.push(`<circle cx="${v[0]}" cy="${v[1]}" r="3.2" fill="var(--line)"/>` + tx(q.nm?.[c] || c, [v[0] + Math.cos(t) * 17, v[1] + Math.sin(t) * 17]));
+  }
+  const S3 = sol.map(s => L(P[s[0]], P[s[1]], 'stroke="var(--blue)" stroke-width="3.4" stroke-dasharray="9 6" stroke-linecap="round"')).join('');
+  return o.join('') + S3 + late.join('');
+}
+const solution = q => q.target || q.model || (q.keyAny ? (q.keys || []).slice(0, 1) : q.keys || []);
+const lineSvg = l => l.pen ? `<polyline points="${l.pen.map(p => p.map(v => v.toFixed(1)).join()).join(' ')}" fill="none" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : L(l.a, l.b, 'stroke="var(--hot)" stroke-width="3" stroke-linecap="round"') + (l.foot ? sq(l) : '');
+const sq = l => { const u = unit(l.b, l.a), w = l.foot, s = 10; return `<path d="M${l.b[0] + u[0] * s},${l.b[1] + u[1] * s}l${w[0] * s},${w[1] * s}l${-u[0] * s},${-u[1] * s}" fill="none" stroke="var(--hot)" stroke-width="1.8"/>`; };
+function draw() {
+  const b = $('board'); b.setAttribute('viewBox', `0 0 ${W0} ${M.H.toFixed(0)}`);
+  b.innerHTML = figure(cur) + '<g id="mine"></g>'; mine();
+}
+function mine() {
+  const g = $('mine'); if (!g) return;
+  let s = lines.map(lineSvg).join('');
+  if (live) { s += lineSvg(live); if (!live.pen) { s += `<circle cx="${live.b[0]}" cy="${live.b[1]}" r="7" fill="none" stroke="var(--hot)" stroke-width="2"/>`; if (live.note) s += tx(live.note, [Math.min(W0 - 34, Math.max(34, live.b[0])), Math.max(14, live.b[1] - 34)], HOT.replace('21', '16')); } }
+  if (pend) s += `<circle cx="${pend[0]}" cy="${pend[1]}" r="9" fill="var(--hot)" fill-opacity=".35" stroke="var(--hot)" stroke-width="2"/>`;
+  g.innerHTML = s;
+}
+
+/* ── 補助線：点・中点・垂直・平行に吸いつく ── */
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const allSegs = () => [...M.segs.map(s => [M.P[s[0]], M.P[s[1]]]), ...lines.filter(l => !l.pen).map(l => [l.a, l.b])];
+const onSeg = (p, [a, b], e = 1) => dist(p, a) + dist(p, b) - dist(a, b) < e;
+const near = (p, c, r) => { let m = null, d = r; for (const q of c) { const z = dist(p, q); if (z < d) { d = z; m = q; } } return m; };
+function spots() {
+  const sg = allSegs(), a = Object.keys(M.P).filter(c => vis(cur, c)).filter(c => /[A-Z]/.test(c) || M.segs.some(s => s.includes(c))).map(c => M.P[c]);
+  sg.forEach((s, i) => { a.push(s[0], s[1]); for (let j = 0; j < i; j++) { const x = G.X(...s, ...sg[j]); if (x && onSeg(x, s) && onSeg(x, sg[j])) a.push(x); } });
+  return a;
+}
+function snap(p, from) {
+  const R = 15, sg = allSegs(), hit = near(p, spots().filter(q => !from || dist(q, from) > 4), R);
+  if (hit) return { p: hit };
+  if (from) for (const s of sg) { const f = G.foot(from, ...s); if (dist(f, from) > 6 && dist(f, p) < R && onSeg(f, s)) return { p: f, note: '垂直', foot: unit(f, dist(s[0], f) > dist(s[1], f) ? s[0] : s[1]) }; }
+  const m = near(p, sg.map(s => G.mid(...s)), R); if (m && (!from || dist(m, from) > 4)) return { p: m, note: '中点' };
+  if (from && dist(p, from) > 30) {
+    const a = Math.atan2(p[1] - from[1], p[0] - from[0]); let best = null, bd = .062;
+    for (const s of sg) { const t = Math.atan2(s[1][1] - s[0][1], s[1][0] - s[0][0]); for (const [r, n] of [[0, '平行'], [Math.PI / 2, '垂直']]) { const d = Math.abs(Math.sin(a - t - r)); if (d < bd - (r ? .02 : 0)) { bd = d; best = { t: t + r, note: !r && Math.abs(Math.sin(Math.atan2(from[1] - s[0][1], from[0] - s[0][0]) - t)) * dist(from, s[0]) < 1 ? '延長' : n }; } } }
+    if (best) { const u = [Math.cos(best.t), Math.sin(best.t)], z = (p[0] - from[0]) * u[0] + (p[1] - from[1]) * u[1], e = [from[0] + u[0] * z, from[1] + u[1] * z]; const x = near(e, sg.map(s => { const x = G.X(from, e, ...s); return x && onSeg(x, s) && dist(x, from) > 6 ? x : null; }).filter(Boolean), R); return { p: x || e, note: best.note }; }
+  }
+  const e = near(p, sg.map(s => { const f = G.foot(p, ...s); return onSeg(f, s) ? f : null; }).filter(Boolean), 9);
+  return { p: e || p };
+}
+const at = e => { const r = $('board').getBoundingClientRect(); return [Math.min(W0 - 3, Math.max(3, (e.clientX - r.left) / r.width * W0)), Math.min(M.H - 3, Math.max(3, (e.clientY - r.top) / r.height * M.H))]; };
+const board = $('board'); let moved = false, pid = null;
+board.onpointerdown = e => {
+  if (!cur || st.solved || pid !== null) return; e.preventDefault(); pid = e.pointerId; try { board.setPointerCapture(pid); } catch {}
+  const p = at(e); moved = false;
+  if (tool === 'pen') live = { pen: [p] };
+  else if (pend) { const s = snap(p, pend); live = { a: pend, b: s.p, note: s.note, foot: s.foot }; moved = dist(s.p, pend) > 8; }
+  else { const s = snap(p); live = { a: s.p, b: s.p }; }
+  mine();
+};
+board.onpointermove = e => {
+  if (!live || e.pointerId !== pid) return; const p = at(e);
+  if (live.pen) live.pen.push(p); else { if (dist(p, live.a) > 10) moved = true; const s = moved ? snap(p, live.a) : { p: live.a }; Object.assign(live, { b: s.p, note: s.note, foot: s.foot }); }
+  mine();
+};
+board.onpointerup = e => {
+  if (!live || e.pointerId !== pid) return; pid = null; const l = live; live = null;
+  if (l.pen) { if (l.pen.length > 1) lines.push(l); }
+  else if (moved && dist(l.a, l.b) > 8) { pend = null; delete l.note; lines.push(l); tone([12], .05, 'sine'); judgeLine(l); }
+  else if (pend) pend = null; else { pend = l.a; tip('もう1か所をタップすると、線で結びます。'); }
+  mine();
+};
+board.onpointercancel = () => { live = null; pid = null; mine(); };
+function same(l, k, cover) {
+  const [a, b] = [...k].map(c => M.P[c]), u = unit(a, b), off = p => Math.abs((p[0] - a[0]) * u[1] - (p[1] - a[1]) * u[0]);
+  const v = unit(l.a, l.b); if (Math.abs(u[0] * v[1] - u[1] * v[0]) > .025 || off(l.a) > 4 || off(l.b) > 4) return false;
+  const t = p => (p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1], [s, e] = [t(l.a), t(l.b)].sort((x, y) => x - y), D = dist(a, b);
+  return (Math.min(e, D) - Math.max(s, 0)) / D >= cover;
+}
+const TIP = 'なぞると線が引けます。点・中点・交点・垂直・平行に吸いつきます。';
+function tip(s, hit) { $('tip').textContent = s; $('tip').className = hit ? 'hit' : ''; }
+function judgeLine(l) {
+  if (cur.type === 'draw' || !(cur.keys || []).some(k => same(l, k, .3))) return tip(TIP);
+  if (!st.aux) { st.aux = true; S.aux[cur.id] = 1; save(); tone([12, 16, 19, 24], .07); }
+  tip(pick(['ナイス補助線！その線がカギになりそうです。', 'いい線を見つけました！', 'その1本、すばらしいひらめきです！']), 1);
+}
+const setTool = t => { tool = t; pend = null; $('tl').setAttribute('aria-pressed', t === 'line'); $('tp').setAttribute('aria-pressed', t === 'pen'); tip(t === 'pen' ? '図に数字や印を自由に書きこめます。' : TIP); mine(); };
+$('tl').onclick = () => setTool('line'); $('tp').onclick = () => setTool('pen');
+$('un').onclick = () => { if (st.solved) return; if (pend) pend = null; else lines.pop(); mine(); };
+$('cl').onclick = () => { if (st.solved) return; lines = []; pend = null; mine(); };
+
+/* ── 出題 ── */
+function mix(a, id) { let s = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); const b = a.map((v, i) => [v, i]); for (let i = b.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = (s >>> 8) % (i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function open(q, keep) {
+  cur = q; S.last = PROBLEMS[PROBLEMS.indexOf(q) - 1]?.id || ''; local();
+  st = { miss: 0, hint: 0, val: '', sel: -1, fill: [], at: 0, order: [], ...keep?.st, solved: false }; lines = keep?.lines || []; live = pend = null; pid = null;
+  setup(q); show('play'); $('res').hidden = true; $('side').hidden = false;
+  $('ttl').innerHTML = `${esc(q.t)}<small>${q.w + 1}. ${WORLDS[q.w].t}　${q.n + 1}/10問</small>`;
+  $('pips').innerHTML = PROBLEMS.slice(q.w * 10, q.w * 10 + 10).map(p => `<i class="${done(p) ? 'ok' : ''}${p === q ? ' now' : ''}"></i>`).join('');
+  $('q').textContent = q.q; $('pet').innerHTML = pet(q.w, () => true);
+  say(pick(START)); hints(); draw(); setTool('line'); form(); sndLabel();
+}
+const say = s => $('msg').textContent = s;
+function hints() {
+  $('hints').innerHTML = cur.h.slice(0, st.hint).map(h => `<p>${esc(h)}</p>`).join('');
+  $('hint').textContent = st.hint < cur.h.length ? `ヒント ${st.hint}/${cur.h.length}` : '解説を見る';
+}
+$('hint').onclick = () => { if (st.hint < cur.h.length) { st.hint++; hints(); } else finish(true); };
+function blanks() { return [...cur.pf.matchAll(/\{([^}]+)\}/g)].map(m => m[1].split('|')); }
+function form(bad = []) {
+  const q = cur, a = $('ans'); let ready = true;
+  if (q.type === 'num') {
+    a.innerHTML = `<div id="val">${esc(st.val) || '<span style="opacity:.3">?</span>'}<small>${q.u}</small></div><div class="keys">${['7','8','9','⌫','4','5','6','.','1','2','3','0'].map(k => `<button data-k="${k}"${k === '⌫' ? ' aria-label="1文字消す"' : ''}>${k}</button>`).join('')}</div>`; ready = st.val !== '';
+  } else if (q.type === 'choice') {
+    a.innerHTML = `<div class="opts">${mix(q.opt, q.id).map(([o, i]) => `<button data-o="${i}" aria-pressed="${st.sel === i}">${esc(o)}</button>`).join('')}</div>`; ready = st.sel >= 0;
+  } else if (q.type === 'fill') {
+    const B = blanks(); let i = -1;
+    $('ans').innerHTML = `<div id="pf">${esc(q.pf).replace(/\{([^}]+)\}/g, () => { i++; const v = st.fill[i]; return `<button data-b="${i}" class="${bad.includes(i) ? 'bad' : i === st.at ? 'sel' : ''}">${v === undefined ? `（${i + 1}）` : esc(B[i][v])}</button>`; })}</div>` +
+      (st.at >= 0 ? `<div class="opts row">${mix(B[st.at], q.id + st.at).map(([o, k]) => `<button data-f="${k}" aria-pressed="${st.fill[st.at] === k}">${esc(o)}</button>`).join('')}</div>` : ''); ready = B.every((_, j) => st.fill[j] !== undefined);
+  } else if (q.type === 'order') {
+    const n = q.steps.length; a.innerHTML = `<div class="opts">${mix(q.steps, q.id).map(([s, i]) => { const k = st.order.indexOf(i); return `<button data-s="${i}" aria-pressed="${k >= 0}" class="${bad.includes(i) ? 'bad' : ''}">${k >= 0 ? k + 1 + '. ' : ''}${esc(s[1])}</button>`; }).join('')}</div>`; ready = st.order.length === n;
+  } else a.innerHTML = `<p style="margin-bottom:12px">図の上で線を引いたら「こたえる」をおしてください。</p>`;
+  $('ok').disabled = !ready;
+}
+function key(k) { if (k === '⌫') st.val = st.val.slice(0, -1); else if (st.val.length < 6 && !(k === '.' && (st.val.includes('.') || !st.val))) st.val += k; form(); }
+$('ans').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.k) key(d.k);
+  else if (d.o) { st.sel = +d.o; form(); }
+  else if (d.b) { st.at = +d.b; form(); }
+  else if (d.f) { st.fill[st.at] = +d.f; const n = blanks().findIndex((_, i) => st.fill[i] === undefined); st.at = n; form(); }
+  else if (d.s) { const i = +d.s, k = st.order.indexOf(i); if (k >= 0) st.order.splice(k, 1); else st.order.push(i); form(); }
+};
+addEventListener('keydown', e => {
+  if (!cur || st.solved || e.metaKey || e.ctrlKey) return;
+  if (cur.type === 'num' && /^[0-9.]$/.test(e.key)) key(e.key); else if (cur.type === 'num' && e.key === 'Backspace') key('⌫');
+  else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && !$('ok').disabled) { e.preventDefault(); $('ok').click(); }
+});
+$('ok').onclick = () => {
+  if (!cur || st.solved) return;
+  const q = cur; let ok, bad = [], msg = '';
+  if (q.type === 'num') ok = Math.abs(+st.val - q.ans) < 1e-6;
+  else if (q.type === 'choice') ok = st.sel === 0;
+  else if (q.type === 'fill') { bad = blanks().map((_, i) => i).filter(i => st.fill[i] !== 0); ok = !bad.length; msg = `おしい！あと${bad.length}か所です。色のついたところを見直そう。`; }
+  else if (q.type === 'order') { const g = [...q.steps].map(s => s[0]).sort((a, b) => a - b); bad = st.order.filter((s, i) => q.steps[s][0] !== g[i]); ok = !bad.length; msg = 'おしい！わくのついたカードの順番を見直そう。'; }
+  else { const l = lines.filter(l => !l.pen), t = q.target; ok = l.length === t.length && t.every(k => l.some(x => same(x, k, q.loose ? .3 : .93))); msg = l.length === t.length ? '' : `線は${t.length}本です。今は${l.length}本引かれています。`; }
+  if (ok) return finish(false);
+  st.miss++; tone([-5, -9], .12, 'sine');
+  say(msg || pick(CHEER[st.miss > 1 ? 1 : 0]));
+  if (q.type === 'num') st.val = ''; if (q.type === 'fill') st.at = bad[0]; form(bad);
+};
+function finish(seen) {
+  const q = cur, first = !done(q), before = count(); st.solved = !seen || 'seen'; pend = live = null;
+  let head, stars = 0, sub = '';
+  if (seen) { head = 'ここで知れば、次は解ける！'; sub = '解説を読んだら、もう一度ちょうせんしてピースをもらおう。'; st.seen = true; }
+  else {
+    stars = st.seen ? 1 : Math.max(1, 3 - (st.hint > 0) - (st.miss > 0));
+    head = pick(PRAISE[st.seen ? 'seen' : st.aux ? 'aux' : st.miss ? 'comeback' : st.hint ? 'hint' : q.type === 'fill' || q.type === 'order' ? 'proof' : 'perfect']);
+    S.s[q.id] = Math.max(S.s[q.id] || 0, stars); S.days[day()] = (S.days[day()] || 0) + 1; S.last = q.id; save();
+    const n = count(), w = count(q.w), r = RANKS.find(r => r[0] === n && n > before);
+    if (first && n === 100) { head = '100問たっせい！伝説の図形名人です！'; sub = '10ぴきの動物がぜんぶそろいました。ここまで続けたあなたが、いちばんすごい！'; confetti(320); tone([0, 4, 7, 12, 16, 19, 24, 28], .12); }
+    else if (first && w === 10) { head = `${WORLDS[q.w].a}が完成！おめでとう！`; sub = `「${WORLDS[q.w].t}」を全問クリアしました。`; confetti(200); tone([0, 4, 7, 12, 7, 12, 16], .12); }
+    else { sub = first ? `ピースを1枚ゲット！${WORLDS[q.w].a}の完成まで、あと${10 - w}枚。` : 'もう一度解いて、力をかためました。'; confetti(stars === 3 ? 60 : 30); tone(stars === 3 ? [0, 4, 7, 12] : [0, 4, 7]); }
+    if (r) sub += ` 称号「${r[1]}」になりました！`;
+    if (S.days[day()] % 5 === 0) sub += ` 今日は${S.days[day()]}問クリア。いい集中力です！`;
+  }
+  draw(); $('side').hidden = true; const R = $('res'), nx = nextQ(q); R.hidden = false;
+  R.innerHTML = `<div class="pet">${pet(q.w, on(q.w), !seen && first ? q.n : -1)}</div><p class="pr" aria-live="polite">${esc(head)}</p>${seen ? '' : `<div class="st" aria-label="星${stars}つ">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>`}<p class="sub">${esc(sub)}</p><p class="ex">${seen && q.type === 'choice' ? `こたえ：${esc(q.opt[0])}\n` : ''}${seen && q.type === 'fill' ? `こたえ：${blanks().map((b, i) => `（${i + 1}）${esc(b[0])}`).join('　')}\n` : ''}${seen && q.type === 'order' ? q.steps.map((s, i) => `${i + 1}. ${esc(s[1])}`).join('\n') + '\n' : ''}${esc(q.e)}</p><div class="row"><button id="again">もう一度</button>${`<button class="go" id="nx">次の問題へ</button>`}</div>`;
+  $('again').onclick = () => { const s = st.seen; open(q); st.seen = s; }; $('nx').onclick = () => open(nx);
+  tip(solution(q).length ? '青い点線は、解説に出てくる線です。' : '');
+  $('pips').children[q.n].classList.toggle('ok', done(q));
+  if (innerWidth <= 760) R.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+}
+
+/* ── 起動（ページ更新時は解きかけを復元） ── */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => cur ? { id: cur.id, lines, st } : {});
+const start = d => { home(); if (d?.id && byId[d.id] && !d.st?.solved) open(byId[d.id], d); };
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body></html>
