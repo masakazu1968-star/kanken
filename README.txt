@@ -22,3 +22,9 @@
 中学・高校の理科・物理・化学 120問。入れ方は上と同じで、Safari で開いて「ホーム画面に追加」し、アイコンから一度開くと、以後は通信なしで使えます。
 中身を直したときは rika/sw.js の「rika-v1」の番号を上げてください（上げないと、入れ終わった iPhone に反映されません）。
 ※ 見出しの文字: M PLUS Rounded 1c (SIL Open Font License 1.1、rika/font-LICENSE.txt)
+
+■ おとなの公共すごろく（koukyou フォルダ）
+住所: https://masakazu1968-star.github.io/kanken/koukyou/
+高校の公共・政治経済 14テーマ112問（2026年のニュース問題つき）。入れ方は上と同じで、Safari で開いて「ホーム画面に追加」し、アイコンから一度開くと、以後は通信なしで使えます。
+中身を直したときは koukyou/sw.js の「koukyou-v1」の番号を上げてください（上げないと、入れ終わった iPhone に反映されません）。
+※ 見出しの文字: Dela Gothic One (SIL Open Font License 1.1、koukyou/font-LICENSE.txt)
