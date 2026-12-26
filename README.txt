@@ -28,3 +28,10 @@
 高校の公共・政治経済 14テーマ112問（2026年のニュース問題つき）。入れ方は上と同じで、Safari で開いて「ホーム画面に追加」し、アイコンから一度開くと、以後は通信なしで使えます。
 中身を直したときは koukyou/sw.js の「koukyou-v1」の番号を上げてください（上げないと、入れ終わった iPhone に反映されません）。
 ※ 見出しの文字: Dela Gothic One (SIL Open Font License 1.1、koukyou/font-LICENSE.txt)
+
+■ 麻雀トレーナー（mahjong フォルダ）
+住所: https://masakazu1968-star.github.io/kanken/mahjong/
+個性派CPU 3人と打つ4人打ち麻雀。役・点数計算・押し引きの練習用（喰いタン・割れ目・赤ドラ・槍槓などルール選択可）。入れ方は上と同じで、Safari で開いて「ホーム画面に追加」し、アイコンから一度開くと、以後は通信なしで使えます。
+mahjong/index.html は1ファイルだけで動きます（画像・プログラム入り）。パソコンならこのファイルを配ってダブルクリックで開くだけでも遊べます。
+中身を直したときは mahjong/sw.js の「mahjong-v1」の番号を上げてください（上げないと、入れ終わった iPhone に反映されません）。
+※ 牌の画像: FluffyStuff「riichi-mahjong-tiles」(CC0 パブリックドメイン)  https://github.com/FluffyStuff/riichi-mahjong-tiles

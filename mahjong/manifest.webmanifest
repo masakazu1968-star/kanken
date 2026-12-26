@@ -1,0 +1,16 @@
+{
+  "name": "麻雀トレーナー",
+  "short_name": "麻雀トレーナー",
+  "description": "個性派CPUと4人打ち。役・点数計算・押し引きを覚える麻雀練習アプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1a12",
+  "theme_color": "#0a1a12",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
