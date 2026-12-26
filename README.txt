@@ -39,9 +39,11 @@ mahjong/index.html は1ファイルだけで動きます（画像・プログラ
 ■ あそび（asobi フォルダ）
 あそびの広場（トランプ・花札・麻雀）: https://masakazu1968-star.github.io/kanken/asobi/
 パズル・占いの広場: https://masakazu1968-star.github.io/kanken/puzzle/
-トランプ・花札・パズル・占い。成績は端末のブラウザに保存されます。開くには通信が必要です。
+トランプ・花札・パズル・占い。成績は端末のブラウザに保存されます。通信ありで一度広場を開けば、以後は圏外でも使えます（asobi/sw.js・puzzle/sw.js）。
+ファイルを増やしたら sw.js の一覧に足して v1 の番号を上げる。
 ※ こいこいの札の絵: Louie Mantia「Hanafuda」CC BY-SA 4.0（画面下に表示）
 
 ■ お経（okyo フォルダ）
+一度通信ありで開けば圏外でも使えます（okyo/sw.js）。
 浄土真宗: https://masakazu1968-star.github.io/kanken/okyo/jodoshinshu.html
 般若心経: https://masakazu1968-star.github.io/kanken/okyo/hannya-shingyo.html
