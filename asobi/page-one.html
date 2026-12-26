@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アメリカンページワン 4人対戦</title>
+<style>
+:root{--felt:#14573a;--felt2:#0f4630;--card:#fff;--ink:#1d2b24;--red:#c62828;--gold:#f6c343;--accent:#ff7043}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:#0b2e21;color:#fff;min-height:100vh}
+#app{max-width:880px;margin:0 auto;padding:8px 10px 24px}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:16px;margin:0;flex:1;min-width:160px}
+.score{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.score span{background:rgba(255,255,255,.12);padding:3px 8px;border-radius:10px}
+.score span.me{background:rgba(246,195,67,.3)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:#fff;color:var(--ink);font-weight:700}
+button.sub{background:rgba(255,255,255,.15);color:#fff;padding:6px 10px;font-size:13px}
+button.pri{background:var(--gold)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.table{background:radial-gradient(ellipse at center,var(--felt) 0%,var(--felt2) 100%);border-radius:18px;padding:10px;border:3px solid #0a3524}
+.row{display:flex;justify-content:center}
+.mid{display:grid;grid-template-columns:90px 1fr 90px;gap:6px;align-items:center;margin:6px 0}
+.opp{text-align:center;padding:6px 4px;border-radius:12px;border:2px solid transparent;transition:.2s}
+.opp.act{border-color:var(--gold);background:rgba(246,195,67,.15)}
+.opp .nm{font-size:13px;font-weight:700}
+.opp .ct{font-size:22px;font-weight:800;line-height:1.1}
+.opp .ct small{font-size:11px;font-weight:400}
+.opp.low .ct{color:var(--gold)}
+.opp .fan{height:26px;position:relative;margin:2px auto 0;width:70px}
+.opp .fan i{position:absolute;top:0;width:14px;height:22px;border-radius:3px;background:repeating-linear-gradient(45deg,#2b5fb3,#2b5fb3 3px,#1f4a91 3px,#1f4a91 6px);border:1px solid #fff}
+.opp .tag{font-size:11px;color:var(--gold);min-height:14px}
+.center{display:flex;flex-direction:column;align-items:center;gap:6px}
+.piles{display:flex;gap:18px;align-items:center}
+.pile{text-align:center;font-size:11px;opacity:.95}
+.back{width:58px;height:84px;border-radius:7px;border:2px solid #fff;background:repeating-linear-gradient(45deg,#2b5fb3,#2b5fb3 5px,#1f4a91 5px,#1f4a91 10px);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.cd{width:58px;height:84px;border-radius:7px;background:var(--card);color:var(--ink);border:1px solid #bbb;position:relative;box-shadow:0 2px 5px rgba(0,0,0,.35);user-select:none;flex:0 0 auto}
+.cd.r{color:var(--red)}
+.cd .rk{position:absolute;top:3px;left:5px;font-size:17px;font-weight:800;line-height:1}
+.cd .su{position:absolute;top:21px;left:5px;font-size:15px;line-height:1}
+.cd .bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;opacity:.9}
+.cd.jk{background:linear-gradient(135deg,#fff,#ffe9b0);color:#6a1b9a}
+.cd.jk .bg{font-size:11px;flex-direction:column;font-weight:800}
+.cd.big{width:70px;height:100px}
+.cd.big .rk{font-size:21px}.cd.big .su{font-size:18px;top:26px}.cd.big .bg{font-size:38px}
+.status{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px}
+.chip{background:rgba(0,0,0,.35);border-radius:12px;padding:3px 10px}
+.chip.suit{font-size:15px;font-weight:800;background:#fff;color:var(--ink)}
+.chip.suit.r{color:var(--red)}
+.chip.atk{background:var(--accent);font-weight:800}
+.msg{min-height:38px;text-align:center;font-size:14px;margin:6px 4px;font-weight:600}
+.hint{background:rgba(246,195,67,.18);border:1px solid var(--gold);border-radius:10px;padding:7px 10px;font-size:13px;margin:4px 0;display:none}
+.hint.on{display:block}
+.hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 2px;min-height:96px}
+.hand .cd{cursor:pointer;transition:transform .12s}
+.hand .cd.ok{box-shadow:0 0 0 3px var(--gold),0 3px 8px rgba(0,0,0,.5);transform:translateY(-6px)}
+.hand .cd.ng{opacity:.55}
+.hand .cd.hl{box-shadow:0 0 0 4px var(--accent),0 0 14px 4px var(--accent);transform:translateY(-12px)}
+.hand .cd.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.acts button.on{background:var(--accent);color:#fff}
+.acts button.catch{background:#e53935;color:#fff;animation:pu .6s infinite alternate}
+@keyframes pu{to{transform:scale(1.08)}}
+.log{margin-top:8px;max-height:110px;overflow:auto;font-size:12px;opacity:.85;background:rgba(0,0,0,.25);border-radius:10px;padding:6px 10px}
+.log div{padding:1px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
+.modal.on{display:flex}
+.box{background:#fff;color:var(--ink);border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:16px 18px}
+.box h2{margin:0 0 8px;font-size:18px}
+.box h3{margin:12px 0 4px;font-size:14px}
+.box p,.box li{font-size:13.5px;line-height:1.65;margin:3px 0}
+.box ul{padding-left:20px;margin:4px 0}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{background:#eceff1;padding:6px 12px;font-size:13px}
+.tabs button.on{background:var(--felt);color:#fff}
+.suits{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.suits button{font-size:34px;width:68px;height:68px;padding:0;background:#f5f5f5}
+.suits button.r{color:var(--red)}
+.suits button.rec{outline:4px solid var(--gold)}
+table.res{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.res td,table.res th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:right}
+table.res td:first-child,table.res th:first-child{text-align:left}
+.kv{background:#fff8e1;border-left:4px solid var(--gold);padding:6px 10px;margin:6px 0;font-size:13px;border-radius:4px}
+label.set{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.banner{display:flex;visibility:hidden;min-height:78px;width:100%;margin:6px auto 0;max-width:420px;background:rgba(246,195,67,.95);color:#1d2b24;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15px;text-align:center;align-items:center;justify-content:center;gap:10px}
+.banner.on{visibility:visible}
+.banner .cd{width:44px;height:64px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.banner .cd .rk{font-size:14px}.banner .cd .su{font-size:12px;top:17px}.banner .cd .bg{font-size:22px}
+.opp.think{border-color:var(--gold);background:rgba(246,195,67,.28);transform:scale(1.07);box-shadow:0 0 14px rgba(246,195,67,.6)}
+.opp .pv{min-height:24px;font-size:11px;color:var(--gold);font-weight:700}
+.stepbtn{background:var(--gold);animation:pu .6s infinite alternate}
+@media(max-width:520px){.mid{grid-template-columns:64px 1fr 64px}.opp .fan{width:50px}.opp .ct{font-size:18px}.cd{width:52px;height:76px}.back{width:52px;height:76px}.cd.big{width:62px;height:90px}.hand{gap:4px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>🃏 アメリカンページワン（4人対戦）</h1>
+  <div class="score" id="score"></div>
+  <button class="sub" onclick="openInfo('rule')">ルール・コツ</button>
+</header>
+<div class="table">
+  <div class="row"><div class="opp" id="o2"></div></div>
+  <div class="mid">
+    <div class="opp" id="o1"></div>
+    <div class="center">
+      <div class="piles">
+        <div class="pile"><div class="back" id="deckc">山</div>山札</div>
+        <div class="pile"><div id="topc"></div><span id="topl">場札</span></div>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="banner" id="banner" onclick="stepNext()"></div>
+    </div>
+    <div class="opp" id="o3"></div>
+  </div>
+</div>
+<div class="msg" id="msg"></div>
+<div class="hint" id="hint"></div>
+<div class="hand" id="hand"></div>
+<div class="acts" id="acts"></div>
+<div class="log" id="log"></div>
+</div>
+
+<div class="modal" id="suitModal"><div class="box"><h2>マークを指定</h2><p id="suitRec"></p><div class="suits" id="suitBtns"></div></div></div>
+<div class="modal" id="resModal"><div class="box" id="resBox"></div></div>
+<div class="modal" id="infoModal"><div class="box">
+  <div class="tabs">
+    <button id="t_rule" onclick="tab('rule')">ルール</button>
+    <button id="t_tips" onclick="tab('tips')">勝つコツ</button>
+    <button id="t_set" onclick="tab('set')">設定</button>
+  </div>
+  <div id="infoBody"></div>
+  <div style="text-align:right;margin-top:10px"><button class="pri" onclick="closeInfo()">閉じる</button></div>
+</div></div>
+
+<script>
+const NM=['あなた','ケンタ','ミサキ','タクミ'];
+const SYM={S:'♠',H:'♥',D:'♦',C:'♣'};
+const SJ={S:'スペード',H:'ハート',D:'ダイヤ',C:'クラブ'};
+const RL=r=>r===1?'A':r===11?'J':r===12?'Q':r===13?'K':String(r);
+const isJoker=c=>c.s==='X', isWild=c=>isJoker(c)||c.r===8;
+const lab=c=>isJoker(c)?'ジョーカー':SYM[c.s]+RL(c.r);
+const pts=c=>isWild(c)?50:[2,3,11,12].includes(c.r)?20:(c.r===10||c.r===13)?10:c.r;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const S={penalty:true,coach:false,hand:5,stack:true,speed:'slow'};
+let uid=0,tok=0,round=0,total=[0,0,0,0],G=null,logs=[];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function mkDeck(){const d=[];for(const s of 'SHDC')for(let r=1;r<=13;r++)d.push({id:uid++,s,r});d.push({id:uid++,s:'X',r:0},{id:uid++,s:'X',r:0});return d}
+const special=c=>isJoker(c)||[2,3,8,11,12].includes(c.r);
+const sOrd={S:0,H:1,D:2,C:3,X:4};
+function sortHand(p){G.hands[p].sort((a,b)=>sOrd[a.s]-sOrd[b.s]||a.r-b.r)}
+const topC=()=>G.discard[G.discard.length-1];
+const nb=(p,d)=>((p+d)%4+4)%4;
+
+function newRound(){
+  tok++;
+  G={deck:shuffle(mkDeck()),discard:[],hands:[[],[],[],[]],dir:1,pending:0,pendingRank:null,curSuit:null,phase:'busy',turn:round%4,over:false,catch:null,declared:false,drawn:null,msg:'',
+     stats:{wildEarly:0,forgot:0,missed:0,caught:0,attacked:0,attackReturned:0},token:tok};
+  for(let i=0;i<S.hand;i++)for(let p=0;p<4;p++)G.hands[p].push(G.deck.pop());
+  let c;do{c=G.deck.pop();if(special(c)){G.deck.unshift(c);c=null}}while(!c);
+  G.discard.push(c);G.curSuit=c.s;
+  for(let p=0;p<4;p++)sortHand(p);
+  logs=[];say(`ラウンド${round+1}開始！ 最初は${NM[G.turn]}から`);
+  closeModal('resModal');hideHint();loop();
+}
+function say(t){G.msg=t;logs.push(t);if(logs.length>60)logs.shift();renderMsg()}
+
+function canPlay(c){
+  if(G.pending>0)return S.stack&&c.r===G.pendingRank;
+  if(isWild(c))return true;
+  return c.s===G.curSuit||c.r===topC().r;
+}
+function drawCards(p,n){const got=[];for(let i=0;i<n;i++){
+  if(!G.deck.length){const t=G.discard.pop();G.deck=shuffle(G.discard);G.discard=[t];if(!G.deck.length)break}
+  const c=G.deck.pop();G.hands[p].push(c);got.push(c)}sortHand(p);return got}
+function advance(skip){let n=nb(G.turn,G.dir);if(skip)n=nb(n,G.dir);G.turn=n;G.declared=false;G.drawn=null}
+function clearCatch(actor){if(G.catch&&G.catch.p!==actor){if(G.catch.p!==0)G.stats.missed++;G.catch=null}}
+
+/* ---------- 思考（CPUとヒント共通） ---------- */
+function bestSuit(p,exclude){const cnt={S:0,H:0,D:0,C:0};G.hands[p].forEach(c=>{if(c!==exclude&&!isJoker(c))cnt[c.s]++});
+  let best=null,m=-1;for(const s of 'SHDC'){if(cnt[s]>m){m=cnt[s];best=s}}return m<=0?G.curSuit:best}
+function choose(p){
+  const h=G.hands[p];let pl=h.filter(canPlay);
+  if(G.drawn&&p===G.turn)pl=pl.filter(c=>c===G.drawn);
+  if(!pl.length)return null;
+  if(G.pending>0){const c=pl[0];return{card:c,suit:bestSuit(p,c),reason:`攻撃を受けているので、同じ札で返せます。枚数が上乗せされて次の人に回り、自分は引かずに済みます`}}
+  const nx=nb(p,G.dir),pv=nb(p,-G.dir);const nc=G.hands[nx].length,pc=G.hands[pv].length;
+  let best=null;
+  for(const c of pl){
+    const rest=h.filter(x=>x!==c);let tot=0,top1=[0,''];
+    const add=(v,t)=>{tot+=v;if(v>top1[0])top1=[v,t]};
+    const chain=rest.filter(x=>!isWild(x)&&(x.s===c.s||x.r===c.r)).length;
+    add(chain*1.2,'このあと同じマーク・数字で続けて出せる札が手元に多いので、流れを作りやすい');
+    if(isWild(c)){
+      if(h.length<=2)add(9,'手札が残り少ないので、ワイルドで一気にあがりを狙える');
+      else add(-9,'');
+    }
+    if(c.r===2||c.r===3||isJoker(c)){
+      if(nc<=3)add(8,`次の人は残り${nc}枚。攻撃で引かせれば、あがりを遠ざけられる`);
+      else add(0.6,'攻撃札は、相手の枚数が減るまで温存するのも手');
+      add(rest.filter(x=>x.r===c.r).length*1.5,'同じ数字の攻撃札を持っているので、受けても返せる');
+    }
+    if(c.r===11){if(nc<=2)add(7,`次の人は残り${nc}枚。スキップで飛ばして、あがりを阻止`);else add(0.6,'スキップは、相手が危なくなるまで温存してもOK')}
+    if(c.r===12){if(nc<=2&&pc>2)add(7,'リバースで、残り枚数の少ない人に順番が回らないようにできる');else add(0.3,'')}
+    add(pts(c)/25,'点数の高い札を先に手放すと、負けたときの失点が小さくなる');
+    if(!best||tot>best.tot)best={tot,c,why:top1[1]||'他に良い選択肢がない'};
+  }
+  let reason=best.why;
+  if(isWild(best.c)&&h.length>2&&pl.every(isWild))reason='出せるのが8/ジョーカーだけです。温存したいところですが、出せる札がこれしかありません（引くのは反則）';
+  else if(isWild(best.c)&&h.length>2)reason='他の札より点数が高く、ここで使うのが最善と判断';
+  return{card:best.c,suit:bestSuit(p,best.c),reason}
+}
+
+/* ---------- 進行 ---------- */
+function loop(){
+  if(G.over)return;const p=G.turn,tk=G.token;render();
+  if(p===0){G.phase='play';render();if(S.coach)showHint(true);return}
+  G.phase='busy';render();
+  setTimeout(()=>{if(G.token===tk&&!G.over)cpuTurn(p)},S.speed==='normal'?1000:S.speed==='slow'?1300:300);
+}
+function afterPlay(skip){advance(skip);loop()}
+
+function doPlay(p,c,suit){
+  const pend0=G.pending;const pl0=G.hands[p].filter(canPlay);
+  clearCatch(p);G.focus=null;G.lastBy=p;
+  const h=G.hands[p];
+  if(p===0&&pend0===0&&isWild(c)&&h.length>3&&pl0.some(x=>!isWild(x)))G.stats.wildEarly++;
+  h.splice(h.indexOf(c),1);G.discard.push(c);
+  G.curSuit=isWild(c)?suit:c.s;
+  let skip=false,eff='';
+  if(c.r===2){G.pending+=2;G.pendingRank=2;eff=`（次の人は${G.pending}枚引く）`}
+  else if(c.r===3){G.pending+=3;G.pendingRank=3;eff=`（次の人は${G.pending}枚引く）`}
+  else if(isJoker(c)){G.pending+=4;G.pendingRank=0;eff=`（次の人は${G.pending}枚引く）`}
+  else if(c.r===11){skip=true;eff='（次の人は飛ばし）'}
+  else if(c.r===12){G.dir*=-1;eff='（回る向きが逆に）'}
+  if(pend0>0&&p===0)G.stats.attackReturned++;
+  say(`${NM[p]}：${lab(c)}${isWild(c)?` → マークは${SYM[suit]}`:''}${eff}`);
+  const left=h.length;const kind=left===1?'page1':left===0?'stop':null;
+  let declared=true;
+  if(kind&&S.penalty)declared=p===0?G.declared:Math.random()>0.22;
+  if(kind&&declared)say(`${NM[p]}「${kind==='page1'?'ページワン':'ストップ'}！」`);
+  G.declared=false;
+  if(left===0){
+    if(declared){return finish(p)}
+    if(p===0){
+      if(Math.random()<0.75){const who=NM[1+Math.floor(Math.random()*3)];G.stats.forgot++;drawCards(0,5);say(`${who}「ストップって言ってないよ！」→ ペナルティで5枚引く`);return afterPlay(skip)}
+      return finish(0);
+    }
+    G.catch={p,kind:'stop'};G.phase='busy';render();const tk=G.token;
+    setTimeout(()=>{if(G.token!==tk||G.over)return;
+      if(G.catch&&G.catch.p===p){G.stats.missed++;G.catch=null;finish(p)}else afterPlay(skip)},2400);
+    return;
+  }
+  if(kind&&!declared){ if(p===0)G.catch={p:0,kind}; else G.catch={p,kind} }
+  afterPlay(skip);
+}
+function finish(p){
+  if(G.pending>0)say(`${NM[p]}は攻撃札であがり！（次の人は${G.pending}枚引くことに）`);
+  endRound(p)
+}
+
+async function cpuTurn(p){
+  const tk=G.token;const ok=()=>G.token===tk&&!G.over;
+  const wait=async ms=>{
+    if(S.speed==='step'){G.stepWait=true;render();await new Promise(r=>{G.stepResolve=r});G.stepWait=false}
+    else await sleep(ms);
+    return ok()};
+  const T=S.speed==='slow'?[1500,2000]:S.speed==='step'?[0,0]:[200,300];
+  if(G.catch&&G.catch.p===0&&S.penalty&&Math.random()<0.6){
+    G.stats.forgot++;drawCards(0,5);say(`${NM[p]}「${G.catch.kind==='page1'?'ページワン':'ストップ'}って言ってないよ！」→ あなたは5枚引く`);
+  }
+  const ch=choose(p);
+  G.focus={p,text:'考え中…',card:null};render();if(!await wait(T[0]))return;
+  if(G.pending>0){
+    if(ch){G.focus={p,text:'攻撃を返す！',card:ch.card};render();if(!await wait(T[1]))return;return doPlay(p,ch.card,ch.suit)}
+    G.focus={p,text:`返せない…${G.pending}枚引く`,card:null};render();if(!await wait(T[1]))return;
+    clearCatch(p);const n=G.pending;drawCards(p,n);G.pending=0;G.focus=null;say(`${NM[p]}は攻撃を受けて${n}枚引いた`);return afterPlay(false)}
+  if(ch){
+    G.focus={p,text:isWild(ch.card)?'ワイルドを出す！':'この札を出す！',card:ch.card};render();if(!await wait(T[1]))return;
+    return doPlay(p,ch.card,ch.suit)}
+  G.focus={p,text:'出せる札がない…山札から引く',card:null};render();if(!await wait(T[1]))return;
+  clearCatch(p);
+  const [c]=drawCards(p,1);G.drawn=c;
+  if(c&&canPlay(c)&&(!isWild(c)||G.hands[p].length<=3)){
+    G.focus={p,text:'引いた札を出す！',card:c};render();if(!await wait(T[1]))return;
+    return doPlay(p,c,bestSuit(p,c))}
+  G.focus=null;say(`${NM[p]}は山札から1枚引いた`);afterPlay(false);
+}
+function stepNext(){if(G&&G.stepResolve){const r=G.stepResolve;G.stepResolve=null;r(true)}}
+
+/* ---------- プレイヤー操作 ---------- */
+function clickCard(id){
+  if(G.over||G.turn!==0||(G.phase!=='play'&&G.phase!=='drew'))return;
+  const c=G.hands[0].find(x=>x.id===id);if(!c)return;
+  hideHint();
+  if(G.phase==='drew'&&c!==G.drawn){say('引いた札だけ出せます');return}
+  if(!canPlay(c)){shake(id);
+    say(G.pending>0?`攻撃中は同じ数字（${G.pendingRank===0?'ジョーカー':G.pendingRank}）でしか返せません。出せなければ引きます`:`場は ${SYM[G.curSuit]} / ${isJoker(topC())?'ジョーカー':RL(topC().r)}。同じマークか数字、または8・ジョーカーだけ出せます`);return}
+  if(isWild(c)){const rec=bestSuit(0,c);askSuit(rec,s=>doPlay(0,c,s))}else doPlay(0,c,c.s);
+}
+function shake(id){const e=document.querySelector(`[data-id="${id}"]`);if(e){e.classList.add('shake');setTimeout(()=>e.classList.remove('shake'),320)}}
+function drawBtn(){
+  if(G.over||G.turn!==0||G.phase!=='play')return;hideHint();clearCatch(0);
+  if(G.pending>0){const n=G.pending;drawCards(0,n);G.pending=0;G.stats.attacked++;say(`攻撃を受けて${n}枚引いた`);return afterPlay(false)}
+  if(G.hands[0].some(canPlay)){say('出せる札があるときは引けません（光っている札を出してください）');return}
+  const [c]=drawCards(0,1);G.drawn=c;
+  if(canPlay(c)){G.phase='drew';say(`引いたのは ${lab(c)}。出せます！出すか、パスしてください`);render()}
+  else{say(`引いたのは ${lab(c)}。出せないので次の人へ`);render();const tk=G.token;setTimeout(()=>{if(G.token===tk&&!G.over)afterPlay(false)},900)}
+}
+function passBtn(){if(G.phase!=='drew')return;hideHint();say('パスしました');afterPlay(false)}
+function declBtn(){G.declared=!G.declared;render()}
+function catchBtn(){
+  const c=G.catch;if(!c||c.p===0)return;
+  G.stats.caught++;drawCards(c.p,5);say(`指摘成功！ ${NM[c.p]}は${c.kind==='page1'?'ページワン':'ストップ'}を言い忘れ → 5枚引く`);G.catch=null;render()
+}
+function showHint(auto){
+  if(G.turn!==0)return;const el=document.getElementById('hint');
+  if(G.pending>0){const ch=choose(0);
+    el.innerHTML=ch?`💡 <b>${lab(ch.card)}</b>で返せます。${ch.reason}`:`💡 返せる札がありません。「${G.pending}枚引く」を押しましょう（${G.pending>=6?'大量ドロー。次は防御用に2・3を残す意識を':'仕方なし！'}）`;
+    G.hintId=ch?ch.card.id:null}
+  else{const ch=choose(0);
+    if(!ch){el.innerHTML='💡 出せる札がありません。山札から引きましょう。';G.hintId=null}
+    else{G.hintId=ch.card.id;el.innerHTML=`💡 おすすめ：<b>${lab(ch.card)}</b>${isWild(ch.card)?`（マークは${SYM[ch.suit]}がおすすめ）`:''}<br>${ch.reason}`}}
+  el.classList.add('on');render()
+}
+function hideHint(){G.hintId=null;document.getElementById('hint').classList.remove('on')}
+
+function endRound(w){
+  G.over=true;G.phase='over';tok++;
+  let sum=0;const gain=[0,0,0,0];
+  for(let p=0;p<4;p++)if(p!==w){const s=G.hands[p].reduce((a,c)=>a+pts(c),0);gain[p]=-s;sum+=s}
+  gain[w]=sum;for(let p=0;p<4;p++)total[p]+=gain[p];
+  round++;render();showResult(w,gain);
+}
+function showResult(w,gain){
+  const st=G.stats;const items=[];
+  if(st.wildEarly)items.push(`8・ジョーカーを手札が多い段階で${st.wildEarly}回使いました。他に出せる札があるなら温存すると、終盤の「出せない」を防げます`);
+  if(st.forgot)items.push(`宣言（ページワン／ストップ）を忘れて${st.forgot}回ペナルティ（5枚）。出す前にボタンを押す癖を`);
+  if(st.caught)items.push(`CPUの宣言忘れを${st.caught}回指摘できました。ナイス！`);
+  if(st.missed)items.push(`CPUの宣言忘れを${st.missed}回見逃しました。残り1枚の場面では「ページワン」の表示に注目`);
+  if(st.attacked)items.push(`攻撃を受けて引いたのは${st.attacked}回。2・3は返せるよう、同じ数字を複数持つと強いです`);
+  if(st.attackReturned)items.push(`攻撃を${st.attackReturned}回返せました`);
+  if(!items.length)items.push('目立ったミスはありません。');
+  const rows=NM.map((n,p)=>`<tr><td>${p===w?'👑 ':''}${n}</td><td>${G.hands[p].length}枚</td><td>${gain[p]>0?'+':''}${gain[p]}</td><td><b>${total[p]}</b></td></tr>`).join('');
+  document.getElementById('resBox').innerHTML=`<h2>${w===0?'🎉 あなたの勝ち！':NM[w]+'があがり'}</h2>
+  <table class="res"><tr><th></th><th>残り</th><th>今回</th><th>累計</th></tr>${rows}</table>
+  <h3>振り返り</h3>${items.map(i=>`<div class="kv">${i}</div>`).join('')}
+  <div style="text-align:right;margin-top:10px"><button class="sub" style="color:var(--ink);background:#eceff1" onclick="closeModal('resModal');openInfo('tips')">コツを見る</button> <button class="pri" onclick="newRound()">次のラウンド</button></div>`;
+  openModal('resModal');
+}
+
+/* ---------- 描画 ---------- */
+function cardHTML(c,cls='',extra=''){
+  if(isJoker(c))return `<div class="cd jk ${cls}" ${extra}><div class="bg">🃏<span>JOKER</span></div></div>`;
+  return `<div class="cd ${(c.s==='H'||c.s==='D')?'r':''} ${cls}" ${extra}><div class="rk">${RL(c.r)}</div><div class="su">${SYM[c.s]}</div><div class="bg">${SYM[c.s]}</div></div>`}
+function render(){
+  if(!G)return;
+  document.getElementById('score').innerHTML=NM.map((n,p)=>`<span class="${p===0?'me':''}">${n} ${total[p]}</span>`).join('');
+  for(let p=1;p<4;p++){
+    const n=G.hands[p].length;const fan=Array.from({length:Math.min(n,10)},(_,i)=>`<i style="left:${i*(n>1?Math.min(6,56/Math.max(1,Math.min(n,10)-1)):0)}px"></i>`).join('');
+    const el=document.getElementById('o'+p);
+    const fo=G.focus&&G.focus.p===p;el.className='opp'+(G.turn===p&&!G.over?' act':'')+(fo?' think':'')+(n<=2?' low':'');
+    el.innerHTML=`<div class="nm">${NM[p]}</div><div class="ct">${n}<small>枚</small></div><div class="fan">${fan}</div><div class="tag">${n===1?'ページワン中':n===2?'あと2枚':''}</div><div class="pv">${fo?'💭 '+G.focus.text:''}</div>`}
+  const bn=document.getElementById('banner');
+  if(G.focus&&!G.over){bn.className='banner on';bn.innerHTML=`<span>${NM[G.focus.p]}：${G.focus.text}</span>${G.focus.card?cardHTML(G.focus.card):''}`}
+  else bn.className='banner';
+  document.getElementById('topl').textContent=G.lastBy!=null?`場札（${NM[G.lastBy]}が出した）`:'場札';
+  document.getElementById('deckc').textContent=G.deck.length;
+  document.getElementById('topc').innerHTML=cardHTML(topC(),'big');
+  const cs=G.curSuit;
+  document.getElementById('status').innerHTML=
+    `<span class="chip">マーク</span><span class="chip suit ${(cs==='H'||cs==='D')?'r':''}">${SYM[cs]} ${SJ[cs]}</span>`+
+    `<span class="chip">${G.dir===1?'時計回り ↻':'反時計回り ↺'}</span>`+
+    (G.pending>0?`<span class="chip atk">⚔ 攻撃中 +${G.pending}</span>`:'');
+  const mine=G.turn===0&&!G.over&&(G.phase==='play'||G.phase==='drew');
+  document.getElementById('hand').innerHTML=G.hands[0].map(c=>{
+    let cls='';if(mine){if(G.phase==='drew')cls=c===G.drawn&&canPlay(c)?'ok':'ng';else cls=canPlay(c)?'ok':'ng'}
+    if(G.hintId===c.id)cls+=" hl";
+    return cardHTML(c,cls,`data-id="${c.id}" onclick="clickCard(${c.id})"`)}).join('');
+  const acts=[];
+  const canAny=G.hands[0].some(canPlay);
+  if(G.stepWait)acts.push(`<button class="stepbtn" onclick="stepNext()">次へ ▶</button>`);
+  if(G.phase==='drew')acts.push(`<button onclick="passBtn()">パス</button>`);
+  else acts.push(`<button class="pri" ${(!mine||(!G.pending&&canAny))?'disabled':''} onclick="drawBtn()">${G.pending>0?G.pending+'枚引く（受ける）':'山札から引く'}</button>`);
+  acts.push(`<button class="sub" ${mine?'':'disabled'} onclick="showHint()">💡 ヒント</button>`);
+  const hl=G.hands[0].length;
+  if(!G.over&&(hl===1||hl===2))acts.push(`<button class="${G.declared?'on':''}" onclick="declBtn()">${G.declared?'✔ ':''}${hl===2?'「ページワン」':'「ストップ」'}宣言${G.declared?'中':'する'}</button>`);
+  if(G.catch&&G.catch.p!==0&&!G.over||(G.catch&&G.catch.kind==='stop'&&G.catch.p!==0))acts.push(`<button class="catch" onclick="catchBtn()">🚨 指摘！ ${NM[G.catch.p]}</button>`);
+  document.getElementById('acts').innerHTML=acts.join('');
+  document.getElementById('log').innerHTML=logs.slice().reverse().map(l=>`<div>${l}</div>`).join('');
+  renderMsg();
+}
+function renderMsg(){
+  const m=document.getElementById('msg');if(!G)return;
+  let t=G.msg;
+  if(G.turn===0&&!G.over&&G.phase==='play'&&!/反則|できません|引けません/.test(t)&&G.pending===0)t=(t?t+'　':'')+'▶ あなたの番';
+  m.textContent=t;
+  const lg=document.getElementById('log');if(lg)lg.innerHTML=logs.slice().reverse().map(l=>`<div>${l}</div>`).join('');
+}
+
+/* ---------- モーダル ---------- */
+function openModal(id){document.getElementById(id).classList.add('on')}
+function closeModal(id){document.getElementById(id).classList.remove('on')}
+function askSuit(rec,cb){
+  document.getElementById('suitRec').textContent=`手札に${SJ[rec]}が多いので ${SYM[rec]} がおすすめ（自分が出しやすいマークに変えるのが基本）`;
+  document.getElementById('suitBtns').innerHTML=[...'SHDC'].map(s=>`<button class="${(s==='H'||s==='D')?'r':''} ${s===rec?'rec':''}" data-s="${s}">${SYM[s]}</button>`).join('');
+  document.querySelectorAll('#suitBtns button').forEach(b=>b.onclick=()=>{closeModal('suitModal');cb(b.dataset.s)});
+  openModal('suitModal')
+}
+const RULE=`<h2>このアプリのルール</h2>
+<ul>
+<li><b>カード</b>：トランプ52枚＋ジョーカー2枚。最初に各自5枚（設定で変更可）。</li>
+<li><b>出し方</b>：場札と<b>同じマーク</b>か<b>同じ数字</b>の札を1枚出す。出せなければ山札から1枚引き、出せる札なら出してもOK。出せる札があるのに引くのは反則扱いで、このアプリでは引けません。</li>
+<li><b>先に手札をなくした人の勝ち。</b></li>
+</ul>
+<h3>特殊カード</h3>
+<ul>
+<li><b>8</b>：いつでも出せる（ワイルド）。出した人が次のマークを指定。</li>
+<li><b>ジョーカー</b>：いつでも出せる。マークを指定し、次の人は<b>4枚引く</b>。</li>
+<li><b>2</b>：次の人は2枚引く。<b>3</b>：次の人は3枚引く。</li>
+<li>攻撃は<b>同じ数字で重ねて返せる</b>（2→2で合計4枚、ジョーカー→ジョーカーも可）。返せないと全部引き、その番は出せません。</li>
+<li><b>J</b>：次の人を飛ばす。<b>Q</b>：回る向きが逆になる。</li>
+<li>開始札が特殊カードのときは引き直します。</li>
+</ul>
+<h3>宣言とペナルティ</h3>
+<ul>
+<li>残り<b>1枚</b>になる札を出すときは「ページワン」、<b>あがる</b>札を出すときは「ストップ」を宣言。ボタンを先に押しておきます。</li>
+<li>言い忘れて他の人に気づかれると<b>5枚引く</b>。CPUも時々言い忘れるので、🚨指摘ボタンで5枚引かせられます（次の人が出す前まで）。</li>
+</ul>
+<h3>得点</h3>
+<ul><li>あがった人は他の人の残り札の点数を獲得、負けた人は残り札の点数ぶんマイナス。8・ジョーカー=50点、2・3・J・Q=20点、10・K=10点、他は数字（A=1）。</li></ul>
+<p style="font-size:12px;color:#666">※ルールは地域・仲間内で違いがあります。ご友人との実際のルールに合わせて設定タブで調整してください。</p>`;
+const TIPS=`<h2>勝つコツ</h2>
+<h3>1. 8とジョーカーは「最後の切り札」</h3><p>序盤に使うのは最大のもったいない。<b>手札2〜3枚</b>になってから使うのが基本です。特に<b>最後の1枚を8にしておく</b>と、順番が来れば必ず出せます（攻撃を受けない限り確実にあがり）。</p>
+<h3>2. マークの「偏り」を作る</h3><p>8やジョーカーでマークを変えるときは、<b>手札に一番多いマーク</b>を指定。次の自分の番も確実に出せます。</p>
+<h3>3. 2・3は「同じ数字を複数」持つと防御になる</h3><p>攻撃は同じ数字で返せます。2を2枚持っていれば、2を食らっても返して次の人に押し付けられます。</p>
+<h3>4. 攻撃は「相手が残り1〜3枚」で撃つ</h3><p>序盤の攻撃は、返されて自分に戻るだけのことも。相手が上がりに近づいたときに使うと一番効きます。</p>
+<h3>5. J（スキップ）とQ（リバース）は「上がり阻止」に</h3><p>残り1〜2枚の相手の番を飛ばす、または逆回りにして回避。普段は温存でOK。</p>
+<h3>6. 点数の高い札は早めに手放す</h3><p>8・ジョーカー(50点)、2・3・J・Q(20点)は負けたときの失点が大きい。ただし1の通り、8とジョーカーは終盤まで持つのが勝ち筋。バランスを。</p>
+<h3>7. 宣言忘れを狙う、自分も忘れない</h3><p>相手の残りが2枚→1枚になった瞬間を見逃さない。<b>言ってなければ🚨指摘</b>で5枚引かせられます。自分は残り2枚・1枚のとき<b>出す前に宣言ボタン</b>を。</p>
+<h3>8. 全員の枚数を数える</h3><p>誰が危ないかを常に把握。危険な人の<b>次の人</b>に攻撃を渡す、危険な人の番を飛ばす、など対策が立てられます。</p>
+<p style="font-size:12px;color:#666">迷ったら「💡ヒント」を押すと、おすすめの札と理由が出ます。設定で毎ターン自動表示にもできます。</p>`;
+function tab(t){
+  ['rule','tips','set'].forEach(x=>document.getElementById('t_'+x).classList.toggle('on',x===t));
+  const b=document.getElementById('infoBody');
+  if(t==='rule')b.innerHTML=RULE;
+  else if(t==='tips')b.innerHTML=TIPS;
+  else b.innerHTML=`<h2>設定</h2>
+  <label class="set">進行スピード <select id="s_spd">${[['normal','通常'],['slow','ゆっくり（誰が何を出すか見せる）'],['step','1手ずつ（タップで進む）']].map(([v,t])=>`<option value="${v}" ${S.speed===v?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="set"><input type="checkbox" id="s_pen" ${S.penalty?'checked':''}> 宣言忘れのペナルティあり（5枚）</label>
+  <label class="set"><input type="checkbox" id="s_stk" ${S.stack?'checked':''}> 攻撃の重ね出し（2→2 など）を許可</label>
+  <label class="set"><input type="checkbox" id="s_coa" ${S.coach?'checked':''}> コーチ：自分の番で自動的にヒントを表示</label>
+  <label class="set">配る枚数 <select id="s_hand">${[4,5,6,7].map(n=>`<option ${S.hand===n?'selected':''}>${n}</option>`).join('')}</select> 枚（次のラウンドから）</label>
+  <div style="margin-top:12px"><button class="sub" style="color:var(--ink);background:#eceff1" onclick="if(confirm('点数をリセットして新しく始めますか？')){total=[0,0,0,0];round=0;closeInfo();newRound()}">点数をリセットして最初から</button></div>`;
+}
+function openInfo(t){tab(t);openModal('infoModal')}
+function closeInfo(){
+  const pen=document.getElementById('s_pen');
+  if(pen){S.penalty=pen.checked;S.stack=document.getElementById('s_stk').checked;S.coach=document.getElementById('s_coa').checked;S.hand=+document.getElementById('s_hand').value;S.speed=document.getElementById('s_spd').value;if(S.speed!=='step')stepNext()}
+  closeModal('infoModal');if(G){render();if(S.coach&&G.turn===0&&!G.over)showHint(true)}
+}
+newRound();
+</script>
+</body>
+</html>

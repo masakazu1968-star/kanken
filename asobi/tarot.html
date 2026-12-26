@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="タロット手帖">
+<meta name="theme-color" content="#12101f">
+<title>タロット手帖 ― 覚えて、毎日の占いに使う</title>
+<style>
+:root{--bg:#12101f;--panel:#1c1930;--panel2:#262244;--gold:#d9b45b;--ink:#ece8f5;--mut:#9a94b8;--line:#3a3560;--ok:#5fc48a;--ng:#e07a7a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:radial-gradient(1200px 600px at 50% -200px,#2b2457 0,var(--bg) 60%);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;line-height:1.7;min-height:100vh}
+header{padding:calc(18px + env(safe-area-inset-top)) 16px 6px;text-align:center}
+h1{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:22px;letter-spacing:.12em;color:var(--gold);font-weight:600}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:0;background:rgba(18,16,31,.92);backdrop-filter:blur(6px);z-index:5;border-bottom:1px solid var(--line);justify-content:center}
+nav button{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--mut);padding:7px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit}
+nav button.on{background:var(--gold);color:#1b1530;border-color:var(--gold);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:16px 14px calc(60px + env(safe-area-inset-bottom))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:18px;margin:0 0 8px;color:var(--gold);font-weight:600}
+h3{font-size:15px;margin:14px 0 4px;color:#f1dca0}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:13px}
+button.btn{background:var(--gold);color:#1b1530;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+button.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+button.btn.sm{padding:6px 12px;font-size:13px}
+button.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center;text-align:center}
+select,input[type=text],textarea{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;font-family:inherit;width:100%}
+textarea{resize:vertical;min-height:60px}
+label.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);cursor:pointer}
+/* card */
+.card{--c:#d9b45b;width:var(--w,120px);aspect-ratio:5/8.2;border-radius:10px;background:linear-gradient(160deg,#241f45,#171430);border:2px solid var(--c);color:var(--ink);position:relative;overflow:hidden;font-size:calc(var(--w,120px)/9);flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.card .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6% 5%}
+.card.rev .in{transform:rotate(180deg)}
+.card .num{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--c);font-size:1.25em;letter-spacing:.1em}
+.card svg{width:52%;height:auto;stroke:var(--c);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.card .nm{font-size:.95em;text-align:center;line-height:1.25;font-weight:600}
+.card .en{font-size:.62em;color:var(--mut);text-align:center;line-height:1.1}
+.card.back{background:repeating-linear-gradient(45deg,#2a2457 0 6px,#211c47 6px 12px);border-color:var(--gold);cursor:pointer}
+.card.back::after{content:"✦";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.4em;color:var(--gold)}
+.s-wands{--c:#e8814a}.s-cups{--c:#5aa2ee}.s-swords{--c:#b7c4d6}.s-pentacles{--c:#62c486}.s-major{--c:#d9b45b}
+.sz-sm{--w:84px}.sz-md{--w:120px}.sz-lg{--w:168px}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--mut)}
+.badge.r{border-color:#c98b8b;color:#e8a6a6}.badge.u{border-color:#7fbf9b;color:#9ad8b4}
+.kw{font-size:14px}.kw b{color:#f1dca0}
+.grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.gitem{cursor:pointer;position:relative}
+.gitem .ok{position:absolute;top:-4px;right:-4px;background:var(--ok);color:#10281a;border-radius:50%;width:20px;height:20px;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:2}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);color:var(--mut);background:transparent;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--panel2);color:var(--gold);border-color:var(--gold)}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f1dca0)}
+.pos{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.pos:first-of-type{border-top:0}
+.slots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.slot{text-align:center;font-size:12px;color:var(--mut)}
+.slot .card{margin:4px auto}
+.choice{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0;font-size:15px;cursor:pointer;font-family:inherit}
+.choice.ok{border-color:var(--ok);background:#1e3a2c}.choice.ng{border-color:var(--ng);background:#3d2326}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--gold);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(5,4,15,.8);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
+.modal .box{background:var(--panel);border:1px solid var(--gold);border-radius:16px;max-width:560px;width:100%;padding:18px;position:relative}
+.x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+.hist{border-top:1px solid var(--line);padding:12px 0}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+@media(max-width:480px){.sz-lg{--w:140px}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>✦ タロット手帖 ✦</h1>
+  <div class="sub">78枚を覚えて、毎日の占いで使いこなす</div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="modal"></div>
+
+<script>
+/* ============ データ ============ */
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const MAJ=[
+['愚者','The Fool','自由・始まり・冒険','無計画・軽率・迷い','未知へ踏み出す無垢な旅人。計画より好奇心を優先して動き出すとき。','数字0＝何も持たない＝自由。崖っぷちで空を見上げる旅人','今日は一つ、やったことのないことを試してみる。'],
+['魔術師','The Magician','創造・意志・才能','空回り・迷い・不誠実','必要な道具はすべて机の上にある。意志を形にする「始まり」の力。','数字1＝始まり。机の上に四つのスートの道具が並ぶ','後回しにしていたことに今日着手する。'],
+['女教皇','The High Priestess','直感・静寂・知性','神経質・秘密・批判','言葉にならない直感と静かな知恵。答えは外ではなく内側にある。','数字2＝対。黒白の柱の間に座り、巻物を隠し持つ','決める前に5分だけ静かに自分の感覚を確かめる。'],
+['女帝','The Empress','豊かさ・愛情・実り','過保護・停滞・浪費','与え、育て、実らせる豊かさ。愛と創造のエネルギー。','数字3＝成長。麦畑と金星のしるし、母なる大地','自分や身近な人をたっぷり労う。'],
+['皇帝','The Emperor','責任・安定・支配','独裁・頑固・未熟','秩序と責任で現実を築く力。ルールと意志で守り抜く。','数字4＝土台。石の玉座に座る統治者','予定とルールを先に決めてから動く。'],
+['教皇','The Hierophant','信頼・助言・慣習','保守的・独善・不信','伝統や信頼できる師から学ぶ。導きと共同体のカード。','数字5＝教え。二人の弟子へ教えを説く','信頼できる人に相談してみる。'],
+['恋人','The Lovers','選択・調和・情熱','誘惑・不調和・優柔不断','心からの選択と調和。価値観に沿った決断を迫られる。','数字6＝調和と選択。天使の下の男女と二本の木','損得ではなく「好き・大切」で選んでみる。'],
+['戦車','The Chariot','前進・勝利・自制','暴走・挫折・強引','意志の力で相反する力を御し、前進して勝利をつかむ。','数字7＝挑戦と勝利。白黒二頭のスフィンクスを御する戦士','目標を一つに絞って一気に進める。'],
+['力','Strength','勇気・忍耐・優しい強さ','自信喪失・弱気・感情的','力ずくでなく優しさと忍耐で獣を従える、本当の強さ。','数字8＝横にすると∞。女性がライオンの口を優しく押さえる','イライラしたら深呼吸して穏やかに対応する。'],
+['隠者','The Hermit','内省・探求・孤独','孤立・閉鎖・頑固','一人で灯りを掲げ、内なる真理を探す時間。','数字9＝完成間近の孤独。ランタンを持つ老人','スマホを置いて一人の時間をつくる。'],
+['運命の輪','Wheel of Fortune','転機・幸運・循環','悪循環・不運・停滞','流れが変わる転機。巡るサイクルの中で好機をつかむ。','数字10＝循環。巡る輪と四隅の聖なる生き物','変化の兆しが来たら、まず流れに乗ってみる。'],
+['正義','Justice','公正・均衡・判断','不公平・偏り・不誠実','感情を離れ、公平に見極める。原因と結果のバランス。','数字11＝天秤と剣。因果応報','事実を紙に書き出して公平に判断する。'],
+['吊るされた男','The Hanged Man','忍耐・視点転換・犠牲','無駄な努力・独りよがり','あえて動かず、視点を変える。今は「待ち」の時間。','数字12＝逆さ吊り。縛られても穏やかな顔','いつもと逆の見方で物事を捉え直す。'],
+['死神','Death','終わりと再生・転換','執着・停滞・再出発の遅れ','終わりは新しい始まり。手放すと次が訪れる（死ではなく転換）。','数字13＝不吉に見えるが「変容」。骸骨の騎士と昇る朝日','不要なものを一つ手放す。'],
+['節制','Temperance','調和・節度・癒し','不調和・過剰・浪費','異なるものを混ぜ合わせて調和させる。ほどよさと癒し。','数字14＝天使が二つの杯で水を移し替える','やりすぎず、ちょうど良い配分を意識する。'],
+['悪魔','The Devil','誘惑・執着・欲望','解放・断ち切る・目覚め','魅力的な誘惑と鎖。実は自分で外せる鎖に気づけるか。','数字15＝鎖につながれた男女。鎖はゆるい','つい頼ってしまう習慣を一つ見直す。'],
+['塔','The Tower','崩壊・衝撃・気づき','先延ばし・緊張・回避','突然の崩壊と衝撃。偽りが崩れ、真実が見えてくる。','数字16＝雷が塔を打ち、人が落ちる','想定外が起きても、まず落ち着いて事実を確認する。'],
+['星','The Star','希望・癒し・ひらめき','失望・悲観・理想過多','希望と癒し。素直な自分でいれば願いが近づく。','数字17＝夜空の大きな星と水を注ぐ裸の女性','小さな願いを一つ言葉にしてみる。'],
+['月','The Moon','不安・曖昧・潜在意識','不安の解消・真実が見える','不安や曖昧さ、見えない感情。焦らず様子を見る時。','数字18＝月と犬と狼、ザリガニ。無意識へ続く暗い道','決断を急がず、不安を書き出して整理する。'],
+['太陽','The Sun','成功・喜び・活力','空回り・一時的な陰り','明るい成功と喜び。素直に楽しむことで運が開く。','数字19＝太陽と子ども、ひまわりと白馬','外に出て日光を浴び、素直に喜ぶ。'],
+['審判','Judgement','復活・決断・覚醒','後悔・決断できない','過去の呼び声に応え、新しい自分として目覚める。','数字20＝天使のラッパで人々が蘇る','先延ばしにしていた決断を一つ下す。'],
+['世界','The World','完成・達成・統合','未完成・あと一歩・停滞','一つのサイクルの完成。すべてが調和し、次の旅へ。','数字21＝完成。月桂冠の中で舞う人。愚者(0)の旅の終点','達成を認めて自分を祝い、次の目標を決める。']
+];
+const SUITS={
+ wands:{jp:'ワンド',alt:'杖',en:'Wands',el:'火',dom:'情熱・行動・仕事・挑戦'},
+ cups:{jp:'カップ',alt:'聖杯',en:'Cups',el:'水',dom:'感情・愛情・人間関係'},
+ swords:{jp:'ソード',alt:'剣',en:'Swords',el:'風',dom:'思考・決断・葛藤・コミュニケーション'},
+ pentacles:{jp:'ペンタクル',alt:'金貨',en:'Pentacles',el:'地',dom:'お金・仕事の実績・健康・現実'}
+};
+const NUMT=['始まり・種・可能性','二面性・選択・バランス','成長・協力・拡大','安定・土台・停滞','変化・葛藤・試練','調和・回復・移行','内省・見極め・挑戦','動き・習熟・努力','成熟・完成間近・孤独','完結・ピーク・過剰'];
+const COURT=[['ペイジ','Page','学び・知らせ・若さ','P'],['ナイト','Knight','行動・追求・勢い','Kn'],['クイーン','Queen','内面の成熟・受容・育む力','Q'],['キング','King','外への統率・責任・達成','K']];
+const NUMEN=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+const MIN={
+wands:[
+['情熱・ひらめき・新しい挑戦','意欲低下・出遅れ・空回り'],['計画・展望・決断','迷い・先延ばし・視野の狭さ'],['発展・展望・協力','遅れ・期待外れ・見通しの甘さ'],['祝福・安定・仲間','不安定・居心地の悪さ・延期'],['競争・衝突・切磋琢磨','争いの回避・混乱・不毛な対立'],['勝利・称賛・自信','自信過剰・評価されない・挫折'],['防衛・信念・踏ん張り','圧倒される・譲歩・諦め'],['迅速・進展・連絡','停滞・遅延・焦り'],['忍耐・警戒・最後の粘り','疲労・頑固・被害妄想'],['重荷・責任・頑張りすぎ','荷下ろし・限界・責任放棄'],
+['好奇心・知らせ・若い情熱','未熟・落ち着きのなさ・悪い知らせ'],['情熱的な行動・冒険・勢い','無鉄砲・短気・中断'],['魅力・自信・温かな活力','嫉妬・気分屋・自信喪失'],['リーダーシップ・ビジョン・カリスマ','独断・傲慢・短気']],
+cups:[
+['愛の始まり・感情の満ち・喜び','感情の枯渇・空虚・見逃し'],['相思相愛・パートナーシップ・和解','不和・すれ違い・不均衡'],['友情・祝福・仲間','羽目を外す・三角関係・孤立'],['倦怠・無関心・内省','好機に気づく・動き出す・見落としの解消'],['喪失・後悔・悲しみ','立ち直り・受容・前向き'],['郷愁・思い出・純粋な好意','過去への執着・未熟・現実逃避'],['夢想・選択肢・幻想','現実的な選択・混乱の解消・決断'],['手放し・旅立ち・探求','未練・逃避・戻る'],['願いの成就・満足・充足','慢心・不満・欲張り'],['幸福・家族の絆・調和','不和・すれ違い・理想と現実の差'],
+['感受性・素直な好意・メッセージ','感情の揺れ・幼さ・夢見がち'],['ロマンス・提案・誘い','気まぐれ・不誠実・現実離れ'],['思いやり・共感・包容力','感情過多・依存・情緒不安定'],['感情の成熟・寛容・調停者','感情の抑圧・冷淡・操作的']],
+swords:[
+['決断・真実・知的な突破','混乱・独断・言葉の暴力'],['板挟み・決断の保留・均衡','優柔不断・情報不足・決断の時'],['悲しみ・失恋・痛み','回復・痛みからの解放・引きずる'],['休息・充電・静養','再始動・焦り・休めない'],['敗北・虚しい勝利・対立','和解・後悔・不毛な争いの終わり'],['移行・回復・穏やかな旅立ち','停滞・行き詰まり・戻れない'],['策略・要領・隠し事','発覚・良心の呵責・潔く認める'],['束縛・思い込み・身動きできない','解放・自由・気づき'],['不安・悪夢・自責','回復の兆し・不安の軽減・克服'],['終局・どん底・限界','再生・最悪期の終わり・夜明け'],
+['好奇心・鋭い観察・学び','口が軽い・皮肉・詮索'],['迅速・論理・果敢な行動','攻撃的・無謀・口が過ぎる'],['明晰・独立・公正な判断','冷酷・辛辣・孤立'],['知性・公平・権威ある判断','冷酷・独断・権力の濫用']],
+pentacles:[
+['新たな機会・繁栄の種・現実的な始まり','機会損失・不安定・浪費'],['調整・バランス・柔軟','手が回らない・乱れ・優先順位の混乱'],['協働・技術・評価','未熟・連携不足・手抜き'],['保持・倹約・安全','執着・ケチ・手放し'],['困窮・孤立・不安','回復・支援・立ち直り'],['施し・分配・公平','見返り・不公平・貸し借り'],['見極め・忍耐・途中経過','焦り・努力不足・見切り'],['修練・熟練・コツコツ','手抜き・単調・完璧主義'],['自立・優雅・豊かな成果','依存・過剰な浪費・孤独'],['豊かさ・継承・安定','不安定・家族の問題・財の損失'],
+['学習・堅実・新しい計画','怠惰・非現実的・先延ばし'],['勤勉・着実・責任感','停滞・頑固・退屈'],['豊かさ・堅実・世話好き','過保護・物質主義・自己管理の乱れ'],['成功・安定・経済力','強欲・頑固・物質への固執']]
+};
+const CARDS=[];
+MAJ.forEach((m,i)=>CARDS.push({id:'m'+i,suit:'major',n:i,name:m[0],en:m[1],up:m[2].split('・'),rev:m[3].split('・'),desc:m[4],tip:m[5],daily:m[6],top:ROMAN[i]}));
+Object.keys(SUITS).forEach(s=>{
+ const S=SUITS[s];
+ for(let k=0;k<14;k++){
+  const court=k>=10, c=court?COURT[k-10]:null;
+  const name=S.jp+'の'+(court?c[0]:(k===0?'エース':String(k+1)));
+  const en=(court?c[1]:NUMEN[k])+' of '+S.en;
+  const theme=court?c[2]:NUMT[k];
+  CARDS.push({id:s+(k+1),suit:s,n:k+1,name,en,up:MIN[s][k][0].split('・'),rev:MIN[s][k][1].split('・'),
+   desc:'【'+S.alt+'・'+S.el+'のエレメント／'+S.dom+'】の分野で、「'+theme+'」の段階にあるサイン。',
+   tip:'スート（'+S.jp+'＝'+S.el+'：'+S.dom+'）×数字・人物（'+theme+'）を掛け合わせて意味を導く。',
+   daily:null,top:court?c[3]:(k===0?'A':String(k+1))});
+ }
+});
+const BYID={};CARDS.forEach(c=>BYID[c.id]=c);
+const SPREADS={
+ one:{name:'1枚引き',pos:[['今日のテーマ','今の自分に必要なメッセージ']]},
+ ppf:{name:'3枚：過去・現在・未来',pos:[['過去','今に影響している出来事'],['現在','今の状況・気持ち'],['未来','このまま進んだ先']]},
+ sca:{name:'3枚：状況・課題・助言',pos:[['状況','今、何が起きているか'],['課題','乗り越えるポイント'],['助言','取るべき行動']]},
+ choice:{name:'4枚：二択',pos:[['現状','今の位置'],['Aを選ぶと','Aの先にあるもの'],['Bを選ぶと','Bの先にあるもの'],['助言','決めるときの心構え']]}
+};
+const SUITICON={
+ wands:'<path d="M12 22V9"/><path d="M12 9c-3-2-3-5 0-8 3 3 3 6 0 8z"/><path d="M12 15l-3-2M12 18l3-2"/>',
+ cups:'<path d="M5 4h14l-1.5 7a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21M8 21.5h8"/>',
+ swords:'<path d="M12 1.5l2.2 3.5V16h-4.4V5z"/><path d="M6.5 16h11M12 16v6"/>',
+ pentacles:'<circle cx="12" cy="12" r="9.5"/><path d="M12 3.5l5.1 15.7L3.8 9.5h16.4L6.9 19.2z"/>',
+ major:'<circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8L7 17M17 7l2.8-2.8"/>'
+};
+/* ============ 状態・保存 ============ */
+const KEY='tarot-tecchou-v1';
+let S={rev:false,known:{},weak:{},hist:[]};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function seedFrom(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const kws=(c,r)=>(r?c.rev:c.up);
+/* ============ 描画部品 ============ */
+function cardHTML(c,rev,size,extra){
+ return `<div class="card s-${c.suit} sz-${size||'md'} ${rev?'rev':''} ${extra||''}" data-id="${c.id}"><div class="in"><div class="num">${c.top}</div><svg viewBox="0 0 24 24">${SUITICON[c.suit]}</svg><div><div class="nm">${esc(c.name)}</div><div class="en">${esc(c.en)}</div></div></div></div>`;
+}
+function backHTML(size,i){return `<div class="card back sz-${size||'md'}" data-i="${i}"></div>`}
+function meaningHTML(c,rev){
+ const dailyHint=c.daily?c.daily:(rev?`今日は「${c.rev[0]}」の傾向に気をつけて過ごす。`:`今日は「${c.up[0]}」を意識して過ごす。`);
+ return `<p class="kw"><span class="badge ${rev?'r':'u'}">${rev?'逆位置':'正位置'}</span> <b>${kws(c,rev).map(esc).join('・')}</b></p>
+ <p class="mut" style="margin-top:2px">${esc(c.desc)}</p>
+ <p class="kw">${rev?'<b>逆位置</b>':'<b>正位置</b>'}の反対側：${esc(kws(c,!rev).join('・'))}</p>
+ <p class="kw"><b>覚え方：</b>${esc(c.tip)}</p>
+ <p class="kw"><b>今日のヒント：</b>${esc(dailyHint)}</p>`;
+}
+/* ============ タブ ============ */
+const TABS=[['daily','今日の1枚'],['read','占う'],['dict','図鑑'],['quiz','練習'],['guide','基本'],['hist','履歴']];
+let tab='daily';
+function drawNav(){$('#nav').innerHTML=TABS.map(t=>`<button class="${t[0]===tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;go()});
+function go(){drawNav();({daily:vDaily,read:vRead,dict:vDict,quiz:vQuiz,guide:vGuide,hist:vHist})[tab]();window.scrollTo(0,0)}
+function revToggle(){return `<label class="sw"><input type="checkbox" id="revsw" ${S.rev?'checked':''}> 逆位置も使う（慣れてからONがおすすめ）</label>`}
+function bindRev(cb){const e=$('#revsw');if(e)e.onchange=()=>{S.rev=e.checked;save();cb()}}
+/* ============ 今日の1枚 ============ */
+function dailyCard(){
+ const k=todayKey(),r=seedFrom(k+'|tarot');
+ const c=CARDS[Math.floor(r()*78)],rv=r()<0.5;
+ return {c,rev:S.rev&&rv,k};
+}
+function vDaily(){
+ const {c,rev,k}=dailyCard();
+ const d=new Date();const wd='日月火水木金土'[d.getDay()];
+ const ent=S.hist.find(h=>h.d===k);
+ const revealed=!!ent;
+ $('#app').innerHTML=`<div class="panel center"><h2>${d.getMonth()+1}月${d.getDate()}日（${wd}）の1枚</h2>
+ <p class="mut">1日1枚。まず絵から感じたことを想像してから、意味を開きましょう。同じ日は何度見ても同じカードです。</p>
+ <div id="dc" style="display:flex;justify-content:center;margin:14px 0">${revealed?cardHTML(c,rev,'lg'):backHTML('lg',0)}</div>
+ <div id="dm">${revealed?'':'<button class="btn" id="open">カードをめくる</button>'}</div>
+ <div style="margin-top:12px">${revToggle()}</div></div>
+ <div id="dmean"></div>`;
+ bindRev(vDaily);
+ const show=()=>{
+  $('#dc').innerHTML=cardHTML(c,rev,'lg');$('#dm').innerHTML='';
+  const e=S.hist.find(h=>h.d===k);
+  $('#dmean').innerHTML=`<div class="panel"><h2>${esc(c.name)}（${rev?'逆位置':'正位置'}）</h2>${meaningHTML(c,rev)}</div>
+  <div class="panel"><h2>今日の振り返りメモ</h2><p class="mut">夜に「実際どうだったか」を一言残すと、カードの意味が自分の言葉で定着します。</p><textarea id="memo" placeholder="例：思い切って提案したら通った → 魔術師っぽい一日">${esc(e&&e.memo||'')}</textarea></div>`;
+  $('#memo').oninput=ev=>{const x=S.hist.find(h=>h.d===k);if(x){x.memo=ev.target.value;save()}};
+ };
+ if(revealed)show();
+ const o=$('#open');if(o)o.onclick=()=>{
+  S.hist.unshift({t:Date.now(),d:k,kind:'daily',spread:'今日の1枚',cards:[{id:c.id,r:rev}],memo:''});S.hist=S.hist.slice(0,300);save();show()};
+}
+/* ============ 占う ============ */
+let RD={sp:'ppf',q:'',cards:null,flipped:[]};
+function vRead(){
+ const sp=SPREADS[RD.sp];
+ $('#app').innerHTML=`<div class="panel"><h2>占う</h2>
+ <p class="mut">聞きたいことを1つ、はっきり決めてからカードを引きます。「はい／いいえ」より「どうすればうまくいく？」のような質問が読みやすいです。</p>
+ <div class="row" style="margin:10px 0"><div style="flex:1;min-width:200px"><select id="sp">${Object.keys(SPREADS).map(k=>`<option value="${k}" ${k===RD.sp?'selected':''}>${SPREADS[k].name}</option>`).join('')}</select></div></div>
+ <input type="text" id="q" placeholder="質問（例：今週の仕事で意識すべきことは？）" value="${esc(RD.q)}">
+ <div class="row" style="margin-top:12px;justify-content:space-between">${revToggle()}<button class="btn" id="draw">シャッフルして引く</button></div></div>
+ <div id="res"></div>`;
+ bindRev(()=>{RD.cards=null;vRead()});
+ $('#sp').onchange=e=>{RD.sp=e.target.value;RD.cards=null;vRead()};
+ $('#q').oninput=e=>RD.q=e.target.value;
+ $('#draw').onclick=()=>{
+  const n=sp.pos.length,ids=shuffle(CARDS.map(c=>c.id)).slice(0,n);
+  RD.cards=ids.map(id=>({id,r:S.rev&&rnd(2)===1}));RD.flipped=ids.map(()=>false);
+  S.hist.unshift({t:Date.now(),kind:'spread',spread:sp.name,q:RD.q,cards:RD.cards.map(x=>({...x})),memo:''});S.hist=S.hist.slice(0,300);save();
+  drawRes();window.scrollTo({top:document.body.scrollHeight*0.25,behavior:'smooth'});
+ };
+ if(RD.cards)drawRes();
+}
+function drawRes(){
+ const sp=SPREADS[RD.sp];
+ if(!RD.cards||RD.cards.length!==sp.pos.length){$('#res').innerHTML='';return}
+ const all=RD.flipped.every(Boolean);
+ let h=`<div class="panel"><h2>${esc(sp.name)}</h2>${RD.q?`<p class="mut">質問：${esc(RD.q)}</p>`:''}
+ <p class="mut">カードをタップしてめくります。めくる前に、絵と位置から意味を想像してみましょう。</p>
+ <div class="slots">${RD.cards.map((x,i)=>`<div class="slot" data-i="${i}">${RD.flipped[i]?cardHTML(BYID[x.id],x.r,'md'):backHTML('md',i)}<div>${esc(sp.pos[i][0])}</div></div>`).join('')}</div>
+ ${all?'':'<div class="center row"><button class="btn ghost sm" id="flipall">すべてめくる</button></div>'}</div>`;
+ RD.cards.forEach((x,i)=>{if(!RD.flipped[i])return;const c=BYID[x.id];
+  h+=`<div class="panel"><h2>${esc(sp.pos[i][0])}　<span class="mut">${esc(sp.pos[i][1])}</span></h2><div class="pos"><div>${cardHTML(c,x.r,'sm')}</div><div><b>${esc(c.name)}</b>${meaningHTML(c,x.r)}</div></div></div>`});
+ if(all)h+=`<div class="panel"><h2>全体のまとめ</h2>${summary(RD.cards,sp)}</div>`;
+ $('#res').innerHTML=h;
+ document.querySelectorAll('#res .card.back').forEach(el=>el.onclick=()=>{RD.flipped[+el.dataset.i]=true;drawRes()});
+ const fa=$('#flipall');if(fa)fa.onclick=()=>{RD.flipped=RD.flipped.map(()=>true);drawRes()};
+}
+function summary(cards,sp){
+ const cs=cards.map(x=>({c:BYID[x.id],r:x.r}));
+ const lines=cs.map((x,i)=>`<li><b>${esc(sp.pos[i][0])}</b>：${esc(x.c.name)}（${x.r?'逆':'正'}）― ${esc(kws(x.c,x.r).slice(0,2).join('・'))}</li>`).join('');
+ const maj=cs.filter(x=>x.c.suit==='major').length,rv=cs.filter(x=>x.r).length;
+ const cnt={};cs.forEach(x=>{if(x.c.suit!=='major')cnt[x.c.suit]=(cnt[x.c.suit]||0)+1});
+ const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+ const notes=[];
+ if(maj>=Math.ceil(cs.length/2)&&cs.length>1)notes.push('大アルカナが多め。個人の力を超えた「大きな流れ」や転機の時期です。');
+ else if(maj===0)notes.push('小アルカナだけ。日常レベルの出来事で、自分の行動で変えやすい話です。');
+ if(top&&cnt[top]>=2)notes.push(`${SUITS[top].jp}が複数。${SUITS[top].dom}がテーマになりやすい場面です。`);
+ if(rv&&rv===cs.length&&cs.length>1)notes.push('すべて逆位置。今は内側に目を向けて、立ち止まって整える時期とも読めます。');
+ else if(rv)notes.push(`逆位置が${rv}枚。そこは「過剰・不足・内向き」のどれになっていないかを点検するポイントです。`);
+ const last=cs[cs.length-1];
+ return `<ul style="margin:6px 0;padding-left:20px">${lines}</ul>${notes.map(n=>`<p>${esc(n)}</p>`).join('')}
+ <p class="kw"><b>今日の一歩：</b>${esc(last.c.daily&&!last.r?last.c.daily:`「${kws(last.c,last.r)[0]}」を意識して行動してみる。`)}</p>
+ <p class="mut">タロットは「気づきのきっかけ」を得る道具です。結果は決定ではなく、今の自分の状態を映す鏡として使いましょう。</p>`;
+}
+/* ============ 図鑑 ============ */
+let DF={f:'all',q:''};
+function knownCount(){return CARDS.filter(c=>S.known[c.id]).length}
+function vDict(){
+ const fs=[['all','すべて'],['major','大アルカナ'],['wands','ワンド'],['cups','カップ'],['swords','ソード'],['pentacles','ペンタクル'],['unknown','未習得のみ']];
+ const kc=knownCount();
+ $('#app').innerHTML=`<div class="panel"><h2>カード図鑑</h2>
+ <div class="row" style="justify-content:space-between"><span class="mut">覚えた：${kc} / 78</span></div>
+ <div class="bar" style="margin:6px 0 10px"><i style="width:${kc/78*100}%"></i></div>
+ <div class="chips" id="chips">${fs.map(f=>`<button class="chip ${DF.f===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+ <input type="text" id="sq" placeholder="カード名・キーワードで検索（例：愛、転機）" value="${esc(DF.q)}"></div>
+ <div class="grid" id="grid"></div>`;
+ $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;DF.f=b.dataset.f;vDict()};
+ $('#sq').oninput=e=>{DF.q=e.target.value;fillGrid()};
+ fillGrid();
+}
+function fillGrid(){
+ const q=DF.q.trim().toLowerCase();
+ const list=CARDS.filter(c=>{
+  if(DF.f==='major'&&c.suit!=='major')return false;
+  if(SUITS[DF.f]&&c.suit!==DF.f)return false;
+  if(DF.f==='unknown'&&S.known[c.id])return false;
+  if(q&&!(c.name+c.en+c.up.join('')+c.rev.join('')).toLowerCase().includes(q))return false;
+  return true});
+ $('#grid').innerHTML=list.length?list.map(c=>`<div class="gitem" data-id="${c.id}">${S.known[c.id]?'<span class="ok">✓</span>':''}${cardHTML(c,false,'sm')}</div>`).join(''):'<p class="mut">該当するカードがありません。</p>';
+ $('#grid').onclick=e=>{const g=e.target.closest('.gitem');if(g)openModal(g.dataset.id)};
+}
+function openModal(id){
+ const c=BYID[id];
+ $('#modal').innerHTML=`<div class="modal" id="mo"><div class="box"><button class="x" id="mx" aria-label="閉じる">×</button>
+ <div class="row" style="align-items:flex-start;gap:14px">${cardHTML(c,false,'md')}<div style="flex:1;min-width:160px"><h2 style="margin:0">${esc(c.name)}</h2><div class="mut">${esc(c.en)}</div>
+ <p class="kw"><span class="badge u">正位置</span><br><b>${esc(c.up.join('・'))}</b></p><p class="kw"><span class="badge r">逆位置</span><br><b>${esc(c.rev.join('・'))}</b></p></div></div>
+ <p class="mut" style="margin-top:12px">${esc(c.desc)}</p><p class="kw"><b>覚え方：</b>${esc(c.tip)}</p>
+ ${c.daily?`<p class="kw"><b>今日のヒント：</b>${esc(c.daily)}</p>`:''}
+ <div class="row" style="margin-top:10px"><button class="btn ${S.known[c.id]?'ghost':''}" id="mk">${S.known[c.id]?'覚えた ✓（解除する）':'覚えた！'}</button></div></div></div>`;
+ const close=()=>{$('#modal').innerHTML=''};
+ $('#mx').onclick=close;$('#mo').onclick=e=>{if(e.target.id==='mo')close()};
+ $('#mk').onclick=()=>{if(S.known[c.id])delete S.known[c.id];else S.known[c.id]=1;save();close();if(tab==='dict')vDict()};
+}
+/* ============ 練習 ============ */
+let QZ={mode:'kw',scope:'all',run:null};
+function poolFor(scope){
+ let p=CARDS;
+ if(scope==='major')p=CARDS.filter(c=>c.suit==='major');
+ else if(scope==='minor')p=CARDS.filter(c=>c.suit!=='major');
+ else if(scope==='weak')p=CARDS.filter(c=>S.weak[c.id]);
+ else if(scope==='unknown')p=CARDS.filter(c=>!S.known[c.id]);
+ return p;
+}
+function vQuiz(){
+ if(QZ.run){return QZ.run.flash?renderFlash():renderQ()}
+ const modes=[['kw','カード → 意味（正位置）'],['kwr','カード → 意味（逆位置）'],['nm','意味 → カード名'],['flash','フラッシュカード（自己採点）']];
+ const scopes=[['major','大アルカナ'],['minor','小アルカナ'],['all','全78枚'],['unknown','未習得のみ'],['weak','間違えたカード']];
+ $('#app').innerHTML=`<div class="panel"><h2>練習</h2><p class="mut">絵を見て意味を思い出す練習。1回10問。間違えたカードは「間違えたカード」に自動で貯まります。</p>
+ <h3>形式</h3><div class="chips" id="cm">${modes.map(m=>`<button class="chip ${QZ.mode===m[0]?'on':''}" data-v="${m[0]}">${m[1]}</button>`).join('')}</div>
+ <h3>範囲</h3><div class="chips" id="cs">${scopes.map(m=>`<button class="chip ${QZ.scope===m[0]?'on':''}" data-v="${m[0]}">${m[1]}${m[0]==='weak'?'（'+Object.keys(S.weak).length+'）':''}</button>`).join('')}</div>
+ <div style="margin-top:14px"><button class="btn" id="go">はじめる</button></div><p class="mut" id="warn"></p></div>`;
+ $('#cm').onclick=e=>{const b=e.target.closest('.chip');if(b){QZ.mode=b.dataset.v;vQuiz()}};
+ $('#cs').onclick=e=>{const b=e.target.closest('.chip');if(b){QZ.scope=b.dataset.v;vQuiz()}};
+ $('#go').onclick=()=>{
+  const p=poolFor(QZ.scope);
+  if(p.length<4){$('#warn').textContent='この範囲のカードが足りません（4枚以上必要）。別の範囲を選んでください。';return}
+  const list=shuffle(p).slice(0,10);
+  QZ.run={flash:QZ.mode==='flash',list,i:0,score:0,done:false,ans:null};
+  vQuiz();
+ };
+}
+function label(c,rev){return kws(c,rev).slice(0,3).join('・')}
+function makeChoices(c,mode){
+ const rev=mode==='kwr';
+ const others=shuffle(CARDS.filter(x=>x.id!==c.id&&(mode==='nm'?x.suit===c.suit||true:label(x,rev)!==label(c,rev)))).slice(0,3);
+ return shuffle([c,...others]);
+}
+function renderQ(){
+ const R=QZ.run,mode=QZ.mode;
+ if(R.i>=R.list.length){
+  $('#app').innerHTML=`<div class="panel center"><h2>結果</h2><p style="font-size:28px;margin:6px 0">${R.score} / ${R.list.length}</p><p class="mut">${R.score>=9?'ほぼ完璧！次は範囲を広げてみましょう。':R.score>=6?'いい調子。間違えたカードを「図鑑」で復習しましょう。':'まだ伸びしろたっぷり。覚え方のヒントを読み返してみて。'}</p>
+  <div class="row center" style="margin-top:12px"><button class="btn" id="again">もう一度</button><button class="btn ghost" id="back">設定に戻る</button></div></div>`;
+  $('#again').onclick=()=>{QZ.run=null;$('#app').innerHTML='';vQuiz();$('#go').click()};
+  $('#back').onclick=()=>{QZ.run=null;vQuiz()};return;
+ }
+ const c=R.list[R.i];
+ if(!R.ch)R.ch=makeChoices(c,mode);
+ const rev=mode==='kwr';
+ let q;
+ if(mode==='nm'){q=`<p class="kw" style="font-size:17px">この意味を持つカードは？<br><b>${esc(label(c,false))}</b></p>`}
+ else{q=`<div style="display:flex;justify-content:center;margin:8px 0">${cardHTML(c,rev,'md')}</div><p class="center" style="margin:6px 0">${rev?'逆位置':'正位置'}の意味は？</p>`}
+ $('#app').innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><span class="mut">${R.i+1} / ${R.list.length}</span><span class="mut">正解 ${R.score}</span></div>${q}
+ <div id="ch">${R.ch.map((x,i)=>`<button class="choice" data-i="${i}">${esc(mode==='nm'?x.name:label(x,rev))}</button>`).join('')}</div><div id="fb"></div></div>`;
+ $('#ch').onclick=e=>{
+  const b=e.target.closest('.choice');if(!b||R.ans!==null)return;
+  const pick=R.ch[+b.dataset.i];R.ans=pick.id;const ok=pick.id===c.id;
+  if(ok){R.score++;}else{S.weak[c.id]=1}
+  save();
+  document.querySelectorAll('.choice').forEach((el,i)=>{if(R.ch[i].id===c.id)el.classList.add('ok');else if(el===b)el.classList.add('ng')});
+  $('#fb').innerHTML=`<p style="margin-top:10px"><b>${ok?'正解！':'惜しい。'}</b> ${esc(c.name)}：${esc(kws(c,mode==='kwr').join('・'))}</p><p class="kw mut">覚え方：${esc(c.tip)}</p><button class="btn" id="nx">${R.i+1>=R.list.length?'結果を見る':'次へ'}</button>`;
+  $('#nx').onclick=()=>{R.i++;R.ans=null;R.ch=null;renderQ()};
+ };
+}
+function renderFlash(){
+ const R=QZ.run;
+ if(R.i>=R.list.length){
+  $('#app').innerHTML=`<div class="panel center"><h2>おつかれさま</h2><p>${R.score}枚を「覚えた」にしました。</p><div class="row center"><button class="btn" id="again">もう一度</button><button class="btn ghost" id="back">設定に戻る</button></div></div>`;
+  $('#again').onclick=()=>{QZ.run=null;vQuiz();$('#go').click()};$('#back').onclick=()=>{QZ.run=null;vQuiz()};return;
+ }
+ const c=R.list[R.i];
+ $('#app').innerHTML=`<div class="panel center"><span class="mut">${R.i+1} / ${R.list.length}</span>
+ <div style="display:flex;justify-content:center;margin:10px 0">${cardHTML(c,false,'lg')}</div>
+ <p class="mut">意味を思い浮かべてから「答えを見る」</p><div id="fa"><button class="btn" id="sh">答えを見る</button></div></div>`;
+ $('#sh').onclick=()=>{
+  $('#fa').innerHTML=`<div style="text-align:left">${meaningHTML(c,false)}</div><div class="row center" style="margin-top:10px"><button class="btn" id="kn">覚えた</button><button class="btn ghost" id="nk">まだ</button></div>`;
+  $('#kn').onclick=()=>{S.known[c.id]=1;delete S.weak[c.id];save();R.score++;R.i++;renderFlash()};
+  $('#nk').onclick=()=>{S.weak[c.id]=1;save();R.i++;renderFlash()};
+ };
+}
+/* ============ 基本 ============ */
+function vGuide(){
+ const sr=Object.keys(SUITS).map(k=>`<tr><td><b>${SUITS[k].jp}</b>（${SUITS[k].alt}）</td><td>${SUITS[k].el}</td><td>${SUITS[k].dom}</td></tr>`).join('');
+ const nr=NUMT.map((t,i)=>`<tr><td>${i===0?'エース(1)':i+1}</td><td>${t}</td></tr>`).join('');
+ const cr=COURT.map(c=>`<tr><td>${c[0]}</td><td>${c[2]}</td></tr>`).join('');
+ $('#app').innerHTML=`
+ <div class="panel"><h2>タロットの全体像</h2><p>タロットは全78枚。<b>大アルカナ22枚</b>（愚者〜世界：人生の大きなテーマ）と、<b>小アルカナ56枚</b>（4スート×14枚：日常の出来事）でできています。</p>
+ <p>覚える順番のおすすめ：①大アルカナ22枚（0→21は「愚者の旅」という一つの物語） ②スートの意味 ③数字の意味 ④人物カード。小アルカナは<b>「スート × 数字」で意味を導ける</b>ので、56枚を丸暗記する必要はありません。</p></div>
+ <div class="panel"><h2>① 4つのスート</h2><table><tr><th>スート</th><th>元素</th><th>テーマ</th></tr>${sr}</table></div>
+ <div class="panel"><h2>② 数字の意味（エース〜10）</h2><table><tr><th>数</th><th>段階</th></tr>${nr}</table>
+ <p class="mut">例：ソードの3 ＝ 思考(ソード)×成長・拡大(3)… 心の痛み。カップの10 ＝ 感情(カップ)×完結(10) … 満ち足りた幸福。</p></div>
+ <div class="panel"><h2>③ 人物カード</h2><table><tr><th>人物</th><th>性質</th></tr>${cr}</table>
+ <p class="mut">人物カードは「その人物像」「自分の振る舞い方」「身近な人の性格」のどれかを表します。</p></div>
+ <div class="panel"><h2>逆位置の読み方</h2><p>逆位置＝悪い、ではありません。大きく3パターンで考えると読みやすくなります。</p>
+ <ul><li><b>弱まる／足りない</b>：エネルギーが出きっていない</li><li><b>強すぎる／行きすぎ</b>：やりすぎ・偏り</li><li><b>内側に向く</b>：表に出ず、心の中で起きている</li></ul>
+ <p class="mut">最初は正位置だけで十分。「逆位置も使う」スイッチは、大アルカナの正位置が頭に入ってからONにしましょう。</p></div>
+ <div class="panel"><h2>毎日の占いに使うコツ</h2><ul>
+ <li><b>朝1枚、夜に振り返り。</b>「今日の1枚」で引き、夜にメモを残す。これが最速の暗記法です。</li>
+ <li><b>まず絵を見る。</b>解説を読む前に、人物の表情・色・背景から感じたことを言葉にする。</li>
+ <li><b>質問は「どうすれば」型に。</b>「彼は私を好き？」より「この関係でできることは？」の方が、カードが読みやすい。</li>
+ <li><b>怖いカードに慌てない。</b>塔・死神・悪魔は「気づき・転換・見直し」のサイン。危険の予言ではありません。</li>
+ <li><b>同じ質問を繰り返さない。</b>引き直すと、読みがぶれて学びになりません。</li>
+ <li><b>複数枚は「物語」として。</b>左から右へ、1枚ずつ意味をつなげて文にする。</li></ul>
+ <p class="mut">タロットは自分の考えを整理するための道具です。健康・お金・法律など重大な判断は、専門家の意見を必ず優先してください。</p></div>`;
+}
+/* ============ 履歴 ============ */
+function vHist(){
+ const h=S.hist;
+ $('#app').innerHTML=`<div class="panel"><h2>履歴</h2><p class="mut">引いたカードの記録（このブラウザ内にのみ保存されます）。</p>
+ ${h.length?h.slice(0,60).map(x=>{const d=new Date(x.t);
+  return `<div class="hist"><div class="mut">${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}・${esc(x.spread)}</div>
+  ${x.q?`<div>質問：${esc(x.q)}</div>`:''}
+  <div>${x.cards.map(k=>{const c=BYID[k.id];return c?`<span class="badge ${k.r?'r':'u'}" style="margin:2px">${esc(c.name)}${k.r?'（逆）':''}</span>`:''}).join('')}</div>
+  ${x.memo?`<div class="mut">メモ：${esc(x.memo)}</div>`:''}</div>`}).join(''):'<p>まだ記録がありません。「今日の1枚」から始めましょう。</p>'}
+ ${h.length?'<div style="margin-top:10px"><button class="btn ghost sm" id="clr">履歴を消す</button></div>':''}</div>
+ <div class="panel"><h2>学習の記録</h2><p>覚えたカード：<b>${knownCount()}</b> / 78　／　間違えたカード：<b>${Object.keys(S.weak).length}</b>枚</p>
+ <div class="bar"><i style="width:${knownCount()/78*100}%"></i></div></div>`;
+ const c=$('#clr');if(c)c.onclick=()=>{c.outerHTML='<span class="mut">本当に消しますか？</span> <button class="btn sm" id="y">消す</button>';$('#y').onclick=()=>{S.hist=[];save();vHist()}};
+}
+go();
+</script>
+</body>
+</html>

@@ -35,3 +35,12 @@
 mahjong/index.html は1ファイルだけで動きます（画像・プログラム入り）。パソコンならこのファイルを配ってダブルクリックで開くだけでも遊べます。
 中身を直したときは mahjong/sw.js の「mahjong-v1」の番号を上げてください（上げないと、入れ終わった iPhone に反映されません）。
 ※ 牌の画像: FluffyStuff「riichi-mahjong-tiles」(CC0 パブリックドメイン)  https://github.com/FluffyStuff/riichi-mahjong-tiles
+
+■ あそび（asobi フォルダ）
+一覧: https://masakazu1968-star.github.io/kanken/asobi/
+トランプ・花札・パズル・占い。成績は端末のブラウザに保存されます。開くには通信が必要です。
+※ こいこいの札の絵: Louie Mantia「Hanafuda」CC BY-SA 4.0（画面下に表示）
+
+■ お経（okyo フォルダ）
+浄土真宗: https://masakazu1968-star.github.io/kanken/okyo/jodoshinshu.html
+般若心経: https://masakazu1968-star.github.io/kanken/okyo/hannya-shingyo.html

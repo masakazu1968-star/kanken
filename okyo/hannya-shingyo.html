@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>般若心経 — ふりがな・対訳・現代語訳・宗派の違い</title>
+<style>
+  :root{
+    --washi:#f6f2e7;
+    --washi-deep:#efe9d8;
+    --sumi:#26211a;
+    --sumi-soft:#5a5347;
+    --ai:#2b4a66;        /* 藍 */
+    --shu:#a63c2c;       /* 朱 */
+    --line:#d9d0ba;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{
+    background:var(--washi);
+    color:var(--sumi);
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif;
+    line-height:1.9;
+    font-size:16px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 96px;}
+
+  /* ---- ヘッダー ---- */
+  header{
+    padding:72px 20px 48px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(43,74,102,0.04), rgba(0,0,0,0) 60%);
+  }
+  .title-v{
+    display:inline-block;
+    writing-mode:vertical-rl;
+    font-size:2.1rem;
+    letter-spacing:0.35em;
+    font-weight:600;
+    padding:18px 14px;
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+    color:var(--sumi);
+  }
+  .title-sub{
+    margin-top:20px;
+    color:var(--sumi-soft);
+    font-size:0.95rem;
+    letter-spacing:0.18em;
+  }
+  .seal{
+    display:inline-block;
+    margin-top:22px;
+    width:44px;height:44px;
+    border:2px solid var(--shu);
+    color:var(--shu);
+    border-radius:6px;
+    line-height:40px;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+  }
+
+  nav{
+    position:sticky;top:0;z-index:5;
+    background:rgba(246,242,231,0.94);
+    backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--line);
+    text-align:center;
+    padding:10px 8px;
+  }
+  nav a{
+    color:var(--ai);
+    text-decoration:none;
+    font-size:0.9rem;
+    margin:0 14px;
+    letter-spacing:0.1em;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+  }
+  nav a:hover, nav a:focus-visible, nav a.on{border-bottom-color:var(--shu);}
+  nav a.on{font-weight:600;}
+  nav a:focus-visible{outline:2px solid var(--ai);outline-offset:3px;}
+
+  h2{
+    margin:80px 0 8px;
+    font-size:1.5rem;
+    letter-spacing:0.22em;
+    font-weight:600;
+    color:var(--sumi);
+  }
+  h2::before{
+    content:"";
+    display:inline-block;
+    width:14px;height:14px;
+    background:var(--ai);
+    margin-right:14px;
+    transform:rotate(45deg) translateY(-1px);
+  }
+  .lead{color:var(--sumi-soft);font-size:0.95rem;margin-bottom:36px;}
+
+  /* ---- 対訳 ---- */
+  .verse{
+    border-left:3px solid var(--line);
+    padding:14px 0 14px 26px;
+    margin-bottom:26px;
+    transition:border-color .25s;
+  }
+  .verse:hover{border-left-color:var(--shu);}
+  .kanbun{
+    font-size:1.35rem;
+    letter-spacing:0.14em;
+    line-height:2.6;
+  }
+  ruby rt{
+    font-size:0.62rem;
+    color:var(--ai);
+    letter-spacing:0.05em;
+  }
+  .yaku{
+    margin-top:6px;
+    color:var(--sumi-soft);
+    font-size:0.98rem;
+    padding-left:2px;
+  }
+  .yaku::before{
+    content:"訳";
+    display:inline-block;
+    font-size:0.7rem;
+    color:var(--washi);
+    background:var(--ai);
+    border-radius:3px;
+    padding:0 5px;
+    margin-right:10px;
+    transform:translateY(-2px);
+  }
+  .mantra .kanbun{color:var(--shu);}
+
+  /* ---- 通し現代語訳 ---- */
+  .full{
+    background:var(--washi-deep);
+    border:1px solid var(--line);
+    padding:36px 34px;
+  }
+  .full p{margin-bottom:1.3em;}
+  .full p:last-child{margin-bottom:0;}
+  .full .mantra-line{
+    text-align:center;
+    color:var(--shu);
+    letter-spacing:0.2em;
+    font-weight:600;
+    margin:1.6em 0;
+  }
+
+  /* ---- 宗派 ---- */
+  .sect{
+    border-top:1px solid var(--line);
+    padding:26px 4px;
+  }
+  .sect:last-of-type{border-bottom:1px solid var(--line);}
+  .sect h3{
+    font-size:1.12rem;
+    letter-spacing:0.15em;
+    margin-bottom:8px;
+    color:var(--ai);
+  }
+  .sect h3 .tag{
+    font-size:0.72rem;
+    color:var(--washi);
+    background:var(--sumi-soft);
+    border-radius:3px;
+    padding:1px 8px;
+    margin-left:12px;
+    letter-spacing:0.1em;
+    vertical-align:middle;
+  }
+  .sect h3 .tag.no{background:var(--shu);}
+  .sect p{color:var(--sumi);font-size:0.96rem;}
+
+  .note{
+    margin-top:48px;
+    font-size:0.85rem;
+    color:var(--sumi-soft);
+    border-top:1px dashed var(--line);
+    padding-top:18px;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--sumi-soft);
+    font-size:0.8rem;
+    letter-spacing:0.2em;
+    padding:40px 0 60px;
+  }
+
+  @media (max-width:560px){
+    .kanbun{font-size:1.15rem;line-height:2.4;}
+    nav a{margin:0 8px;font-size:0.82rem;}
+    .full{padding:26px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-v">摩訶般若波羅蜜多心経</div>
+  <div class="title-sub">まかはんにゃはらみつたしんぎょう ── ふりがな付き対訳と現代語訳</div>
+  <div><span class="seal">心経</span></div>
+</header>
+
+<nav aria-label="ページ内目次">
+  <a href="#taiyaku">対訳</a>
+  <a href="#gendaigo">現代語訳（通し）</a>
+  <a href="#shuha">宗派ごとの違い</a>
+  <a href="#all">すべて</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ==================== 対訳 ==================== -->
+<h2 id="taiyaku">ふりがな付き本文と一行ごとの現代語訳</h2>
+<p class="lead">玄奘三蔵訳の略本にもとづきます。各行の下に、その行の意味を記します。</p>
+
+<div class="verse">
+  <div class="kanbun"><ruby>摩訶般若波羅蜜多心経<rt>まかはんにゃはらみつたしんぎょう</rt></ruby></div>
+  <div class="yaku">偉大なる「智慧の完成」の心髄を説くお経</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>観自在菩薩<rt>かんじざいぼさつ</rt></ruby></div>
+  <div class="yaku">観自在菩薩（観音さま）は、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>行深般若波羅蜜多時<rt>ぎょうじんはんにゃはらみつたじ</rt></ruby></div>
+  <div class="yaku">深い「智慧の完成」の修行を実践していたとき、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>照見五蘊皆空<rt>しょうけんごうんかいくう</rt></ruby></div>
+  <div class="yaku">人間を構成する五つの要素（肉体・感覚・想い・意志・意識）は、すべて「空」であると見きわめて、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>度一切苦厄<rt>どいっさいくやく</rt></ruby></div>
+  <div class="yaku">いっさいの苦しみと災いを乗り越えられた。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>舎利子<rt>しゃりし</rt></ruby></div>
+  <div class="yaku">舎利子（シャーリプトラ）よ。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>色不異空<rt>しきふいくう</rt></ruby></div>
+  <div class="yaku">形あるもの（色）は、「空」と異なるものではない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>空不異色<rt>くうふいしき</rt></ruby></div>
+  <div class="yaku">「空」もまた、形あるものと異なるものではない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>色即是空<rt>しきそくぜくう</rt></ruby></div>
+  <div class="yaku">形あるものは、そのまま「空」であり、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>空即是色<rt>くうそくぜしき</rt></ruby></div>
+  <div class="yaku">「空」は、そのまま形あるものである。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>受想行識亦復如是<rt>じゅそうぎょうしきやくぶにょぜ</rt></ruby></div>
+  <div class="yaku">感覚・想い・意志・意識も、まったく同じである。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>舎利子<rt>しゃりし</rt></ruby></div>
+  <div class="yaku">舎利子よ。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>是諸法空相<rt>ぜしょほうくうそう</rt></ruby></div>
+  <div class="yaku">この世のあらゆるものごとは「空」という性質をもつ。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>不生不滅<rt>ふしょうふめつ</rt></ruby></div>
+  <div class="yaku">生じることも滅することもなく、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>不垢不浄<rt>ふくふじょう</rt></ruby></div>
+  <div class="yaku">汚れることも清らかになることもなく、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>不増不減<rt>ふぞうふげん</rt></ruby></div>
+  <div class="yaku">増えることも減ることもない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>是故空中<rt>ぜこくうちゅう</rt></ruby></div>
+  <div class="yaku">それゆえ「空」のなかには、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無色<rt>むしき</rt></ruby></div>
+  <div class="yaku">（実体としての）形あるものはなく、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無受想行識<rt>むじゅそうぎょうしき</rt></ruby></div>
+  <div class="yaku">感覚も、想いも、意志も、意識もない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無眼耳鼻舌身意<rt>むげんにいびぜつしんい</rt></ruby></div>
+  <div class="yaku">目・耳・鼻・舌・身体・心という六つの感覚器官もなく、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無色声香味触法<rt>むしきしょうこうみそくほう</rt></ruby></div>
+  <div class="yaku">色・音・香り・味・触れるもの・心の対象という六つの対象もない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無眼界乃至無意識界<rt>むげんかいないしむいしきかい</rt></ruby></div>
+  <div class="yaku">目に見える世界から、意識の働きの世界にいたるまで、すべてない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無無明<rt>むむみょう</rt></ruby></div>
+  <div class="yaku">迷いの根本（無明）もなく、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>亦無無明尽<rt>やくむむみょうじん</rt></ruby></div>
+  <div class="yaku">また、無明が尽きることもない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>乃至無老死<rt>ないしむろうし</rt></ruby></div>
+  <div class="yaku">同じように、老いと死もなく、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>亦無老死尽<rt>やくむろうしじん</rt></ruby></div>
+  <div class="yaku">老いと死が尽きることもない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無苦集滅道<rt>むくじゅうめつどう</rt></ruby></div>
+  <div class="yaku">苦しみも、その原因も、苦しみの消滅も、そこへ至る道もない（四諦もない）。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無智亦無得<rt>むちやくむとく</rt></ruby></div>
+  <div class="yaku">知ることもなければ、得ることもない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>以無所得故<rt>いむしょとくこ</rt></ruby></div>
+  <div class="yaku">そもそも得るべきものが何もないからこそ、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>菩提薩埵<rt>ぼだいさった</rt></ruby></div>
+  <div class="yaku">悟りを求める者（菩薩）は、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>依般若波羅蜜多故<rt>えはんにゃはらみったこ</rt></ruby></div>
+  <div class="yaku">この「智慧の完成」に依りどころを置くがゆえに、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>心無罣礙<rt>しんむけいげ</rt></ruby></div>
+  <div class="yaku">心に何のさまたげ（わだかまり）もない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無罣礙故<rt>むけいげこ</rt></ruby></div>
+  <div class="yaku">さまたげがないから、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>無有恐怖<rt>むうくふ</rt></ruby></div>
+  <div class="yaku">恐れというものがない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>遠離一切顛倒夢想<rt>おんりいっさいてんどうむそう</rt></ruby></div>
+  <div class="yaku">いっさいの誤った見方や夢想から遠く離れて、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>究竟涅槃<rt>くきょうねはん</rt></ruby></div>
+  <div class="yaku">ついには涅槃（完全な安らぎの境地）に至る。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>三世諸仏<rt>さんぜしょぶつ</rt></ruby></div>
+  <div class="yaku">過去・現在・未来のあらゆる仏たちも、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>依般若波羅蜜多故<rt>えはんにゃはらみったこ</rt></ruby></div>
+  <div class="yaku">この「智慧の完成」に依りどころを置くがゆえに、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>得阿耨多羅三藐三菩提<rt>とくあぬくたらさんみゃくさんぼでい</rt></ruby></div>
+  <div class="yaku">この上ない完全な悟り（阿耨多羅三藐三菩提）を得ている。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>故知般若波羅蜜多<rt>こちはんにゃはらみった</rt></ruby></div>
+  <div class="yaku">それゆえ知るべきである。「智慧の完成」こそ、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>是大神呪<rt>ぜだいじんしゅ</rt></ruby></div>
+  <div class="yaku">大いなる神聖な真言であり、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>是大明呪<rt>ぜだいみょうしゅ</rt></ruby></div>
+  <div class="yaku">大いなる光明の真言であり、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>是無上呪<rt>ぜむじょうしゅ</rt></ruby></div>
+  <div class="yaku">この上ない真言であり、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>是無等等呪<rt>ぜむとうどうしゅ</rt></ruby></div>
+  <div class="yaku">比べるもののない真言であって、</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>能除一切苦<rt>のうじょいっさいく</rt></ruby></div>
+  <div class="yaku">よくいっさいの苦しみを取り除く。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>真実不虚<rt>しんじつふこ</rt></ruby></div>
+  <div class="yaku">これは真実であって、偽りではない。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>故説般若波羅蜜多呪<rt>こせつはんにゃはらみったしゅ</rt></ruby></div>
+  <div class="yaku">そこで「智慧の完成」の真言を説こう。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>即説呪曰<rt>そくせつしゅわつ</rt></ruby></div>
+  <div class="yaku">すなわち、こう説く──</div>
+</div>
+
+<div class="verse mantra">
+  <div class="kanbun"><ruby>羯諦羯諦<rt>ぎゃていぎゃてい</rt></ruby></div>
+  <div class="yaku">行った者よ、行った者よ。</div>
+</div>
+
+<div class="verse mantra">
+  <div class="kanbun"><ruby>波羅羯諦<rt>はらぎゃてい</rt></ruby></div>
+  <div class="yaku">彼岸へ行った者よ。</div>
+</div>
+
+<div class="verse mantra">
+  <div class="kanbun"><ruby>波羅僧羯諦<rt>はらそうぎゃてい</rt></ruby></div>
+  <div class="yaku">彼岸へ完全に行き着いた者よ。</div>
+</div>
+
+<div class="verse mantra">
+  <div class="kanbun"><ruby>菩提薩婆訶<rt>ぼじそわか</rt></ruby></div>
+  <div class="yaku">悟りよ、幸いあれ。</div>
+</div>
+
+<div class="verse">
+  <div class="kanbun"><ruby>般若心経<rt>はんにゃしんぎょう</rt></ruby></div>
+  <div class="yaku">（結びの経題）般若心経、ここに終わる。</div>
+</div>
+
+<!-- ==================== 通し現代語訳 ==================== -->
+<h2 id="gendaigo">現代語訳（通し）</h2>
+<p class="lead">上の略本を、ひと続きの文章として訳したものです。</p>
+
+<div class="full">
+  <p>観自在菩薩（観音さま）が、深い智慧の完成（般若波羅蜜多）の修行を実践していたとき、人間を構成する五つの要素──肉体・感覚・想い・意志・意識──のすべてが「空」であると見きわめ、あらゆる苦しみと災いから解き放たれた。</p>
+
+  <p>舎利子よ、聞きなさい。形あるものは「空」と異なるものではなく、「空」もまた形あるものと異なるものではない。形あるものはそのまま「空」であり、「空」はそのまま形あるものである。感覚も、想いも、意志も、意識も、みなこれと同じである。</p>
+
+  <p>舎利子よ、この世のあらゆるものごとは「空」という性質をもっている。生じることも滅することもなく、汚れることも清らかになることもなく、増えることも減ることもない。</p>
+
+  <p>それゆえ「空」のなかには、肉体もなく、感覚も想いも意志も意識もない。目・耳・鼻・舌・身体・心もなく、色・音・香り・味・触れるもの・心の対象もない。目に見える世界から意識の働きの世界にいたるまで、すべてが存在しない。迷いの根本（無明）もなく、無明が尽きることもない。同じように、老いと死もなく、老いと死が尽きることもない。苦しみも、その原因も、苦しみの消滅も、そこへ至る道もない。知ることもなく、得ることもない。</p>
+
+  <p>そもそも得るべきものが何もないからこそ、悟りを求める者は、この智慧の完成に依りどころを置いて、心に何のさまたげもない。さまたげがないから恐れもなく、いっさいの誤った見方や夢想から遠く離れて、ついには涅槃──完全な安らぎの境地──に至る。過去・現在・未来のあらゆる仏たちも、この智慧の完成に依りどころを置いて、この上ない完全な悟りを得ている。</p>
+
+  <p>それゆえ知るべきである。この智慧の完成こそ、大いなる神聖な真言であり、大いなる光明の真言であり、この上ない真言であり、比べるもののない真言であって、よくいっさいの苦しみを取り除く、偽りのない真実である。そこで智慧の完成の真言を説こう。すなわち、こう説く──</p>
+
+  <p class="mantra-line">ぎゃてい ぎゃてい はらぎゃてい はらそうぎゃてい ぼじ そわか<br>
+  （行った者よ、行った者よ、彼岸へ行った者よ、彼岸へ完全に行き着いた者よ、悟りよ、幸いあれ）</p>
+
+  <p>般若心経。</p>
+</div>
+
+<!-- ==================== 宗派ごとの違い ==================== -->
+<h2 id="shuha">宗派ごとの違い</h2>
+<p class="lead">般若心経は宗派を超えて広く読誦されますが、扱い方・経題・読み方には違いがあります。</p>
+
+<div class="sect">
+  <h3>真言宗<span class="tag">読誦する</span></h3>
+  <p>経題の冒頭に「仏説」を付け、「<strong>仏説摩訶般若波羅蜜多心経</strong>」として読誦するのが特徴です。末尾の真言（羯諦羯諦…）を密教の陀羅尼として特に重視し、心経そのものを深い密教的な教えとして解釈します（弘法大師空海の『般若心経秘鍵』に代表される立場）。</p>
+</div>
+
+<div class="sect">
+  <h3>天台宗<span class="tag">読誦する</span></h3>
+  <p>法華経を根本としつつ、般若心経も日常の勤行や法要で広く用います。経題は「摩訶般若波羅蜜多心経」とするのが一般的です。</p>
+</div>
+
+<div class="sect">
+  <h3>禅宗（曹洞宗・臨済宗・黄檗宗）<span class="tag">読誦する</span></h3>
+  <p>朝夕の勤行や坐禅会などで最も頻繁に読まれる経典のひとつです。「空」の教えが禅の実践と直結するものとして重んじられます。経題は「摩訶般若波羅蜜多心経」。黄檗宗では中国語（唐音）に近い発音で読誦する伝統もあります。</p>
+</div>
+
+<div class="sect">
+  <h3>浄土宗<span class="tag">読誦する</span></h3>
+  <p>根本の経典は浄土三部経ですが、般若心経も法要などで補助的に読誦されることがあります。</p>
+</div>
+
+<div class="sect">
+  <h3>浄土真宗<span class="tag no">用いない</span></h3>
+  <p>般若心経は原則として読誦しません。心経は自らの修行（自力）によって智慧を完成させる教えであるのに対し、浄土真宗は阿弥陀仏の本願力（他力）による救いを説くため、教義の立場が異なるとされるからです。</p>
+</div>
+
+<div class="sect">
+  <h3>日蓮宗<span class="tag no">用いない</span></h3>
+  <p>法華経を唯一の根本経典とする立場から、勤行では般若心経を用いず、法華経の読誦と唱題（南無妙法蓮華経）を行います。</p>
+</div>
+
+<div class="sect">
+  <h3>法相宗・その他の南都仏教<span class="tag">読誦する</span></h3>
+  <p>玄奘三蔵の法統を継ぐ法相宗（興福寺・薬師寺など）では、訳者・玄奘とのゆかりから般若心経を大切にしています。薬師寺の「般若心経写経勧進」はよく知られています。</p>
+</div>
+
+<div class="sect">
+  <h3>読み方の細かな違い</h3>
+  <p>同じ本文でも、宗派や地域によって読み（振り仮名）が少しずつ異なります。たとえば「般若波羅蜜多」を「はらみ<strong>った</strong>」と促音で読むか「はらみ<strong>た</strong>」と読むか、「菩提薩婆訶」を「ぼ<strong>じ</strong>そわか」と読むか「ぼ<strong>だい</strong>そわか」と読むか、「遠離」を「おんり」「えんり」のどちらで読むか、などです。本ページのふりがなは、いただいた原本の表記に従っています。</p>
+</div>
+
+<p class="note">底本：玄奘三蔵訳『摩訶般若波羅蜜多心経』（略本）。現代語訳は一般的な解釈にもとづく参考訳であり、訳語の細部は注釈書・宗派によって異なります。</p>
+
+</div>
+
+<footer>般若心経 対訳 ・ 現代語訳 ・ 宗派解説<br><small>ver.2（章切り替え式）</small></footer>
+
+<script>
+(function(){
+  /* 目次：スクロールに頼らず、押した章だけを表示する（Obsidianモバイル対策） */
+  var wrap=document.querySelector('.wrap');
+  var groups=[], cur=null;
+  Array.prototype.slice.call(wrap.children).forEach(function(el){
+    if(el.tagName==='H2'){
+      cur=document.createElement('section');
+      cur.setAttribute('data-sec',el.id);
+      wrap.insertBefore(cur,el);
+      groups.push(cur);
+    }
+    if(cur) cur.appendChild(el);
+  });
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  function show(id,noScroll){
+    groups.forEach(function(g){
+      g.style.display=(id==='all'||g.getAttribute('data-sec')===id)?'block':'none';
+    });
+    links.forEach(function(a){
+      a.classList.toggle('on',a.getAttribute('href')==='#'+id);
+    });
+    if(noScroll) return;
+    try{ window.scrollTo(0,0); }catch(x){}
+    var first=groups.filter(function(g){return g.style.display==='block';})[0];
+    try{
+      if(first){
+        var nv=document.querySelector('nav');
+        first.style.scrollMarginTop=(nv?nv.offsetHeight:0)+'px';
+        first.scrollIntoView();
+      }
+    }catch(x){}
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      show(this.getAttribute('href').slice(1));
+    });
+  });
+  show('taiyaku',true);
+})();
+</script>
+
+</body>
+</html>

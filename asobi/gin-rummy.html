@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ジンラミー道場</title>
+<style>
+:root{--ink:#1b2430;--mut:#5b6672;--bg:#f4f2ec;--panel:#fff;--line:#dcd8cc;--green:#1c6b4b;--green2:#154f38;--red:#c62828;--gold:#e0a800;--blue:#1d5fa8;--ok:#1b7f45;--ng:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+header.top{background:var(--green2);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.top .in{max-width:980px;margin:0 auto;padding:8px 14px 0}
+.top h1{font-size:17px;margin:0 0 6px;letter-spacing:.04em}
+.top h1 small{font-weight:400;opacity:.8;margin-left:6px;font-size:12px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{color:#cfe7dc;text-decoration:none;padding:8px 14px;border-radius:8px 8px 0 0;white-space:nowrap;font-size:14px}
+nav a.on{background:var(--bg);color:var(--green2);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+section.tab{display:none}
+section.tab.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.panel h2{font-size:18px;margin:0 0 8px;color:var(--green2);border-left:5px solid var(--green);padding-left:10px}
+.panel h3{font-size:15px;margin:14px 0 4px;color:var(--ink)}
+.panel p{margin:6px 0}
+.panel ul,.panel ol{margin:6px 0;padding-left:1.4em}
+.panel li{margin:3px 0}
+.note{background:#fff8e1;border:1px solid #f0d98a;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--ng);font-weight:700}
+.muted{color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:#eef3ef}
+dl{margin:6px 0}dt{font-weight:700;margin-top:8px;color:var(--green2)}dd{margin:0 0 0 1em}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:6px 6px 6px 40px;margin:6px 0;background:#f2f7f4;border-radius:10px}
+.steps li::before{content:counter(s);position:absolute;left:8px;top:7px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;text-align:center;line-height:24px;font-size:13px;font-weight:700}
+
+/* cards */
+.card{width:52px;height:74px;background:#fff;border:1px solid #b9c1c9;border-radius:7px;position:relative;display:inline-block;color:#1b2430;font-weight:700;user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.25);flex:none;transition:transform .12s}
+.card.red{color:var(--red)}
+.card .cr{position:absolute;left:5px;top:4px;font-size:16px;line-height:1}
+.card .cs{position:absolute;left:5px;top:21px;font-size:13px;line-height:1}
+.card .cc{position:absolute;right:6px;bottom:4px;font-size:26px;line-height:1}
+.card.back{background:repeating-linear-gradient(45deg,#2a5fa0,#2a5fa0 6px,#244f87 6px,#244f87 12px);border:2px solid #fff}
+.card.back *{display:none}
+.card.empty{background:transparent;border:2px dashed rgba(255,255,255,.4);box-shadow:none}
+.card[role=button]{cursor:pointer}
+@media(hover:hover){.card[role=button]:hover{transform:translateY(-3px)}}
+.card.sel{transform:translateY(-12px)!important;box-shadow:0 0 0 3px var(--gold),0 3px 8px rgba(0,0,0,.4)}
+.card.hint{outline:3px dashed #7ee0a8;outline-offset:2px}
+.card.new{box-shadow:0 0 0 3px #66b2ff,0 1px 3px rgba(0,0,0,.25)}
+.card.laid{box-shadow:0 0 0 3px #ff9f43}
+.card.sm{width:40px;height:56px}.card.sm .cr{font-size:13px;left:3px;top:3px}.card.sm .cs{display:none}.card.sm .cc{font-size:20px;right:4px;bottom:2px}
+.mc{display:inline-block;background:#fff;border:1px solid #b9c1c9;border-radius:5px;padding:0 5px;font-weight:700;font-size:14px;margin:0 1px;color:#1b2430;line-height:1.5}
+.mc.red{color:var(--red)}
+.cardrow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.cardrow .card{width:46px;height:64px}.cardrow .card .cr{font-size:14px}.cardrow .card .cs{display:none}.cardrow .card .cc{font-size:22px}
+.ex{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.ex figure{margin:0}.ex figcaption{font-size:12px;margin-top:3px}
+.ok-cap{color:var(--ok)}.ng-cap{color:var(--ng)}
+
+/* hands & groups */
+.hand{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.grp{display:flex;flex-direction:column;align-items:flex-start;padding:8px 8px 4px;border-radius:10px;border:1px solid transparent}
+.grp .cards{display:flex}
+.grp .cards .card+.card{margin-left:-12px}
+.grp .lab{font-size:11px;margin-top:4px;opacity:.9}
+.felt .grp.meld{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
+.felt .grp.dead{border-color:rgba(255,255,255,.18)}
+.light .grp.meld{background:#e8f4ec;border-color:#9fcfb3}
+.light .grp.dead{background:#f7f3ea;border-color:#e2dac6}
+.plain{display:flex;flex-wrap:wrap;gap:6px 0}
+.plain .card+.card{margin-left:-10px}
+
+/* table */
+.table{background:radial-gradient(ellipse at 50% 40%,#2a8a62,#1c6b4b 60%,#164f38);border-radius:18px;padding:14px 14px 18px;color:#fff;box-shadow:inset 0 0 0 4px rgba(0,0,0,.12)}
+.table .row-lab{font-size:12px;opacity:.9;margin:2px 0 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opp .backs{display:flex}.opp .backs .card{width:34px;height:48px}.opp .backs .card+.card{margin-left:-14px}
+.center{display:flex;gap:18px;justify-content:center;align-items:center;margin:16px 0;flex-wrap:wrap}
+.pile{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.status{flex:1;min-width:170px;max-width:340px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px;font-size:14px}
+.hist{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+.hist .mc{font-size:11px;padding:0 3px;opacity:.95}.hist .mc.tk{opacity:.45;text-decoration:line-through}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;min-height:42px;align-items:center}
+button.b,a.b{font:inherit;font-size:14px;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}
+button.b:hover{background:var(--green2)}
+button.b.sec{background:#fff;color:var(--green2)}
+button.b.warn{background:#c2410c;border-color:#c2410c}
+button.b.gold{background:#b8860b;border-color:#b8860b}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+.scorebar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 10px;font-size:14px}
+.scorebar .sc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 12px}
+.scorebar .sc b{font-size:18px}
+.coach{background:#eef7f1;border:1px solid #a9d5bc;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px}
+.coach b.k{color:var(--green2)}
+.log{font-size:12.5px;color:var(--mut);margin-top:8px}
+.log div{padding:1px 0}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:8px 0}
+.toggles label{cursor:pointer}
+.result{background:#fff;color:var(--ink);border:2px solid var(--green);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.result h3{margin:0 0 4px;font-size:18px}
+.result .light{margin:8px 0}
+.result .who{font-weight:700;margin-top:8px;font-size:14px}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:var(--green)}
+.pill.ng{background:var(--ng)}.pill.mid{background:#b8860b}
+
+/* drills */
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.sub button{font:inherit;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.sub button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.drillcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.drillcard .felt-strip{background:linear-gradient(#237a55,#1c6b4b);border-radius:12px;padding:14px 12px 10px;color:#fff;margin:8px 0}
+.fb{border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.fb.ok{background:#e6f5ec;border:1px solid #9fd2b3}.fb.mid{background:#fff6dd;border:1px solid #efd584}.fb.ng{background:#fdeceb;border:1px solid #efb4b0}
+.stat{font-size:13px;color:var(--mut);margin-top:6px}
+.optrow{display:flex;gap:8px;flex-wrap:wrap}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+.card,button,nav a,.sub button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+header.top{padding-top:env(safe-area-inset-top)}
+.top .in,main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+button.b,a.b{min-height:44px}
+.sub button{min-height:40px}
+nav a{padding:10px 14px}
+@media(max-width:700px){
+  nav a{padding:10px 10px;font-size:13.5px}
+  .panel{padding:14px 14px}
+  main{padding-top:12px}
+}
+@media(max-width:520px){.card{width:46px;height:66px}.card .cc{font-size:22px}.grp .cards .card+.card{margin-left:-14px}}
+
+/* 対戦画面をコンパクトに */
+body[data-tab=play] .top h1{display:none}
+#play .btnrow{position:sticky;bottom:0;z-index:6;background:linear-gradient(rgba(244,242,236,0),var(--bg) 30%);padding:12px 0 calc(6px + env(safe-area-inset-bottom));margin:4px 0 0}
+.table{padding:10px 12px 12px}
+.table .row-lab{margin:0 0 4px;font-size:12px;gap:8px;flex-wrap:nowrap;align-items:center}
+.table .row-lab>span{white-space:nowrap}
+.opp .row-lab{margin:0}
+.opp .backs{display:flex;flex:none}
+.opp .backs .card{width:20px;height:28px;border-width:1px}
+.opp .backs .card+.card{margin-left:-11px}
+.table .center{margin:8px 0;gap:12px;flex-wrap:nowrap;justify-content:flex-start;align-items:center}
+.table .pile{font-size:11px;gap:2px;flex:none}
+.table .pile .card{width:46px;height:64px}
+.table .pile .card .cr{font-size:15px}.table .pile .card .cc{font-size:22px}
+.table .status{font-size:13px;padding:6px 10px;min-width:0;flex:1;max-width:none;line-height:1.5}
+.hist{flex-wrap:nowrap;overflow-x:auto;margin:0 0 2px;padding-bottom:2px;align-items:center;-webkit-overflow-scrolling:touch}
+.hist .lab{font-size:11px;opacity:.85;margin-right:4px;white-space:nowrap}
+.hist .mc{flex:none}
+.table .hand{gap:6px;padding-top:10px}
+.table .grp{padding:4px 5px 2px}
+.table .grp .lab{font-size:10px;margin-top:2px}
+.table .hand .card{width:42px;height:60px}
+.table .hand .card .cr{font-size:14px;left:4px;top:3px}.table .hand .card .cs{display:none}.table .hand .card .cc{font-size:21px;right:4px;bottom:3px}
+.table .grp .cards .card+.card{margin-left:-14px}
+.coach{padding:6px 10px;margin:6px 0;font-size:13px;line-height:1.55}
+.scorebar{margin:0 0 6px}
+#play details{margin-top:6px;font-size:13px}
+#play details summary{cursor:pointer;color:var(--mut);padding:4px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>♠♥ ジンラミー道場<small>ルールを覚えて、コツをつかむ</small></h1>
+  <nav id="nav">
+    <a href="#rules">① ルール</a><a href="#tips">② コツ</a><a href="#drill">③ ドリル</a><a href="#play">④ CPU対戦</a>
+  </nav>
+</div></header>
+<main>
+
+<!-- ================= ルール ================= -->
+<section class="tab" id="rules">
+  <div class="panel">
+    <h2>学習の進め方</h2>
+    <ol class="steps">
+      <li><b>ルール</b>（このページ）を一通り読む。わからない言葉は一番下の用語集へ。</li>
+      <li><b>コツ</b>で「何を考えながら打つか」をつかむ。</li>
+      <li><b>ドリル</b>で「メルド判定」「捨て札」「上札を取るか」を繰り返し練習。</li>
+      <li><b>CPU対戦</b>をコーチ付きで遊び、慣れたらコーチをオフにして本番形式に。</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>ジンラミーとは</h2>
+    <p>2人で遊ぶトランプゲームです。手札10枚を「メルド（組み札）」にまとめていき、<b>どこにも組めない札（デッドウッド）の点数を相手より少なく</b>して勝負を終わらせるのが目的です。</p>
+    <p>使うのはジョーカーを除く52枚。各自に10枚ずつ配り、残りは山札に。山札の一番上を1枚めくって表向きに置き、捨て札の最初の1枚（<b>上札</b>）にします。</p>
+  </div>
+
+  <div class="panel">
+    <h2>カードの点数</h2>
+    <table class="t">
+      <tr><th>カード</th><th>点数</th></tr>
+      <tr><td>A（エース）</td><td>1点</td></tr>
+      <tr><td>2〜10</td><td>数字どおり</td></tr>
+      <tr><td>J・Q・K</td><td>すべて10点</td></tr>
+    </table>
+    <p class="muted">この点数は「デッドウッド（余り札）」の数え方に使います。Aは一番小さい札で、K の次には続きません。</p>
+  </div>
+
+  <div class="panel">
+    <h2>メルド（組み札）は2種類</h2>
+    <div class="grid2">
+      <div>
+        <h3>① セット：同じ数字を3〜4枚</h3>
+        <p>スートはバラバラでOK。</p>
+        <div class="ex">
+          <figure><div class="cardrow" data-cards="S7 H7 D7"></div><figcaption class="ok-cap">○ 7のセット（3枚）</figcaption></figure>
+          <figure><div class="cardrow" data-cards="S9 H9 D9 C9"></div><figcaption class="ok-cap">○ 9のセット（4枚）</figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <h3>② ラン：同じスートで連続3枚以上</h3>
+        <p>4・5・6のように数字がつながっていること。</p>
+        <div class="ex">
+          <figure><div class="cardrow" data-cards="H4 H5 H6"></div><figcaption class="ok-cap">○ ハートの4-5-6</figcaption></figure>
+          <figure><div class="cardrow" data-cards="S10 S11 S12 S13"></div><figcaption class="ok-cap">○ 10-J-Q-K（4枚）</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <h3>メルドにならない例</h3>
+    <div class="ex">
+      <figure><div class="cardrow" data-cards="S12 S13 S1"></div><figcaption class="ng-cap">× Q-K-A（Aは低い札。A-2-3はOKだが、K→Aは続かない）</figcaption></figure>
+      <figure><div class="cardrow" data-cards="H5 H6 S7"></div><figcaption class="ng-cap">× スートが違う</figcaption></figure>
+      <figure><div class="cardrow" data-cards="S5 S6 S8"></div><figcaption class="ng-cap">× 7が抜けている</figcaption></figure>
+    </div>
+    <div class="note">1枚のカードは同時に2つのメルドには使えません（例：♥6 を「ラン」と「セット」の両方には使えない）。どう組むと余りが一番少なくなるかを考えるのがジンラミーの面白さです。</div>
+  </div>
+
+  <div class="panel">
+    <h2>デッドウッド（余り札）の数え方</h2>
+    <p>メルドに入れなかった札の点数の合計がデッドウッドです。少ないほど有利。下は手札10枚の例です。</p>
+    <div class="light" id="demo-hand"></div>
+    <p id="demo-text" class="muted"></p>
+  </div>
+
+  <div class="panel">
+    <h2>1回の手番の流れ</h2>
+    <ol class="steps">
+      <li><b>引く</b>：山札の一番上、または捨て札の一番上（表向きの札）から1枚。</li>
+      <li><b>捨てる</b>：手札から1枚を捨て札の山の上に置く。手札は10枚に戻る。<br><span class="muted">捨て札から取った札を、そのまま同じ手番で捨てるのは禁止です。</span></li>
+      <li><b>終わらせられるか確認</b>：デッドウッドが10点以下なら「ノック」、0点なら「ジン」で勝負を終わらせられます。そうでなければ相手の番へ。</li>
+    </ol>
+    <h3>最初の手番だけの特別ルール</h3>
+    <p>ディーラーでない人が、まず上札を取るかどうか選びます。取らなければディーラーが選びます。2人とも取らなかったら、ディーラーでない人が山札から引いて普通に始めます。</p>
+  </div>
+
+  <div class="panel">
+    <h2>ノック・ジン・ビッグジン</h2>
+    <dl>
+      <dt>ノック</dt><dd>捨てたあとの手札のデッドウッドが<b>10点以下</b>のとき、1枚捨てて「ノック」と宣言して勝負を終わらせられます。</dd>
+      <dt>ジン</dt><dd>捨てたあとの手札10枚が<b>すべてメルド（デッドウッド0）</b>。ボーナス<b>25点</b>。</dd>
+      <dt>ビッグジン</dt><dd>引いた時点の手札<b>11枚すべてがメルド</b>（捨てる札が1枚も要らない）。ボーナス<b>31点</b>。</dd>
+    </dl>
+    <h3>付け札（レイオフ）</h3>
+    <p>ノックされた側は、自分の余り札を<b>ノックした人のメルドに付け足して</b>減らせます（セットの4枚目、ランの両端の札）。ジン／ビッグジンのときは付け札できません。<span class="muted">このアプリでは自動で行います。</span></p>
+    <div class="ex">
+      <figure><div class="cardrow" data-cards="H4 H5 H6"></div><figcaption>ノックした人のラン</figcaption></figure>
+      <figure><div class="cardrow" data-cards="H3 H7"></div><figcaption>相手の余り札 → 両方付けられる（3-4-5-6-7）</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>得点の計算</h2>
+    <table class="t">
+      <tr><th>状況</th><th>得点</th></tr>
+      <tr><td>ノックして勝った<br><span class="muted">（自分のデッドウッド ＜ 相手の付け札後デッドウッド）</span></td><td>差の点数がもらえる。<br>例：自分5・相手12 → <b>7点</b></td></tr>
+      <tr><td><b>アンダーカット</b><br><span class="muted">（ノックしたのに相手が同点か、より少ない）</span></td><td>相手が「差＋25点」をもらう。<br>例：自分5・相手4 → 相手が 1＋25＝<b>26点</b></td></tr>
+      <tr><td>ジン</td><td>相手のデッドウッド ＋ <b>25点</b></td></tr>
+      <tr><td>ビッグジン</td><td>相手のデッドウッド ＋ <b>31点</b></td></tr>
+    </table>
+    <h3>ゲームの終わり</h3>
+    <p>先に<b>100点</b>に達した方の勝ち（このアプリの設定）。正式ルールでは、勝者に+100点のゲームボーナスと、ラウンドを取った回数×25点のボックスボーナスが加わります。</p>
+    <h3>流局（引き分け）</h3>
+    <p>山札が残り2枚になった状態で、誰も終わらせないまま捨てたらそのラウンドは無効（引き分け）。配り直しです。</p>
+  </div>
+
+  <div class="panel">
+    <h2>用語集</h2>
+    <dl>
+      <dt>メルド</dt><dd>セットまたはランのこと。「組み札」。</dd>
+      <dt>デッドウッド</dt><dd>メルドにならず余った札（の点数合計）。</dd>
+      <dt>上札</dt><dd>捨て札の山の一番上の表向きの札。</dd>
+      <dt>ターツ</dt><dd>あと1枚でメルドになる2枚組（例：♠5♠6、♥7♦7）。メルド候補。</dd>
+      <dt>レイオフ</dt><dd>ノックされたとき、相手のメルドに自分の余り札を付け足すこと。</dd>
+      <dt>アンダーカット</dt><dd>ノックされた側が同点以下に持ち込んで逆転すること。</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= コツ ================= -->
+<section class="tab" id="tips">
+  <div class="panel">
+    <h2>まず覚える3つの原則</h2>
+    <ol class="steps">
+      <li><b>高い札から捨てる。</b>10・J・Q・K はメルドになりにくいのに点が重い。序盤にメルドと無関係な高い札を持ち続けるのは損です。</li>
+      <li><b>メルドになる見込みのある札を残す。</b>ペアや連続した2枚は「あと1枚」の種。孤立した札から捨てましょう。</li>
+      <li><b>上札は「メルドが完成するとき」だけ取る。</b>取った札は相手に見えるので、自分が何を集めているか教えてしまいます。</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>ターツ（2枚組）の強さを比べる</h2>
+    <p>メルドまであと1枚の「待ち」が何枚あるかで強さが決まります（残り枚数は最大値で、相手が持っていたり、すでに捨てられていると減ります）。</p>
+    <table class="t">
+      <tr><th>形</th><th>例</th><th>完成させる札</th><th>強さ</th></tr>
+      <tr><td>両面（連続した2枚）</td><td><span class="mc">♠5</span><span class="mc">♠6</span></td><td>♠4・♠7 の2種類</td><td class="good">強い（最大2枚）</td></tr>
+      <tr><td>ペア</td><td><span class="mc">♥7</span><span class="mc red">♦7</span></td><td>♠7・♣7 の2枚</td><td>普通（最大2枚）</td></tr>
+      <tr><td>間が空いた2枚（カンチャン）</td><td><span class="mc">♠5</span><span class="mc">♠7</span></td><td>♠6 だけ</td><td>やや弱い（最大1枚）</td></tr>
+      <tr><td>端の2枚</td><td><span class="mc">♠A</span><span class="mc">♠2</span></td><td>♠3 だけ</td><td>弱い（最大1枚）</td></tr>
+    </table>
+    <div class="note">ペアは、同じ数字の札が相手に取られたり捨てられていたら「死んだペア」になりかけます。捨て札を見て、待ちが残っているか確認しましょう。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>序盤（〜5手目くらい）</h2>
+      <ul>
+        <li>メルドがない手札でも焦らない。まず10点札の孤立カードから捨てる。</li>
+        <li>ランの方が伸びしろが大きい（4枚、5枚と長くできる）。連続札を大事に。</li>
+        <li>3枚セットを持っていても、同じ数字を狙うより他の札を整える方が優先なことが多い。</li>
+        <li>A や 2 は点が低く（1・2点）、デッドウッドとして持っていてもダメージが小さい。後回しで捨ててOK。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>中盤</h2>
+      <ul>
+        <li><b>相手の動きを観察する。</b>相手が上札を取った札（このアプリでは「相手が拾った札」に表示）の周辺は、相手がメルドを作っている証拠。同じ数字や、同スートの隣の数字を捨てるのは危険です。</li>
+        <li>相手が捨てた札は、相手に不要な札。その数字の周辺は相手が集めていない可能性が高い＝安全に捨てやすい。</li>
+        <li>デッドウッドが20点前後なら、あと2〜3手でノックを狙えるラインを意識する。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>ノックのタイミング</h2>
+      <ul>
+        <li>10点以下になれば<b>ノック可能</b>。早く終わらせれば、相手のデッドウッドが多いうちに勝てる。</li>
+        <li>目安：<b>0〜3点</b>→ほぼ必ずノック／ジン。<b>4〜7点</b>→基本ノック。<b>8〜10点</b>→相手の様子次第。</li>
+        <li><b>アンダーカットに注意。</b>相手が上札を何度も拾っている（メルドが進んでいる）のに、8〜10点でノックすると逆転されやすい。</li>
+        <li>ノック前に、相手に「付け札」されにくい形かも確認。ランの両端が開いていると、相手の余り札を吸収されてしまう。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>終盤と守り</h2>
+      <ul>
+        <li>相手が拾いまくって手が進んでいると感じたら、メルドづくりより<b>デッドウッドを減らす守り</b>に切り替える。</li>
+        <li>高い札を握ったまま終わると、相手のノックで大きく取られる。危ない時は10点札を先に処分。</li>
+        <li>山札が残り少なくなったら（残り2枚で捨てると流局）、自分が優勢ならノックで終わらせるチャンス。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>1手ごとの考え方チェックリスト</h2>
+    <ol class="steps">
+      <li>いまの手札で、<b>最小デッドウッドになる組み方</b>は？（このアプリは手札を自動でメルド表示します）</li>
+      <li>上札を取ると、メルドは完成する？ しないなら山札を引く。</li>
+      <li>引いた後、どの札を捨てるとデッドウッドが一番減る？ 同点なら<b>高くて孤立している札</b>を捨てる。</li>
+      <li>その札、相手が欲しがっていない？（相手が拾った札の近くか）</li>
+      <li>ノックできる点数になった？ ならアンダーカットのリスクと相談。</li>
+    </ol>
+    <p><a class="b" href="#drill" style="text-decoration:none;display:inline-block">ドリルで練習する →</a></p>
+  </div>
+</section>
+
+<!-- ================= ドリル ================= -->
+<section class="tab" id="drill">
+  <div class="sub" id="drillSub">
+    <button data-m="meld" class="on">メルド判定</button>
+    <button data-m="disc">捨て札ドリル</button>
+    <button data-m="up">上札ドリル</button>
+  </div>
+  <div id="drillBody"></div>
+</section>
+
+<!-- ================= 対戦 ================= -->
+<section class="tab" id="play"></section>
+
+</main>
+
+<script>
+/* ===================== ロジック ===================== */
+const SUITS=['S','H','D','C'], SYM={S:'♠',H:'♥',D:'♦',C:'♣'};
+const RN={1:'A',11:'J',12:'Q',13:'K'};
+function rl(r){return RN[r]||String(r);}
+function val(r){return r>10?10:r;}
+function cs(c){return SYM[c.s]+rl(c.r);}
+function mk(s,r){return {s:s,r:r,id:s+r};}
+function cmpR(a,b){return a.r-b.r||SUITS.indexOf(a.s)-SUITS.indexOf(b.s);}
+function cmpS(a,b){return SUITS.indexOf(a.s)-SUITS.indexOf(b.s)||a.r-b.r;}
+function newDeck(){const d=[];for(const s of SUITS)for(let r=1;r<=13;r++)d.push(mk(s,r));return d;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function sumv(cards){return cards.reduce((a,c)=>a+val(c.r),0);}
+
+function candidateMelds(cards){
+  const melds=[];
+  const byRank={};
+  cards.forEach((c,i)=>{(byRank[c.r]=byRank[c.r]||[]).push(i);});
+  for(const r in byRank){
+    const idx=byRank[r];
+    if(idx.length>=3){
+      for(let a=0;a<idx.length;a++)for(let b=a+1;b<idx.length;b++)for(let c=b+1;c<idx.length;c++)melds.push({idx:[idx[a],idx[b],idx[c]],type:'set'});
+      if(idx.length===4)melds.push({idx:idx.slice(),type:'set'});
+    }
+  }
+  for(const s of SUITS){
+    const ins=cards.map((c,i)=>({c:c,i:i})).filter(o=>o.c.s===s).sort((a,b)=>a.c.r-b.c.r);
+    for(let i=0;i<ins.length;i++){
+      for(let j=i+2;j<ins.length;j++){
+        let ok=true;
+        for(let k=i;k<j;k++){if(ins[k+1].c.r!==ins[k].c.r+1){ok=false;break;}}
+        if(!ok)break;
+        melds.push({idx:ins.slice(i,j+1).map(o=>o.i),type:'run'});
+      }
+    }
+  }
+  melds.forEach(m=>{m.mask=m.idx.reduce((a,i)=>a|(1<<i),0);});
+  return melds;
+}
+function analyze(cards){
+  const melds=candidateMelds(cards);
+  const total=sumv(cards);
+  let bestSaved=0,bestSel=[];
+  function dfs(start,used,saved,sel){
+    if(saved>bestSaved){bestSaved=saved;bestSel=sel.slice();}
+    for(let i=start;i<melds.length;i++){
+      const me=melds[i];
+      if(me.mask&used)continue;
+      const v=me.idx.reduce((a,k)=>a+val(cards[k].r),0);
+      sel.push(me);dfs(i+1,used|me.mask,saved+v,sel);sel.pop();
+    }
+  }
+  dfs(0,0,0,[]);
+  const usedMask=bestSel.reduce((a,me)=>a|me.mask,0);
+  const groups=bestSel.map(me=>({type:me.type,cards:me.idx.map(i=>cards[i]).sort(cmpR)}));
+  groups.sort((a,b)=>(a.type===b.type?0:(a.type==='run'?-1:1))||cmpR(a.cards[0],b.cards[0]));
+  const dead=cards.filter((c,i)=>!(usedMask&(1<<i))).sort(cmpR);
+  return {melds:groups,dead:dead,dw:total-bestSaved};
+}
+function conn(c,hand){
+  let n=0;
+  for(const x of hand){
+    if(x.id===c.id)continue;
+    if(x.r===c.r)n+=2;
+    else if(x.s===c.s){const d=Math.abs(x.r-c.r);if(d===1)n+=2;else if(d===2)n+=1;}
+  }
+  return n;
+}
+/* 11枚から1枚捨てる全候補を、デッドウッドの少ない順に並べる */
+function rankDiscards(h11,forbidId,known){
+  known=known||[];
+  const out=[];
+  for(const c of h11){
+    if(forbidId&&c.id===forbidId)continue;
+    const rest=h11.filter(x=>x.id!==c.id);
+    const an=analyze(rest);
+    let danger=0;
+    for(const t of known){
+      if(t.r===c.r)danger+=3;
+      else if(t.s===c.s&&Math.abs(t.r-c.r)<=2)danger+=2;
+    }
+    out.push({card:c,dw:an.dw,an:an,score:conn(c,rest)*2+danger*2-val(c.r)*0.3});
+  }
+  out.sort((a,b)=>a.dw-b.dw||a.score-b.score);
+  return out;
+}
+function evalUpcard(h10,up){
+  const d0=analyze(h10).dw;
+  const opts=rankDiscards(h10.concat([up]),up.id);
+  const d1=opts[0].dw;
+  const best=opts.filter(o=>o.dw===d1);
+  const meldOpt=best.find(o=>o.an.melds.some(m=>m.cards.some(x=>x.id===up.id)));
+  let meldDesc='';
+  if(meldOpt){
+    const m=meldOpt.an.melds.find(m=>m.cards.some(x=>x.id===up.id));
+    meldDesc=(m.type==='set'?'セット ':'ラン ')+m.cards.map(cs).join(' ');
+  }
+  return {d0:d0,d1:d1,melds:!!meldOpt,opt:meldOpt||opts[0],meldDesc:meldDesc};
+}
+function canExtend(meld,card){
+  if(meld.type==='set')return meld.cards.length<4&&meld.cards[0].r===card.r&&!meld.cards.some(c=>c.s===card.s);
+  if(card.s!==meld.cards[0].s)return false;
+  const rs=meld.cards.map(c=>c.r);
+  return card.r===Math.min.apply(null,rs)-1||card.r===Math.max.apply(null,rs)+1;
+}
+function doLayoff(melds,dead){
+  melds=melds.map(m=>({type:m.type,cards:m.cards.slice()}));
+  let rest=dead.slice();const laid=[];
+  let changed=true;
+  while(changed){
+    changed=false;
+    for(const c of rest.slice()){
+      const m=melds.find(m=>canExtend(m,c));
+      if(m){m.cards.push(c);m.cards.sort(cmpR);rest=rest.filter(x=>x.id!==c.id);laid.push(c);changed=true;}
+    }
+  }
+  return {melds:melds,rest:rest,laid:laid};
+}
+if(typeof module!=='undefined')module.exports={analyze,rankDiscards,evalUpcard,doLayoff,canExtend,newDeck,shuffle,mk,val,sumv};
+</script>
+
+<script>
+/* ===================== UI 共通 ===================== */
+const LS={
+  get(k){try{return JSON.parse(localStorage.getItem('gin.'+k));}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem('gin.'+k,JSON.stringify(v));}catch(e){}}
+};
+function cardEl(c,cls,attrs){
+  const red=(c.s==='H'||c.s==='D')?' red':'';
+  return '<div class="card'+red+' '+(cls||'')+'" '+(attrs||'')+'><span class="cr">'+rl(c.r)+'</span><span class="cs">'+SYM[c.s]+'</span><span class="cc">'+SYM[c.s]+'</span></div>';
+}
+function miniEl(c){return '<span class="mc'+((c.s==='H'||c.s==='D')?' red':'')+'">'+cs(c)+'</span>';}
+function backEl(){return '<div class="card back"></div>';}
+function parseIds(str){return str.trim().split(/\s+/).map(t=>mk(t[0],parseInt(t.slice(1),10)));}
+function groupsHTML(an,o){
+  o=o||{};
+  const one=c=>cardEl(c,[o.sel===c.id?'sel':'',o.hint===c.id?'hint':'',o.newId===c.id?'new':'',(o.laid&&o.laid.indexOf(c.id)>=0)?'laid':'',o.sm?'sm':''].join(' '),o.interact?'role="button" tabindex="0" data-act="sel" data-id="'+c.id+'"':'');
+  let h='<div class="hand">';
+  an.melds.forEach(m=>{h+='<div class="grp meld"><div class="cards">'+m.cards.map(one).join('')+'</div><div class="lab">'+(m.type==='set'?'セット':'ラン')+'</div></div>';});
+  if(an.dead.length)h+='<div class="grp dead"><div class="cards">'+an.dead.map(one).join('')+'</div><div class="lab">デッドウッド '+sumv(an.dead)+'点</div></div>';
+  return h+'</div>';
+}
+function plainHTML(cards,o){
+  o=o||{};
+  return '<div class="plain">'+cards.slice().sort(cmpS).map(c=>cardEl(c,[o.sel===c.id?'sel':'',o.up===c.id?'new':''].join(' '),o.interact?'role="button" tabindex="0" data-act="sel" data-id="'+c.id+'"':'')).join('')+'</div>';
+}
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]')){e.preventDefault();e.target.click();}
+});
+
+/* ルール画面の例示カード */
+document.querySelectorAll('.cardrow[data-cards]').forEach(el=>{el.innerHTML=parseIds(el.dataset.cards).map(c=>cardEl(c)).join('');});
+(function(){
+  const hand=parseIds('H4 H5 H6 S7 D7 C7 S1 S2 D10 C13');
+  const an=analyze(hand);
+  document.getElementById('demo-hand').innerHTML=groupsHTML(an);
+  document.getElementById('demo-text').textContent='ラン1つ・セット1つを作り、余った4枚（'+an.dead.map(cs).join(' ')+'）が合計 '+an.dw+' 点のデッドウッドです。ノックできる10点以下まであと '+(an.dw-10)+' 点ぶん減らす必要があります。';
+})();
+
+/* タブ切り替え */
+const TABS=['rules','tips','drill','play'];
+function route(name){
+  let h=(typeof name==='string')?name:(location.hash||'').replace('#','');
+  if(TABS.indexOf(h)<0)h='rules';
+  TABS.forEach(t=>{document.getElementById(t).classList.toggle('on',t===h);});
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  document.body.dataset.tab=h;
+  if(h==='drill')drillRender();
+  if(h==='play'&&!G)loadOrNew();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>route());
+/* iframe/ビューアでは href="#..." の遷移が効かないことがあるため、クリックを自前で処理する */
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  const n=a.getAttribute('href').slice(1);
+  try{history.replaceState(null,'','#'+n);}catch(x){}
+  route(n);
+});
+
+/* ===================== ドリル ===================== */
+let drillMode='meld', DR={};
+const stats={meld:{n:0,ok:0},disc:{n:0,ok:0},up:{n:0,ok:0}};
+(function(){const sv=LS.get('stats');if(sv)for(const k in stats)if(sv[k])Object.assign(stats[k],sv[k]);})();
+document.getElementById('drillSub').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  drillMode=b.dataset.m;
+  document.querySelectorAll('#drillSub button').forEach(x=>x.classList.toggle('on',x===b));
+  DR={};drillRender();
+});
+function statHTML(k){const s=stats[k];return '<div class="stat">成績：'+s.ok+' / '+s.n+' 問正解'+(s.n?'（'+Math.round(s.ok*100/s.n)+'%）':'')+'</div>';}
+function drillRender(){
+  if(drillMode==='meld')meldDrill();
+  else if(drillMode==='disc')discDrill();
+  else upDrill();
+}
+const drillBody=document.getElementById('drillBody');
+
+/* --- メルド判定 --- */
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function genMeldQ(){
+  const kind=pick(['set','set','run','run','bad','bad','bad']);
+  if(kind==='set'){
+    const r=1+Math.floor(Math.random()*13),n=pick([3,4]);
+    const cards=shuffle(SUITS.slice()).slice(0,n).map(s=>mk(s,r));
+    return {cards:shuffle(cards),ans:'set',why:'同じ数字（'+rl(r)+'）が'+n+'枚そろっているのでセットです。'};
+  }
+  if(kind==='run'){
+    const s=pick(SUITS),len=pick([3,3,4,5]);
+    const st=1+Math.floor(Math.random()*(13-len+1));
+    const cards=[];for(let i=0;i<len;i++)cards.push(mk(s,st+i));
+    return {cards:shuffle(cards),ans:'run',why:'同じスート（'+SYM[s]+'）で '+rl(st)+' から '+rl(st+len-1)+' まで連続しているのでランです。'};
+  }
+  const t=pick(['wrap','gap','suit','pair','rank']);
+  if(t==='wrap'){
+    const s=pick(SUITS);
+    const set=pick([[12,13,1],[13,1,2]]);
+    return {cards:shuffle(set.map(r=>mk(s,r))),ans:'none',why:'Aは「低い札」としてしか使えません。K→A→2のように端をまたぐ並びはランになりません。'};
+  }
+  if(t==='gap'){
+    const s=pick(SUITS),st=1+Math.floor(Math.random()*9);
+    return {cards:shuffle([mk(s,st),mk(s,st+1),mk(s,st+3)]),ans:'none',why:rl(st+2)+'が抜けているので連続していません。'};
+  }
+  if(t==='suit'){
+    const st=1+Math.floor(Math.random()*11),ss=shuffle(SUITS.slice());
+    return {cards:shuffle([mk(ss[0],st),mk(ss[0],st+1),mk(ss[1],st+2)]),ans:'none',why:'ランは同じスートでなければなりません。1枚だけスートが違います。'};
+  }
+  if(t==='pair'){
+    const r=1+Math.floor(Math.random()*13),ss=shuffle(SUITS.slice());
+    return {cards:[mk(ss[0],r),mk(ss[1],r)],ans:'none',why:'メルドは3枚以上必要です。2枚ではまだメルドではありません（ターツ＝メルド候補です）。'};
+  }
+  const r=1+Math.floor(Math.random()*12),ss=shuffle(SUITS.slice());
+  return {cards:shuffle([mk(ss[0],r),mk(ss[1],r),mk(ss[2],r+1)]),ans:'none',why:'セットは数字がすべて同じ必要があります。1枚だけ数字が違います。'};
+}
+function meldDrill(){
+  if(!DR.q){DR.q=genMeldQ();DR.done=false;}
+  const q=DR.q;
+  let h='<div class="drillcard"><h2 style="margin:0 0 4px;font-size:17px">この札の組み合わせは？</h2><p class="muted" style="margin:0">セット・ラン・メルドではない、のどれでしょう。</p>';
+  h+='<div class="felt-strip"><div class="plain" style="gap:0 8px">'+q.cards.map(c=>cardEl(c)).join('')+'</div></div>';
+  h+='<div class="optrow">';
+  [['set','セット'],['run','ラン'],['none','メルドではない']].forEach(o=>{h+='<button class="b sec" data-ans="'+o[0]+'" '+(DR.done?'disabled':'')+'>'+o[1]+'</button>';});
+  h+='</div>';
+  if(DR.done){
+    h+='<div class="fb '+(DR.ok?'ok':'ng')+'"><b>'+(DR.ok?'正解！':'残念…')+'</b> '+q.why+'</div><button class="b" id="nextQ">次の問題</button>';
+  }
+  h+=statHTML('meld')+'</div>';
+  drillBody.innerHTML=h;
+}
+/* --- 捨て札ドリル --- */
+function genDiscQ(){
+  let best=null;
+  for(let t=0;t<600;t++){
+    const hand=shuffle(newDeck()).slice(0,11);
+    const an=analyze(hand);
+    if(an.melds.length<1||an.dw>48)continue;
+    const opts=rankDiscards(hand,null);
+    const min=opts[0].dw;
+    const ties=opts.filter(o=>o.dw===min).length;
+    const spread=opts[opts.length-1].dw-min;
+    best=hand;
+    if(ties<=2&&spread>=4&&(an.melds.length>=2||Math.random()<.5))return hand;
+  }
+  return best||shuffle(newDeck()).slice(0,11);
+}
+function discDrill(){
+  if(!DR.hand){DR.hand=genDiscQ();DR.opts=rankDiscards(DR.hand,null);DR.picked=null;}
+  const min=DR.opts[0].dw;
+  let h='<div class="drillcard"><h2 style="margin:0 0 4px;font-size:17px">どの札を捨てる？</h2><p class="muted" style="margin:0">山札から1枚引いて11枚になりました。捨てたあとのデッドウッドが一番少なくなる札を選びましょう。（札はスート順・数字順に並べてあります）</p>';
+  h+='<div class="felt-strip">'+plainHTML(DR.hand,{interact:!DR.picked})+'</div>';
+  if(!DR.picked){
+    h+='<p class="muted">捨てる札をタップ。</p>';
+  }else{
+    const mine=DR.opts.find(o=>o.card.id===DR.picked);
+    const diff=mine.dw-min;
+    const cls=diff===0?'ok':(diff<=3?'mid':'ng');
+    const label=diff===0?'<span class="pill">最善</span>':(diff<=3?'<span class="pill mid">惜しい</span>':'<span class="pill ng">改善の余地あり</span>');
+    const bests=DR.opts.filter(o=>o.dw===min);
+    h+='<div class="fb '+cls+'">'+label+' あなたが捨てた '+miniEl(mine.card)+' →残りのデッドウッド <b>'+mine.dw+'点</b>。';
+    if(diff===0)h+='これ以上は減らせません。';
+    else h+='最善は '+bests.map(o=>miniEl(o.card)).join('か')+' を捨てて <b>'+min+'点</b>（'+diff+'点の差）。';
+    h+='</div>';
+    h+='<p style="margin:6px 0 2px;font-size:14px"><b>あなたの選択後の手札</b>（自動メルド表示）</p><div class="light">'+groupsHTML(mine.an,{sm:false})+'</div>';
+    if(diff!==0){
+      const b=bests[0];
+      h+='<p style="margin:10px 0 2px;font-size:14px"><b>最善手 '+cs(b.card)+' を捨てた手札</b></p><div class="light">'+groupsHTML(b.an)+'</div>';
+    }
+    h+='<div class="note">デッドウッドが同じ点になる候補が複数あるときは、<b>他の札とつながりが弱く、点が高い札</b>を捨てるのが基本です。メルド候補（ペアや連続札）はなるべく残しましょう。</div>';
+    h+='<button class="b" id="nextQ">次の問題</button>';
+  }
+  h+=statHTML('disc')+'</div>';
+  drillBody.innerHTML=h;
+}
+/* --- 上札ドリル --- */
+function genUpQ(){
+  const wantTake=Math.random()<.5;
+  for(let t=0;t<400;t++){
+    const d=shuffle(newDeck());
+    const hand=d.slice(0,10);
+    const an=analyze(hand);
+    if(an.dw===0||an.dw>62||(an.melds.length===0&&Math.random()<.7))continue;
+    const rest=d.slice(10);
+    for(const up of rest.slice(0,24)){
+      const e=evalUpcard(hand,up);
+      if(e.melds===wantTake)return {hand:hand,up:up,e:e};
+    }
+  }
+  const d=shuffle(newDeck());const hand=d.slice(0,10),up=d[10];
+  return {hand:hand,up:up,e:evalUpcard(hand,up)};
+}
+function upDrill(){
+  if(!DR.q){DR.q=genUpQ();DR.ans=null;}
+  const q=DR.q,e=q.e;
+  let h='<div class="drillcard"><h2 style="margin:0 0 4px;font-size:17px">上札を取る？ 山札を引く？</h2><p class="muted" style="margin:0">手札10枚と、いま捨て札の一番上にある上札（青枠）です。</p>';
+  h+='<div class="felt-strip"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end"><div>'+plainHTML(q.hand)+'</div><div><div style="font-size:12px;margin-bottom:4px">上札</div>'+cardEl(q.up,'new')+'</div></div></div>';
+  h+='<div class="optrow"><button class="b sec" data-ans="take" '+(DR.ans?'disabled':'')+'>上札を取る</button><button class="b sec" data-ans="draw" '+(DR.ans?'disabled':'')+'>取らずに山札を引く</button></div>';
+  if(DR.ans){
+    const ok=(DR.ans==='take')===e.melds;
+    h+='<div class="fb '+(ok?'ok':'ng')+'"><b>'+(ok?'正解！':'残念…')+'</b> ';
+    if(e.melds){
+      h+='正解は<b>取る</b>。上札 '+miniEl(q.up)+' が <b>'+e.meldDesc+'</b> に組み込めて、最善の捨て札のあとデッドウッドが <b>'+e.d0+'点 → '+e.d1+'点</b> に減ります。';
+    }else{
+      h+='正解は<b>引く</b>。上札 '+miniEl(q.up)+' はメルドに組み込めません。';
+      if(e.d1<e.d0)h+='（1枚入れ替えて点を少し減らす手はありますが、メルドが進まないうえ、取ると手の内を相手に見せてしまいます。）';
+      else h+='取っても点は減りません。';
+    }
+    h+='</div>';
+    if(e.melds){
+      h+='<p style="margin:6px 0 2px;font-size:14px"><b>取った場合の最善形</b>（'+cs(e.opt.card)+' を捨てる）</p><div class="light">'+groupsHTML(e.opt.an,{laid:[q.up.id]})+'</div>';
+    }
+    h+='<div class="note">基本方針：<b>上札はメルドが完成する（または大きく前進する）ときだけ取る。</b>それ以外は山札から。</div><button class="b" id="nextQ">次の問題</button>';
+  }
+  h+=statHTML('up')+'</div>';
+  drillBody.innerHTML=h;
+}
+drillBody.addEventListener('click',e=>{
+  const nx=e.target.closest('#nextQ');
+  if(nx){DR={};drillRender();return;}
+  const ans=e.target.closest('[data-ans]');
+  if(ans&&!ans.disabled){
+    const a=ans.dataset.ans;
+    if(drillMode==='meld'){DR.done=true;DR.ok=(a===DR.q.ans);stats.meld.n++;if(DR.ok)stats.meld.ok++;}
+    else if(drillMode==='up'){DR.ans=a;stats.up.n++;if((a==='take')===DR.q.e.melds)stats.up.ok++;}
+    drillRender();return;
+  }
+  const c=e.target.closest('[data-act=sel]');
+  if(c&&drillMode==='disc'&&!DR.picked){
+    DR.picked=c.dataset.id;
+    const mine=DR.opts.find(o=>o.card.id===DR.picked);
+    stats.disc.n++;if(mine.dw===DR.opts[0].dw)stats.disc.ok++;
+    drillRender();
+  }
+  LS.set('stats',stats);
+});
+
+/* ===================== CPU対戦 ===================== */
+const P=document.getElementById('play');
+let moreOpen=false;
+let G=null,coach=LS.get('coach')!==false,showHist=LS.get('hist')!==false,cpuTimer=null;
+function loadOrNew(){
+  const g=LS.get('game');
+  if(g&&g.hands&&g.hands.p&&g.hands.c&&g.disc&&g.stock&&g.hist&&g.log){G=g;render();proceed();}
+  else newGame();
+}
+function other(w){return w==='p'?'c':'p';}
+function nm(w){return w==='p'?'あなた':'CPU';}
+function upCard(){return G.disc[G.disc.length-1];}
+function msg(t){G.log.push(t);if(G.log.length>7)G.log.shift();}
+function newGame(){
+  clearTimeout(cpuTimer);
+  G={scores:{p:0,c:0},dealer:'p',round:0,over:false};
+  startRound();
+}
+function startRound(){
+  clearTimeout(cpuTimer);
+  G.round++;G.dealer=other(G.dealer);
+  const d=shuffle(newDeck());
+  G.hands={p:d.splice(0,10),c:d.splice(0,10)};
+  const first=d.pop();
+  G.disc=[first];G.hist=[{c:first,by:'d',taken:false}];G.stock=d;
+  G.turn=other(G.dealer);G.phase='draw';G.offer=0;G.forceStock=false;
+  G.drew=null;G.newId=null;G.sel=null;G.res=null;G.cTook=[];G.pTook=[];G.log=[];
+  msg('第'+G.round+'ラウンド開始。ディーラーは'+nm(G.dealer)+'です。');
+  render();proceed();
+}
+function proceed(){
+  if(G.res)return;
+  if(G.turn==='c'){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuTurn,950);}
+}
+function takeDisc(w){
+  const c=G.disc.pop();G.hands[w].push(c);
+  const h=G.hist.filter(x=>x.c.id===c.id)[0];if(h)h.taken=true;
+  G.drew=c.id;G.newId=(w==='p')?c.id:null;
+  (w==='p'?G.pTook:G.cTook).push(c);
+  G.phase='discard';G.offer=null;G.forceStock=false;G.sel=null;
+  msg(nm(w)+'が上札 '+cs(c)+' を取りました。');
+}
+function drawStock(w){
+  const c=G.stock.pop();G.hands[w].push(c);
+  G.drew=null;G.newId=(w==='p')?c.id:null;
+  G.phase='discard';G.offer=null;G.forceStock=false;G.sel=null;
+  msg(nm(w)+'が山札から1枚引きました。');
+}
+function offerPass(w){
+  msg(nm(w)+'は上札をパスしました。');
+  if(G.offer===0){G.offer=1;G.turn=other(w);}
+  else{G.offer=null;G.forceStock=true;G.turn=other(w);msg('2人ともパス。'+nm(G.turn)+'が山札から引きます。');}
+  render();proceed();
+}
+function removeCard(w,id){
+  const i=G.hands[w].findIndex(c=>c.id===id);
+  return G.hands[w].splice(i,1)[0];
+}
+function discardCard(w,id){
+  const c=removeCard(w,id);
+  G.disc.push(c);G.hist.push({c:c,by:w,taken:false});
+  G.drew=null;G.newId=null;G.sel=null;
+  msg(nm(w)+'が '+cs(c)+' を捨てました。');
+  if(G.stock.length<=2){endDraw();return;}
+  G.turn=other(w);G.phase='draw';
+  render();proceed();
+}
+function endDraw(){
+  G.res={kind:'draw'};G.phase='over';
+  msg('山札が残り2枚になったので流局です。');
+  render();
+}
+function finishKnock(w,id,kind){
+  if(id)removeCard(w,id);
+  const o=other(w);
+  const ka=analyze(G.hands[w]),oa=analyze(G.hands[o]);
+  const lay=(kind==='knock')?doLayoff(ka.melds,oa.dead):{melds:ka.melds,rest:oa.dead,laid:[]};
+  const K=ka.dw,D=sumv(lay.rest);
+  let winner,points,text;
+  if(kind==='gin'){winner=w;points=D+25;text='ジン！ 相手のデッドウッド '+D+'点 ＋ ボーナス25点 ＝ '+points+'点';}
+  else if(kind==='big'){winner=w;points=D+31;text='ビッグジン！ 相手のデッドウッド '+D+'点 ＋ ボーナス31点 ＝ '+points+'点';}
+  else if(K<D){winner=w;points=D-K;text='ノック側 '+K+'点 ＜ 相手 '+D+'点（付け札後）→ 差の '+points+'点';}
+  else{winner=o;points=K-D+25;text='アンダーカット！ 相手が '+D+'点 ≦ ノック側 '+K+'点。差 '+(K-D)+'点 ＋ ボーナス25点 ＝ '+points+'点';}
+  G.scores[winner]+=points;
+  if(G.scores[winner]>=100)G.over=true;
+  G.res={kind:kind,knocker:w,winner:winner,points:points,text:text,ka:ka,oa:oa,lay:lay,K:K,D:D};
+  G.phase='over';
+  const kn={knock:'ノック',gin:'ジン',big:'ビッグジン'}[kind];
+  msg(nm(w)+'が'+kn+'！');
+  render();
+}
+
+/* --- CPU --- */
+function cpuTurn(){
+  if(G.res||G.turn!=='c')return;
+  const h=G.hands.c;
+  if(G.phase==='draw'){
+    const up=upCard();
+    const want=!G.forceStock&&evalUpcard(h,up).melds;
+    if(G.offer!==null&&!want){offerPass('c');return;}
+    if(want)takeDisc('c');else drawStock('c');
+    render();
+    clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuTurn,950);
+    return;
+  }
+  if(G.phase==='discard'){
+    if(analyze(h).dw===0){finishKnock('c',null,'big');return;}
+    const opts=rankDiscards(h,G.drew,G.pTook);
+    const b=opts[0];
+    const dw=b.dw;
+    const stockLow=G.stock.length<=14;
+    if(dw===0){finishKnock('c',b.card.id,'gin');return;}
+    if(dw<=6||(stockLow&&dw<=10)){finishKnock('c',b.card.id,'knock');return;}
+    discardCard('c',b.card.id);
+  }
+}
+
+/* --- プレイヤー操作 --- */
+function pTakeDisc(){takeDisc('p');render();}
+function pDrawStock(){drawStock('p');render();}
+function pDiscard(){if(G.sel)discardCard('p',G.sel);}
+function pKnock(){
+  if(!G.sel)return;
+  const rest=G.hands.p.filter(c=>c.id!==G.sel);
+  const dw=analyze(rest).dw;
+  if(dw>10)return;
+  finishKnock('p',G.sel,dw===0?'gin':'knock');
+}
+function pBig(){finishKnock('p',null,'big');}
+
+/* --- 描画 --- */
+function statusText(){
+  if(G.res)return '';
+  if(G.turn==='c')return 'CPUの番です…';
+  if(G.phase==='draw'){
+    if(G.offer!==null)return '最初の上札 '+miniEl(upCard())+' を取りますか？';
+    if(G.forceStock)return '2人ともパスしました。山札から引いてください。';
+    return '山札、または捨て札の一番上から1枚引いてください。';
+  }
+  return '捨てる札を選んでください（カードをタップ）。';
+}
+function coachHTML(){
+  if(!coach||G.res||G.turn!=='p')return '';
+  const h=G.hands.p;
+  if(G.phase==='draw'){
+    if(G.forceStock)return '';
+    const up=upCard();
+    const e=evalUpcard(h,up);
+    let t='<b class="k">コーチ：</b>';
+    if(e.melds)t+='上札 '+miniEl(up)+' は <b>'+e.meldDesc+'</b> に使えて、デッドウッドが '+e.d0+'→'+e.d1+'点になります。<b class="good">取るのがおすすめ。</b>';
+    else t+='上札 '+miniEl(up)+' はメルドに組み込めません。<b>山札から引く</b>のが基本です（取ると狙いが相手にバレます）。';
+    return '<div class="coach">'+t+'</div>';
+  }
+  const opts=rankDiscards(h,G.drew,G.cTook);
+  const b=opts[0];
+  const cur=analyze(h).dw;
+  let t='<b class="k">コーチ：</b>';
+  if(cur===0)return '<div class="coach">'+t+'<b class="good">11枚すべてがメルド！ ビッグジン（+31点）を宣言できます。</b></div>';
+  t+='おすすめの捨て札は '+miniEl(b.card)+'（捨てるとデッドウッド '+b.dw+'点になる札）。';
+  if(b.dw===0)t+=' <b class="good">ジンできます！</b>（+25点）';
+  else if(b.dw<=10){
+    t+=' <b class="good">ノックも可能（'+b.dw+'点）。</b>';
+    if(b.dw<=5)t+='5点以下なら強いので、ノック推奨です。';
+    else t+='6〜10点は、相手が上札を拾って進んでいる様子ならアンダーカットに注意。';
+  }else t+='あと '+(b.dw-10)+'点減らせばノックできます。';
+  return '<div class="coach">'+t+'</div>';
+}
+function resultHTML(){
+  const r=G.res;
+  if(r.kind==='draw'){
+    return '<div class="result"><h3>流局（引き分け）</h3><p>得点なし。山札が残り少なくなりました。</p>'+handsReveal(null)+'<div class="btnrow"><button class="b" data-act="next">次のラウンドへ</button></div></div>';
+  }
+  const kn={knock:'ノック',gin:'ジン',big:'ビッグジン'}[r.kind];
+  let h='<div class="result"><h3>'+(r.winner==='p'?'🎉 あなたの勝ち（+'+r.points+'点）':'CPUの勝ち（+'+r.points+'点）')+'</h3>';
+  h+='<p><b>'+nm(r.knocker)+'が'+kn+'</b>。'+r.text+'</p>';
+  if(r.lay.laid.length)h+='<p class="muted">付け札：'+nm(other(r.knocker))+'の '+r.lay.laid.map(miniEl).join('')+' が'+nm(r.knocker)+'のメルドに付きました（オレンジ枠）。</p>';
+  h+=handsReveal(r);
+  if(G.over){
+    h+='<h3 style="margin-top:12px">'+(G.scores.p>=100?'🏆 ゲーム終了：あなたの勝ち！':'ゲーム終了：CPUの勝ちです')+'（'+G.scores.p+' 対 '+G.scores.c+'）</h3><div class="btnrow"><button class="b" data-act="newgame">新しいゲーム</button></div>';
+  }else h+='<div class="btnrow"><button class="b" data-act="next">次のラウンドへ</button></div>';
+  return h+'</div>';
+}
+function handsReveal(r){
+  let h='';
+  const show=(w)=>{
+    let an,laid=[];
+    if(r&&r.knocker===w){an={melds:r.lay.melds,dead:r.ka.dead,dw:r.K};laid=r.lay.laid.map(c=>c.id);}
+    else if(r){an={melds:r.oa.melds,dead:r.lay.rest,dw:r.D};}
+    else an=analyze(G.hands[w]);
+    const role=r?(r.knocker===w?'（宣言した側）':'（受けた側・付け札後）'):'';
+    return '<div class="who">'+nm(w)+'の手札'+role+'　デッドウッド '+sumv(an.dead)+'点</div><div class="light">'+groupsHTML(an,{laid:laid,sm:true})+'</div>';
+  };
+  return show('c')+show('p');
+}
+function render(){
+  if(!G)return;
+  const hp=G.hands.p;
+  let an;
+  if(G.res){an=analyze(hp);}else an=analyze(hp);
+  const cTookNow=G.cTook.filter(c=>G.hands.c.some(x=>x.id===c.id));
+  let hintId=null;
+  if(coach&&!G.res&&G.turn==='p'&&G.phase==='discard'&&analyze(hp).dw>0)hintId=rankDiscards(hp,G.drew,G.cTook)[0].card.id;
+  let h='';
+  h+='<div class="scorebar"><div class="sc">あなた <b>'+G.scores.p+'</b></div><div class="sc">CPU <b>'+G.scores.c+'</b></div><span class="muted">第'+G.round+'R・親:'+nm(G.dealer)+'・100点先取</span></div>';
+  if(G.res)h+=resultHTML();
+  h+='<div class="table felt">';
+  h+='<div class="opp"><div class="row-lab"><b>CPU</b><span class="backs">'+G.hands.c.map(backEl).join('')+'</span><span>'+G.hands.c.length+'枚</span><span>拾った札：'+(cTookNow.length?cTookNow.map(miniEl).join(''):'なし')+'</span></div></div>';
+  h+='<div class="center">';
+  const canStock=!G.res&&G.turn==='p'&&G.phase==='draw'&&G.offer===null;
+  const canDisc=!G.res&&G.turn==='p'&&G.phase==='draw'&&!G.forceStock;
+  h+='<div class="pile"><div>山札 '+G.stock.length+'</div>'+(G.stock.length?'<div class="card back sm" '+(canStock?'role="button" tabindex="0" data-act="stock" style="outline:3px solid #ffe08a"':'')+'></div>':'<div class="card empty sm"></div>')+'</div>';
+  h+='<div class="pile"><div>捨て札</div>'+(upCard()?cardEl(upCard(),'sm',canDisc?'role="button" tabindex="0" data-act="disc" style="outline:3px solid #ffe08a"':''):'')+'</div>';
+  h+='<div class="status">'+statusText()+'</div></div>';
+  if(showHist){
+    h+='<div class="hist"><span class="lab">履歴</span>'+G.hist.map(x=>'<span class="mc'+((x.c.s==='H'||x.c.s==='D')?' red':'')+(x.taken?' tk':'')+'">'+cs(x.c)+'</span>').join('')+'</div>';
+  }
+  h+='<div class="row-lab" style="margin-top:8px"><b>あなた</b><span>'+hp.length+'枚　デッドウッド '+an.dw+'点</span></div>';
+  h+=groupsHTML(an,{interact:!G.res&&G.turn==='p'&&G.phase==='discard',sel:G.sel,hint:hintId,newId:G.newId});
+  h+='</div>';
+  /* ボタン */
+  h+='<div class="btnrow">';
+  if(!G.res&&G.turn==='p'){
+    if(G.phase==='draw'&&G.offer!==null){
+      h+='<button class="b" data-act="disc">上札を取る</button><button class="b sec" data-act="pass">パス</button>';
+    }else if(G.phase==='discard'){
+      if(analyze(hp).dw===0)h+='<button class="b gold" data-act="big">ビッグジン！（+31点）</button>';
+      if(G.sel){
+        const rest=hp.filter(c=>c.id!==G.sel);
+        const dw=analyze(rest).dw;
+        const cant=(G.drew===G.sel);
+        h+='<button class="b" data-act="discard" '+(cant?'disabled':'')+'>この札を捨てる</button>';
+        if(cant)h+='<span class="muted">拾った上札はそのまま捨てられません</span>';
+        else if(dw===0)h+='<button class="b gold" data-act="knock">ジン！（捨てて0点）</button>';
+        else if(dw<=10)h+='<button class="b warn" data-act="knock">ノック（残り'+dw+'点）</button>';
+        else h+='<span class="muted">捨てた後 '+dw+'点（10点以下でノック可能）</span>';
+      }else h+='<span class="muted">捨てる札を選ぶと、ここにボタンが出ます。</span>';
+    }
+  }
+  h+='</div>';
+  h+=coachHTML();
+  h+='<details id="more" '+(moreOpen?'open':'')+'><summary>設定・ログ・やり直し</summary><div class="toggles"><label><input type="checkbox" id="tgCoach" '+(coach?'checked':'')+'> コーチ（ヒント）を表示</label><label><input type="checkbox" id="tgHist" '+(showHist?'checked':'')+'> 捨て札の履歴を表示</label><button class="b sec" data-act="newgame" style="padding:3px 12px;font-size:13px;min-height:34px">最初からやり直す</button></div>';
+  h+='<div class="log">'+G.log.map(t=>'<div>・'+t+'</div>').join('')+'</div></details>';
+  P.innerHTML=h;
+  LS.set('game',G);
+}
+P.addEventListener('click',e=>{
+  if(!G)return;
+  const t=e.target.closest('[data-act]');
+  if(!t)return;
+  const a=t.dataset.act;
+  if(a==='newgame'){newGame();return;}
+  if(a==='next'){startRound();return;}
+  if(G.res||G.turn!=='p')return;
+  if(a==='stock'&&G.phase==='draw'&&G.offer===null)pDrawStock();
+  else if(a==='disc'&&G.phase==='draw'&&!G.forceStock)pTakeDisc();
+  else if(a==='pass'&&G.phase==='draw'&&G.offer!==null)offerPass('p');
+  else if(a==='sel'&&G.phase==='discard'){G.sel=(G.sel===t.dataset.id)?null:t.dataset.id;render();}
+  else if(a==='discard'&&G.phase==='discard')pDiscard();
+  else if(a==='knock'&&G.phase==='discard')pKnock();
+  else if(a==='big'&&G.phase==='discard')pBig();
+});
+P.addEventListener('toggle',e=>{if(e.target.id==='more')moreOpen=e.target.open;},true);
+P.addEventListener('change',e=>{
+  if(e.target.id==='tgCoach'){coach=e.target.checked;LS.set('coach',coach);render();}
+  if(e.target.id==='tgHist'){showHist=e.target.checked;LS.set('hist',showHist);render();}
+});
+
+route();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+}
+</script>
+</body>
+</html>

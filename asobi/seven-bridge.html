@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>セブンブリッジ練習卓</title>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-size:14px}
+[hidden]{display:none!important}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: one-screen card table — opponents on top, felt with pile & melds in the middle, your hand docked at the bottom */
+:root{
+  --felt:#163f3a; --felt-deep:#0e2b28; --rim:#2a1d14;
+  --paper:#f6f1e4; --ink:#1c1e22; --red:#bf3626; --gold:#e0b04c;
+  --muted:#9fc0b8; --line:rgba(255,255,255,.12);
+  --p0:#e0b04c; --p1:#6fc3d8; --p2:#e88aa0; --p3:#b6a4ec;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--felt-deep);color:#eef4f1;font-family:var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding-block:8px}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+header{display:flex;align-items:center;gap:8px}
+header h1{font-family:var(--display);font-weight:800;font-size:19px;margin:0;letter-spacing:.06em;flex:1}
+header h1 small{font-size:11px;color:var(--muted);font-family:var(--body);font-weight:500;letter-spacing:.1em;margin-left:6px}
+.hbtn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px}
+
+.opps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opp{background:rgba(0,0,0,.22);border-radius:10px;padding:6px 8px;border:1px solid transparent;min-width:0}
+.opp.turn{border-color:var(--c)}
+.opp .nm{display:flex;align-items:center;gap:5px;font-weight:700;font-size:13px}
+.sty{margin-left:auto;border:1px solid var(--c);border-radius:999px;background:transparent;font-size:10px;font-weight:500;padding:1px 6px;white-space:nowrap;color:var(--c)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.segb{border:1px solid #c9bfa8;background:#fffaf0;color:var(--ink);border-radius:8px;padding:9px 2px;font-size:13px;font-weight:500}
+.segb.on{background:#1e5148;color:#f4efe2;border-color:#1e5148;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.opp .meta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.backs{display:flex;margin-top:4px;height:18px}
+.back{width:12px;height:18px;border-radius:2px;background:repeating-linear-gradient(45deg,#7a2a22 0 3px,#962f25 3px 6px);border:1px solid #f6f1e4;margin-right:-4px}
+
+.table{flex:1;min-height:0;background:radial-gradient(ellipse at 50% 30%,#1d4f48,var(--felt) 70%);border-radius:16px;border:3px solid var(--rim);
+  box-shadow:inset 0 0 30px rgba(0,0,0,.45);padding:10px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.center{display:flex;gap:12px;align-items:center}
+.pile{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.deck{width:44px;height:62px;border-radius:6px;background:repeating-linear-gradient(45deg,#7a2a22 0 4px,#962f25 4px 8px);border:2px solid var(--paper);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.deck.go{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(224,176,76,.55)}}
+.empty{width:44px;height:62px;border-radius:6px;border:1.5px dashed var(--line)}
+.log{flex:1;min-width:0;font-size:12.5px;line-height:1.5;color:#dfeae6}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log div:not(:last-child){opacity:.55}
+.melds{flex:1;min-height:0;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;border-top:1px solid var(--line);padding-top:8px}
+.melds .none{font-size:12px;color:var(--muted)}
+.meld{display:flex;align-items:center;gap:2px;padding:3px 5px 3px 4px;border-radius:7px;background:rgba(0,0,0,.18);border:1.5px solid transparent;cursor:default}
+.meld i{width:4px;align-self:stretch;border-radius:2px;background:var(--c);margin-right:2px}
+.meld.can{border-color:var(--gold);background:rgba(224,176,76,.18);cursor:pointer}
+.mini{width:24px;height:34px;border-radius:3px;background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:800;font-size:11px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mini.red{color:var(--red)}
+
+.bar{display:flex;flex-direction:column;gap:6px}
+.status{font-size:13px;min-height:19px;color:#eef4f1}
+.status b{color:var(--gold)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.btn{flex:1;min-width:64px;border:none;border-radius:10px;padding:10px 6px;font-size:14px;font-weight:700;background:#2c5a53;color:#eef4f1}
+.btn.pri{background:var(--gold);color:#2a1d0a}
+.btn:disabled{opacity:.35}
+.btn.sm{flex:0 0 auto;font-weight:500;font-size:12px;padding:10px 10px;background:rgba(0,0,0,.25)}
+.btn.on{outline:1.5px solid var(--gold)}
+
+.hand{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding-bottom:6px;min-height:76px}
+.card{position:relative;width:46px;height:68px;border-radius:6px;border:none;background:var(--paper);color:var(--ink);box-shadow:0 2px 3px rgba(0,0,0,.45);padding:0;transition:transform .12s}
+.card.red{color:var(--red)}
+.card .ri{position:absolute;top:3px;left:5px;font-family:var(--display);font-weight:800;font-size:16px;line-height:1}
+.card .si{position:absolute;top:20px;left:5px;font-size:12px;line-height:1}
+.card .pip{position:absolute;right:5px;bottom:4px;font-size:22px;line-height:1}
+.card.sel{transform:translateY(-10px);box-shadow:0 0 0 2.5px var(--gold),0 6px 8px rgba(0,0,0,.4)}
+.card.new::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--p1);border:1.5px solid var(--felt-deep)}
+.card.hint::before{content:"";position:absolute;left:50%;bottom:-6px;width:16px;height:3px;margin-left:-8px;border-radius:2px;background:var(--gold)}
+.card.seven{background:linear-gradient(#fff8dc,var(--paper))}
+
+.callcard{display:flex;align-items:center;gap:10px}
+
+.modal{position:fixed;inset:0;background:rgba(5,15,13,.72);display:flex;align-items:flex-end;justify-content:center;z-index:20;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet{background:#f4efe2;color:var(--ink);width:100%;max-width:560px;max-height:86%;overflow-y:auto;border-radius:16px 16px 0 0;padding:18px 18px 22px}
+.sheet h2{font-family:var(--display);font-size:22px;margin:0 0 4px;text-wrap:balance}
+.sheet h3{font-size:14px;margin:16px 0 4px;color:#1e5148;letter-spacing:.04em}
+.sheet p,.sheet li{font-size:14px;line-height:1.75;margin:4px 0}
+.sheet ul{padding-left:1.2em;margin:4px 0}
+.sheet .note{font-size:12px;color:#5b615e}
+.sheet table{border-collapse:collapse;font-size:13px;margin-top:6px;width:100%;font-variant-numeric:tabular-nums}
+.sheet td,.sheet th{border-bottom:1px solid #d8d0bd;padding:6px 4px;text-align:left;vertical-align:top}
+.sheet .x{display:flex;justify-content:space-between;align-items:center}
+.sheet .close{background:#1e5148;color:#f4efe2;border:none;border-radius:10px;padding:10px;width:100%;font-size:15px;font-weight:700;margin-top:14px}
+.rminis{display:flex;flex-wrap:wrap;gap:2px}
+.rminis .mini{box-shadow:0 0 0 1px #cfc6b0}
+.win{color:#b07a12;font-weight:700}
+@media (prefers-reduced-motion:reduce){.deck.go{animation:none}.card{transition:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+
+<script>
+const SUITS=['♠','♥','♦','♣'];
+const NAMES=['あなた','ハル','ナツ','アキ'];
+const COLORS=['var(--p0)','var(--p1)','var(--p2)','var(--p3)'];
+const STYLES={
+  speed:{label:'速攻',desc:'組ができたらすぐ出し、ポン・チーもほぼ必ず取ります。とにかく早く上がりたいタイプ。',pon:.95,chi:.9},
+  pon:{label:'ポン好き',desc:'ペアを大事に抱えてポンを狙います。チーはあまりしません。',pon:1,chi:.25},
+  mean:{label:'意地悪',desc:'組を手元に溜めて場に出さず、あなたに「付け」させません。ポン・チーされにくい札を選んで捨て、ポンで手番を飛ばすのも好きです。',pon:1,chi:.5},
+  safe:{label:'堅実',desc:'点数の高い札から手放し、失点を小さく抑えます。無理なポン・チーはしません。',pon:.6,chi:.6},
+};
+const STYLE_KEYS=Object.keys(STYLES);
+function loadStyles(){try{const s=JSON.parse(localStorage.getItem('sb_styles'));if(Array.isArray(s)&&s.length===3&&s.every(k=>STYLES[k]))return s}catch(e){}return['speed','pon','mean']}
+function saveStyles(){try{localStorage.setItem('sb_styles',JSON.stringify([1,2,3].map(i=>G.players[i].style)))}catch(e){}}
+const rl=r=>({1:'A',11:'J',12:'Q',13:'K'}[r]||String(r));
+const isRed=c=>c.s===1||c.s===2;
+const cname=c=>SUITS[c.s]+rl(c.r);
+const pts=c=>c.r===7?50:c.r>=11?10:c.r;
+
+let G=null, token=0, humanResolve=null;
+let ui={sel:new Set(),sort:'suit',hint:false,speed:650,logs:[]};
+
+function loadTotals(){try{const t=JSON.parse(localStorage.getItem('sb_totals'));if(Array.isArray(t)&&t.length===4)return t}catch(e){}return[0,0,0,0]}
+function saveTotals(){try{localStorage.setItem('sb_totals',JSON.stringify(G.players.map(p=>p.total)))}catch(e){}}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newDeck(){const d=[];let id=0;for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({s,r,id:id++});return shuffle(d)}
+
+/* ---------- meld logic ---------- */
+function meldType(cs){
+  if(!cs.length)return null;
+  if(cs.every(c=>c.r===7))return 'seven';
+  if(cs.length>=3&&cs.length<=4&&cs.every(c=>c.r===cs[0].r))return 'set';
+  if(cs.every(c=>c.s===cs[0].s)){
+    const has7=cs.some(c=>c.r===7);
+    if(cs.length<3&&!has7)return null;
+    for(const hi of[false,true]){
+      const v=cs.map(c=>c.r===1&&hi?14:c.r).sort((a,b)=>a-b);
+      if(v.every((x,i)=>i===0||x===v[i-1]+1))return 'run';
+    }
+  }
+  return null;
+}
+function sortMeld(cs){
+  const t=meldType(cs);
+  if(t==='run'){const hi=cs.some(c=>c.r===13)&&!cs.some(c=>c.r===2);return[...cs].sort((a,b)=>(a.r===1&&hi?14:a.r)-(b.r===1&&hi?14:b.r))}
+  return[...cs].sort((a,b)=>a.s-b.s);
+}
+function findMelds(hand){
+  let rem=[...hand];const out=[];
+  const by={};rem.forEach(c=>(by[c.r]=by[c.r]||[]).push(c));
+  for(const r in by)if(+r!==7&&by[r].length>=3){out.push(by[r]);rem=rem.filter(c=>!by[r].includes(c))}
+  for(let s=0;s<4;s++){
+    const at=v=>rem.find(c=>c.s===s&&c.r===(v===14?1:v));
+    let v=1;
+    while(v<=14){
+      if(!at(v)){v++;continue}
+      let e=v;while(e<14&&at(e+1))e++;
+      if(e-v+1>=3){const run=[];for(let k=v;k<=e;k++)run.push(at(k));out.push(run);rem=rem.filter(c=>!run.includes(c))}
+      v=e+1;
+    }
+  }
+  rem.filter(c=>c.r===7).forEach(c=>{out.push([c]);});
+  return out;
+}
+function attachTargets(cards){return G.melds.map((m,i)=>meldType([...m.cards,...cards])?i:-1).filter(i=>i>=0)}
+function chiOptions(hand,card){
+  const vals=card.r===1?[1,14]:[card.r];const opts=[];
+  const get=v=>hand.find(c=>c.s===card.s&&c.r===(v===14?1:v));
+  for(const v of vals)for(const[a,b]of[[v-2,v-1],[v-1,v+1],[v+1,v+2]]){
+    if(a<1||b>14)continue;const x=get(a),y=get(b);
+    if(x&&y&&x!==y)opts.push([x,y]);
+  }
+  return opts;
+}
+
+/* ---------- actions ---------- */
+function log(t){ui.logs.push(t);if(ui.logs.length>3)ui.logs.shift()}
+function placeMeld(seat,cards){
+  const p=G.players[seat];p.hand=p.hand.filter(c=>!cards.includes(c));p.melded=true;
+  G.melds.push({owner:seat,cards:sortMeld(cards)});
+}
+function attach(seat,cards,mi){
+  const p=G.players[seat];p.hand=p.hand.filter(c=>!cards.includes(c));p.melded=true;
+  G.melds[mi].cards=sortMeld([...G.melds[mi].cards,...cards]);
+}
+function discard(seat,c){const p=G.players[seat];p.hand=p.hand.filter(x=>x!==c);G.discard.push(c);G.history.push({seat,card:c})}
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms??ui.speed));
+
+function keepScore(c,hand,st){
+  let s=0;const pairW=st==='pon'?6:3,runW=st==='pon'?1:2;
+  for(const o of hand){if(o===c)continue;
+    if(o.r===c.r)s+=pairW;
+    if(o.s===c.s){const d=Math.min(Math.abs(o.r-c.r),Math.abs((o.r===1?14:o.r)-(c.r===1?14:c.r)));if(d===1)s+=runW;else if(d===2)s+=1}}
+  return s;
+}
+const isDanger=seat=>G.players.some((p,i)=>i!==seat&&p.hand.length<=2);
+function safety(c,seat){
+  const seen=G.discard.concat(G.melds.flatMap(m=>m.cards)).filter(x=>x.r===c.r).length;
+  const nxt=(seat+1)%4;
+  const nextDropped=G.history.some(h=>h.seat===nxt&&h.card.s===c.s&&Math.abs(h.card.r-c.r)<=1);
+  return seen+(nextDropped?2:0);
+}
+function chooseDiscard(hand,seat){
+  const st=G.players[seat].style,danger=isDanger(seat);
+  const key=c=>{
+    const k=keepScore(c,hand,st);
+    if(danger||st==='safe')return(k>=3?50:k*2)-pts(c);
+    if(st==='mean')return k*2-safety(c,seat)*1.5-pts(c)/10;
+    return k-pts(c)/20;
+  };
+  return[...hand].sort((a,b)=>key(a)-key(b))[0];
+}
+
+async function cpuTurn(seat,called,tk){
+  const p=G.players[seat];
+  if(!called){
+    if(!G.deck.length)return'drawout';
+    p.hand.push(G.deck.pop());log(`${p.name}が山から1枚引きました`);render();await wait();if(tk!==token)return'abort';
+  }
+  const ms=findMelds(p.hand);
+  let hold=p.style==='mean'&&!isDanger(seat)&&G.deck.length>8&&ms.flat().length<p.hand.length-1;
+  if(!hold)for(const m of ms){
+    placeMeld(seat,m);log(`${p.name}が ${sortMeld(m).map(cname).join(' ')} を出しました`);render();await wait();if(tk!==token)return'abort';
+    if(!p.hand.length)return'win';
+  }
+  let moved=!hold;
+  while(moved&&p.hand.length){moved=false;
+    for(const c of[...p.hand]){const t=attachTargets([c]);
+      if(t.length){attach(seat,[c],t[0]);log(`${p.name}が ${cname(c)} を付けました`);render();await wait();if(tk!==token)return'abort';moved=true;break}}
+  }
+  if(!p.hand.length)return'win';
+  const c=chooseDiscard(p.hand,seat);discard(seat,c);log(`${p.name}が ${cname(c)} を捨てました`);render();await wait();if(tk!==token)return'abort';
+  return p.hand.length?'discarded':'win';
+}
+
+function waitHuman(){return new Promise(r=>humanResolve=r)}
+function finishHuman(v){const r=humanResolve;humanResolve=null;if(r)r(v)}
+
+async function humanTurn(called){
+  if(!called&&!G.deck.length)return'drawout';
+  G.phase=called?'act':'draw';ui.sel.clear();render();
+  return await waitHuman();
+}
+
+async function resolveCalls(d,tk){
+  const card=G.discard[G.discard.length-1];let asked=false;
+  for(let k=1;k<=3;k++){
+    const seat=(d+k)%4,p=G.players[seat];
+    const same=p.hand.filter(c=>c.r===card.r);
+    if(same.length<2)continue;
+    if(seat===0){
+      const chi=k===1?chiOptions(p.hand,card):[];
+      asked=true;const ans=await askCall(card,true,chi.length>0);if(tk!==token)return null;
+      if(ans==='pon')return doCall(seat,same.slice(0,2),card,'ポン');
+      if(ans==='chi')return doCall(seat,chi[0],card,'チー');
+    }else if(Math.random()<STYLES[p.style].pon)return doCall(seat,same.slice(0,2),card,'ポン');
+  }
+  const seat=(d+1)%4,p=G.players[seat];const opts=chiOptions(p.hand,card);
+  if(opts.length){
+    if(seat===0){if(!asked){const ans=await askCall(card,false,true);if(tk!==token)return null;if(ans==='chi')return doCall(seat,opts[0],card,'チー')}}
+    else if(Math.random()<STYLES[p.style].chi)return doCall(seat,opts[0],card,'チー');
+  }
+  return null;
+}
+function doCall(seat,pair,card,word){
+  G.discard.pop();G.players[seat].hand.push(card);placeMeld(seat,[...pair,card]);
+  log(`${G.players[seat].name}「${word}！」 ${sortMeld([...pair,card]).map(cname).join(' ')}`);
+  return seat;
+}
+function askCall(card,pon,chi){
+  G.phase='call';G.call={card,pon,chi};ui.sel.clear();render();
+  return waitHuman().then(v=>{G.phase='wait';G.call=null;return v});
+}
+
+/* ---------- round loop ---------- */
+async function playRound(){
+  const tk=++token;
+  G.deck=newDeck();G.discard=[];G.melds=[];G.history=[];G.result=null;ui.logs=[];ui.sel.clear();G.newId=null;
+  G.players.forEach(p=>{p.hand=G.deck.splice(0,7);p.melded=false});
+  log(`第${G.roundNo}ゲーム開始。親は${G.players[G.dealer].name}です`);
+  let seat=G.dealer,called=false,res;
+  while(true){
+    G.turn=seat;render();
+    res=seat===0?await humanTurn(called):await cpuTurn(seat,called,tk);
+    if(tk!==token)return;
+    if(res!=='discarded')break;
+    G.phase='wait';render();
+    const c=await resolveCalls(seat,tk);if(tk!==token)return;
+    if(c!==null){render();await wait();if(tk!==token)return;
+      if(!G.players[c].hand.length){seat=c;res='win';break}
+      seat=c;called=true}
+    else{seat=(seat+1)%4;called=false}
+  }
+  endRound(res==='win'?seat:null);
+}
+
+function endRound(winner){
+  G.phase='end';
+  const rows=G.players.map((p,i)=>{
+    let raw=p.hand.reduce((a,c)=>a+pts(c),0);
+    const double=winner!==null&&i!==winner&&!p.melded&&raw>0;
+    const sc=winner===null?0:(i===winner?0:raw*(double?2:1));
+    p.total+=sc;return{p,i,raw,double,sc,hand:[...p.hand].sort(byOrder)};
+  });
+  saveTotals();
+  G.result={winner,rows};
+  G.dealer=(G.dealer+1)%4;G.roundNo++;
+  render();showResult();
+}
+
+function newGame(resetTotals){
+  token++;finishHuman('abort');
+  if(!G||resetTotals){
+    const t=resetTotals?[0,0,0,0]:loadTotals();
+    const sty=G?[1,2,3].map(i=>G.players[i].style):loadStyles();
+    G={players:NAMES.map((n,i)=>({name:n,hand:[],melded:false,total:t[i],style:i?sty[i-1]:null})),history:[],dealer:0,roundNo:1,melds:[],deck:[],discard:[],phase:'wait'};
+    if(resetTotals)saveTotals();
+  }
+  closeModal();playRound();
+}
+
+/* ---------- human handlers ---------- */
+const me=()=>G.players[0];
+const selCards=()=>me().hand.filter(c=>ui.sel.has(c.id));
+function hDraw(){if(G.phase!=='draw')return;const c=G.deck.pop();me().hand.push(c);G.newId=c.id;log(`あなたが ${cname(c)} を引きました`);G.phase='act';render()}
+function hMeld(){const cs=selCards();if(G.phase!=='act'||!meldType(cs))return;placeMeld(0,cs);log(`あなたが ${sortMeld(cs).map(cname).join(' ')} を出しました`);ui.sel.clear();
+  if(!me().hand.length){finishHuman('win');return}render()}
+function hAttach(mi){const cs=selCards();if(G.phase!=='act'||!cs.length||!meldType([...G.melds[mi].cards,...cs]))return;attach(0,cs,mi);log(`あなたが ${cs.map(cname).join(' ')} を付けました`);ui.sel.clear();
+  if(!me().hand.length){finishHuman('win');return}render()}
+function hDiscard(){const cs=selCards();if(G.phase!=='act'||cs.length!==1)return;discard(0,cs[0]);log(`あなたが ${cname(cs[0])} を捨てました`);ui.sel.clear();G.newId=null;G.phase='wait';
+  finishHuman(me().hand.length?'discarded':'win')}
+
+/* ---------- render ---------- */
+function byOrder(a,b){return ui.sort==='suit'?(a.s-b.s||a.r-b.r):(a.r-b.r||a.s-b.s)}
+const miniHTML=c=>`<span class="mini ${isRed(c)?'red':''}">${rl(c.r)}<span>${SUITS[c.s]}</span></span>`;
+const cardHTML=(c,cls='')=>`<button class="card ${isRed(c)?'red':''} ${c.r===7?'seven':''} ${cls}" data-card="${c.id}" aria-label="${cname(c)}"><span class="ri">${rl(c.r)}</span><span class="si">${SUITS[c.s]}</span><span class="pip">${SUITS[c.s]}</span></button>`;
+
+function render(){
+  const app=document.getElementById('app');
+  const sel=selCards();
+  const targets=G.phase==='act'&&sel.length?new Set(attachTargets(sel)):new Set();
+  let hintIds=new Set();
+  if(ui.hint&&G.phase==='act'){findMelds(me().hand).flat().forEach(c=>hintIds.add(c.id));me().hand.forEach(c=>{if(attachTargets([c]).length)hintIds.add(c.id)})}
+  const opps=[1,2,3].map(i=>{const p=G.players[i];
+    return`<div class="opp ${G.turn===i&&G.phase!=='end'?'turn':''}" style="--c:${COLORS[i]}"><div class="nm"><span class="dot"></span>${p.name}${G.dealer===i&&G.phase!=='end'?'<span style="font-size:10px;color:var(--muted);font-weight:500">親</span>':''}<button class="sty" data-act="opps">${STYLES[p.style].label}</button></div>
+    <div class="backs">${'<span class="back"></span>'.repeat(Math.min(p.hand.length,10))}</div>
+    <div class="meta"><span>手札 ${p.hand.length}</span><span>${p.total}点</span></div></div>`}).join('');
+  const top=G.discard[G.discard.length-1];
+  const melds=G.melds.length?G.melds.map((m,i)=>`<div class="meld ${targets.has(i)?'can':''}" data-meld="${i}" style="--c:${COLORS[m.owner]}"><i></i>${m.cards.map(miniHTML).join('')}</div>`).join(''):'<div class="none">まだ誰も出していません。3枚そろった組や「7」がここに並びます。</div>';
+
+  let status='',acts='';
+  if(G.phase==='draw'){status='<b>あなたの番</b>：山札をタップして1枚引きましょう';acts=`<button class="btn pri" data-act="draw">山から引く</button>`}
+  else if(G.phase==='act'){
+    const mt=meldType(sel);
+    status=sel.length===0?'<b>出せる組</b>を選んで「出す」、なければ1枚選んで「捨てる」'
+      :mt?`選択中：${mt==='set'?'同じ数字の組':mt==='run'?'同じマークの連番':'7'}として出せます`
+      :targets.size?'光っている場の組をタップすると付けられます'
+      :sel.length===1?'このカードを捨てられます':'この組み合わせは出せません';
+    acts=`<button class="btn" data-act="meld" ${mt?'':'disabled'}>出す</button>
+      <button class="btn pri" data-act="discard" ${sel.length===1?'':'disabled'}>捨てる</button>
+      <button class="btn sm ${ui.hint?'on':''}" data-act="hint">ヒント</button>`;
+  }else if(G.phase==='call'){
+    const c=G.call.card;
+    status=`<span class="callcard">捨て札 ${miniHTML(c)} を${G.call.pon&&G.call.chi?'ポン／チー':G.call.pon?'ポン':'チー'}できます</span>`;
+    acts=`${G.call.pon?'<button class="btn pri" data-act="pon">ポン</button>':''}${G.call.chi?'<button class="btn pri" data-act="chi">チー</button>':''}<button class="btn" data-act="pass">見送る</button>`;
+  }else if(G.phase==='end'){status='ゲーム終了';acts=`<button class="btn pri" data-act="result">結果を見る</button>`}
+  else{status=`${G.players[G.turn]?.name??''}の番です…`;acts=`<button class="btn sm" data-act="speed">速さ：${ui.speed<400?'速い':'ふつう'}</button>`}
+
+  const hand=[...me().hand].sort(byOrder).map(c=>cardHTML(c,[ui.sel.has(c.id)?'sel':'',c.id===G.newId?'new':'',hintIds.has(c.id)?'hint':''].join(' '))).join('');
+
+  app.innerHTML=`
+  <header><h1>セブンブリッジ<small>練習卓</small></h1>
+    <button class="hbtn" data-act="rules">ルール</button><button class="hbtn" data-act="menu">メニュー</button></header>
+  <div class="opps">${opps}</div>
+  <div class="table">
+    <div class="center">
+      <div class="pile"><button class="deck ${G.phase==='draw'?'go':''}" data-act="draw" aria-label="山札"></button>山 ${G.deck.length}</div>
+      <div class="pile">${top?`<span style="transform:scale(.95)">${cardHTML(top,'')}</span>`:'<span class="empty"></span>'}捨て札</div>
+      <div class="log">${ui.logs.map(l=>`<div>${l}</div>`).join('')}</div>
+    </div>
+    <div class="melds">${melds}</div>
+  </div>
+  <div class="bar"><div class="status">${status}</div><div class="acts">${acts}</div></div>
+  <div class="hand" style="--c:${COLORS[0]}">${hand}</div>
+  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding-bottom:4px;font-variant-numeric:tabular-nums">
+    <span>あなた：${me().total}点${G.dealer===0&&G.phase!=='end'?'（親）':''}${me().melded?'':'・門前'}</span>
+    <button class="hbtn" data-act="sort" style="padding:2px 9px;font-size:11px">並び：${ui.sort==='suit'?'マーク順':'数字順'}</button></div>`;
+}
+
+/* ---------- modals ---------- */
+function closeModal(){document.getElementById('modal').innerHTML=''}
+function openSheet(html){document.getElementById('modal').innerHTML=`<div class="modal" data-act="bg"><div class="sheet">${html}</div></div>`}
+function showResult(){
+  const r=G.result;
+  const head=r.winner===null?'<h2>流局</h2><p>山札がなくなったので、このゲームは点数なしです。</p>':`<h2>${G.players[r.winner].name}の上がり！</h2><p class="note">残った手札が失点になります。点数は少ないほど良い成績です。</p>`;
+  const rows=r.rows.map(x=>`<tr><td>${x.i===r.winner?'<span class="win">上がり</span><br>':''}${x.p.name}</td><td><div class="rminis">${x.hand.map(miniHTML).join('')||'—'}</div></td>
+    <td>${r.winner===null?'—':x.i===r.winner?'0':`${x.raw}${x.double?'×2':''}<br>= <b>${x.sc}</b>`}</td><td><b>${x.p.total}</b></td></tr>`).join('');
+  openSheet(`${head}<table><tr><th>名前</th><th>残り札</th><th>失点</th><th>累計</th></tr>${rows}</table>
+    ${r.rows.some(x=>x.double)?'<p class="note">×2 は一度も出していない「門前」の倍づけです。</p>':''}
+    <button class="close" data-act="next">次のゲームへ</button>`);
+}
+function showMenu(){
+  openSheet(`<div class="x"><h2>メニュー</h2></div>
+    <p>累計点と対戦相手のタイプは、この端末のブラウザに保存されます。</p>
+    <button class="close" data-act="opps">対戦相手を選ぶ</button>
+    <button class="close" data-act="restart">このゲームを配り直す</button>
+    <button class="close" style="background:#8a3a2c" data-act="reset">累計点を0にして最初から</button>
+    <button class="close" style="background:#6b726f" data-act="bg">閉じる</button>`);
+}
+function showOpps(){
+  openSheet(`<h2>対戦相手を選ぶ</h2><p class="note">変更はすぐ反映されます。今のゲームの途中からでも性格が切り替わります。</p>
+  ${[1,2,3].map(i=>`<h3><span class="dot" style="--c:${COLORS[i]};display:inline-block;margin-right:6px"></span>${G.players[i].name}</h3>
+    <div class="seg">${STYLE_KEYS.map(k=>`<button class="segb ${G.players[i].style===k?'on':''}" data-act="setstyle" data-seat="${i}" data-style="${k}">${STYLES[k].label}</button>`).join('')}</div>`).join('')}
+  <h3>タイプの特徴</h3><ul>${STYLE_KEYS.map(k=>`<li><b>${STYLES[k].label}</b>：${STYLES[k].desc}</li>`).join('')}</ul>
+  <p class="note">どのタイプも、誰かの手札が残り2枚以下になると、点数の高い札から捨てて失点を減らしにいきます。</p>
+  <button class="close" data-act="randstyle">おまかせで決める</button>
+  <button class="close" style="background:#6b726f" data-act="bg">閉じる</button>`);
+}
+function showRules(){
+  openSheet(`<h2>セブンブリッジのルール</h2>
+  <p class="note">ここでは日本でよく遊ばれる形を採用しています。地域や家庭で細部が違うので、本番前に皆さんで確認してください。</p>
+  <h3>目的</h3><p>手札7枚を「組」にして場に出し、<b>手札を0枚にした人が上がり</b>。残った手札は失点になります。</p>
+  <h3>準備</h3><ul><li>ジョーカー抜きの52枚。2〜6人（このアプリは4人）。</li><li>1人7枚ずつ配り、残りは山札。</li></ul>
+  <h3>手番の流れ</h3><ul><li>① 山札から1枚引く</li><li>② 出せる組があれば出す（出さなくてもよい）</li><li>③ 場の組に「付け」られるカードがあれば付ける</li><li>④ 最後に1枚捨てる</li></ul>
+  <h3>出せる組</h3><ul>
+  <li><b>同じ数字3枚以上</b>　例：5♠ 5♥ 5♣</li>
+  <li><b>同じマークの連番3枚以上</b>　例：3♦ 4♦ 5♦。AはA-2-3、Q-K-Aどちらも可（K-A-2は不可）</li>
+  <li><b>7は1枚でも出せる</b>。これが名前の由来の特別ルール</li></ul>
+  <h3>付け</h3><p>場にある組なら、<b>誰の組にでも</b>手札から足せます。例：場の 4♠5♠6♠ に 7♠ や 3♠ を付ける。1枚出しの7には、同じマークの6・8や別の7を付けられます。</p>
+  <h3>ポンとチー</h3><ul>
+  <li><b>ポン</b>：誰かの捨て札と同じ数字を2枚持っていれば、順番に関係なく取って3枚組で出せる</li>
+  <li><b>チー</b>：<b>自分のすぐ前の人</b>の捨て札で連番ができるときだけ取れる</li>
+  <li>取った人はそのまま組を出し、1枚捨てる。次はその人の次の人の番になる（間の人は飛ばされる）</li>
+  <li>ポンとチーが重なったらポンが優先</li></ul>
+  <h3>上がりと点数</h3><ul>
+  <li>出す・付ける・捨てるのどれかで手札が0枚になったら上がり</li>
+  <li>他の人は残った手札の合計が失点：A＝1点、2〜10＝数字どおり、J・Q・K＝10点、<b>7＝50点</b></li>
+  <li>一度も出していない人（門前）は失点が<b>2倍</b></li>
+  <li>山札がなくなったら流局（このアプリでは点数なし）</li>
+  <li>何ゲームか続けて、累計失点が一番少ない人の勝ち</li></ul>
+  <h3>コツ</h3><ul><li>7は持っているだけで50点の重荷。引いたらすぐ出しましょう</li><li>J・Q・Kは点が重いので、組になりそうになければ早めに捨てる</li><li>ポン・チーは速く上がれる反面、手札を見せることになります</li></ul>
+  <h3>アプリの操作</h3><ul><li>山札をタップで1枚引く</li><li>カードをタップで選択→「出す」</li><li>選んだカードを付けられる組は金色に光る→その組をタップ</li><li>1枚選んで「捨てる」</li><li>「ヒント」で出せる・付けられるカードに印がつきます</li></ul>
+  <button class="close" data-act="bg">閉じる</button>`);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const card=e.target.closest('[data-card]'),meld=e.target.closest('[data-meld]'),act=e.target.closest('[data-act]');
+  if(card&&card.closest('.hand')){if(G.phase!=='act')return;const id=+card.dataset.card;ui.sel.has(id)?ui.sel.delete(id):ui.sel.add(id);render();return}
+  if(meld){hAttach(+meld.dataset.meld);return}
+  if(!act)return;
+  const a=act.dataset.act;
+  if(a==='bg'){if(e.target===act||act.tagName==='BUTTON')closeModal();return}
+  ({draw:hDraw,meld:hMeld,discard:hDiscard,
+    hint:()=>{ui.hint=!ui.hint;render()},
+    sort:()=>{ui.sort=ui.sort==='suit'?'rank':'suit';render()},
+    speed:()=>{ui.speed=ui.speed<400?650:250;render()},
+    pon:()=>finishHuman('pon'),chi:()=>finishHuman('chi'),pass:()=>finishHuman('pass'),
+    rules:showRules,menu:showMenu,result:showResult,opps:showOpps,
+    setstyle:el=>{G.players[+el.dataset.seat].style=el.dataset.style;saveStyles();render();showOpps()},
+    randstyle:()=>{[1,2,3].forEach(i=>G.players[i].style=STYLE_KEYS[Math.floor(Math.random()*STYLE_KEYS.length)]);saveStyles();render();showOpps()},
+    next:()=>{closeModal();playRound()},
+    restart:()=>newGame(false),
+    reset:()=>newGame(true)})[a]?.(act);
+});
+
+newGame(false);
+</script>
+
+</body>
+</html>

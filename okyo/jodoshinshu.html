@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浄土真宗のお経 — 正信偈・和讃・浄土三部経・念仏と御文</title>
+<style>
+  :root{
+    --washi:#f6f2e7;
+    --washi-deep:#efe9d8;
+    --sumi:#26211a;
+    --sumi-soft:#5a5347;
+    --ai:#2b4a66;        /* 藍 */
+    --shu:#a63c2c;       /* 朱 */
+    --line:#d9d0ba;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{
+    background:var(--washi);
+    color:var(--sumi);
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho",serif;
+    line-height:1.9;
+    font-size:16px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 96px;}
+
+  header{
+    padding:72px 20px 48px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(43,74,102,0.04), rgba(0,0,0,0) 60%);
+  }
+  .title-v{
+    display:inline-block;
+    writing-mode:vertical-rl;
+    font-size:2.1rem;
+    letter-spacing:0.35em;
+    font-weight:600;
+    padding:18px 14px;
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+  }
+  .title-sub{margin-top:20px;color:var(--sumi-soft);font-size:0.95rem;letter-spacing:0.18em;}
+  .seal{
+    display:inline-block;margin-top:22px;width:44px;height:44px;
+    border:2px solid var(--shu);color:var(--shu);border-radius:6px;
+    line-height:40px;font-size:0.85rem;letter-spacing:0.05em;
+  }
+
+  nav{
+    position:sticky;top:0;z-index:5;
+    background:rgba(246,242,231,0.94);
+    backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--line);
+    text-align:center;padding:10px 8px;
+  }
+  nav a{
+    color:var(--ai);text-decoration:none;font-size:0.9rem;
+    margin:0 10px;letter-spacing:0.08em;
+    border-bottom:1px solid transparent;padding-bottom:2px;
+    display:inline-block;
+  }
+  nav a:hover, nav a:focus-visible, nav a.on{border-bottom-color:var(--shu);}
+  nav a.on{font-weight:600;}
+  nav a:focus-visible{outline:2px solid var(--ai);outline-offset:3px;}
+  nav button{
+    font-family:inherit;font-size:0.8rem;color:var(--washi);background:var(--ai);
+    border:none;border-radius:3px;padding:2px 10px;margin-left:10px;cursor:pointer;
+  }
+
+  h2{margin:80px 0 8px;font-size:1.5rem;letter-spacing:0.22em;font-weight:600;scroll-margin-top:56px;}
+  h2::before{
+    content:"";display:inline-block;width:14px;height:14px;background:var(--ai);
+    margin-right:14px;transform:rotate(45deg) translateY(-1px);
+  }
+  .lead{color:var(--sumi-soft);font-size:0.95rem;margin-bottom:30px;}
+
+  /* 正信偈の段落見出し */
+  .sec{
+    margin:46px 0 18px;padding:6px 14px;
+    font-size:1.02rem;letter-spacing:0.16em;color:var(--ai);
+    background:var(--washi-deep);border-left:4px solid var(--ai);
+  }
+  .sec small{display:block;font-size:0.8rem;color:var(--sumi-soft);letter-spacing:0.05em;}
+
+  /* 本文と訳 */
+  .v{
+    position:relative;
+    border-left:3px solid var(--line);
+    padding:12px 0 12px 26px;margin-bottom:22px;
+    transition:border-color .25s;
+  }
+  .v:hover{border-left-color:var(--shu);}
+  .no{
+    position:absolute;left:-3px;top:-10px;
+    font-size:0.68rem;color:var(--sumi-soft);background:var(--washi);
+    padding:0 6px;letter-spacing:0.05em;
+  }
+  .ln{font-size:1.3rem;letter-spacing:0.14em;line-height:2.6;}
+  .ln.wa{font-size:1.15rem;letter-spacing:0.08em;line-height:2.5;}
+  ruby rt{font-size:0.6rem;color:var(--ai);letter-spacing:0.04em;}
+  .y{margin-top:4px;color:var(--sumi-soft);font-size:0.97rem;padding-left:2px;}
+  .y::before{
+    content:"訳";display:inline-block;font-size:0.7rem;color:var(--washi);
+    background:var(--ai);border-radius:3px;padding:0 5px;margin-right:10px;
+    transform:translateY(-2px);
+  }
+  body.hide-yaku .y{display:none;}
+  .v.nembutsu .ln{color:var(--shu);}
+
+  /* 解説ボックス */
+  .box{
+    background:var(--washi-deep);border:1px solid var(--line);
+    padding:22px 26px;margin:24px 0;font-size:0.96rem;
+  }
+  .box p{margin-bottom:0.9em;}
+  .box p:last-child{margin-bottom:0;}
+  .box h3{font-size:1.05rem;letter-spacing:0.12em;color:var(--ai);margin-bottom:8px;}
+
+  /* 三部経カード */
+  .sutra{border-top:1px solid var(--line);padding:24px 4px;}
+  .sutra:last-of-type{border-bottom:1px solid var(--line);}
+  .sutra h3{font-size:1.12rem;letter-spacing:0.15em;margin-bottom:6px;color:var(--ai);}
+  .sutra h3 .tag{
+    font-size:0.72rem;color:var(--washi);background:var(--sumi-soft);
+    border-radius:3px;padding:1px 8px;margin-left:12px;letter-spacing:0.1em;vertical-align:middle;
+  }
+  .sutra p{font-size:0.96rem;}
+
+  .compare{width:100%;border-collapse:collapse;font-size:0.93rem;margin:18px 0;}
+  .compare th,.compare td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;}
+  .compare th{background:var(--washi-deep);color:var(--ai);letter-spacing:0.08em;}
+
+  ul.memo{margin:10px 0 0 1.3em;font-size:0.96rem;}
+  ul.memo li{margin-bottom:6px;}
+
+  .note{
+    margin-top:48px;font-size:0.85rem;color:var(--sumi-soft);
+    border-top:1px dashed var(--line);padding-top:18px;
+  }
+  footer{text-align:center;color:var(--sumi-soft);font-size:0.8rem;letter-spacing:0.2em;padding:40px 0 60px;}
+
+  @media (max-width:560px){
+    .ln{font-size:1.1rem;line-height:2.4;letter-spacing:0.08em;}
+    .ln.wa{font-size:1rem;}
+    nav a{margin:0 6px;font-size:0.8rem;}
+    .box{padding:18px 16px;}
+    .compare{font-size:0.85rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-v">浄土真宗のお経</div>
+  <div class="title-sub">じょうどしんしゅうのおきょう ── 正信偈・和讃・浄土三部経・念仏と御文</div>
+  <div><span class="seal">真宗</span></div>
+</header>
+
+<nav aria-label="ページ内目次">
+  <a href="#intro">はじめに</a>
+  <a href="#shoshinge">正信偈</a>
+  <a href="#wasan">和讃</a>
+  <a href="#sanbukyo">浄土三部経</a>
+  <a href="#nembutsu">念仏と御文</a>
+  <a href="#memo">法事メモ</a>
+  <a href="#all">すべて</a>
+  <button type="button" id="toggle" aria-pressed="false">訳を隠す</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ==================== はじめに ==================== -->
+<h2 id="intro">はじめに</h2>
+<p class="lead">浄土真宗の法事で出会う、4種類のお経を並べました。</p>
+
+<div class="box">
+  <p><strong>① 正信偈</strong>：親鸞聖人が作った漢文の詩（120句）。ご家庭の朝夕のお勤めでも最もよく読まれます。<br>
+  <strong>② 和讃</strong>：親鸞聖人が作った日本語の七五調の讃歌。正信偈のあとに続けて唱えます。<br>
+  <strong>③ 浄土三部経</strong>：お釈迦さまが説いた根本の経典（無量寿経・観無量寿経・阿弥陀経）。<br>
+  <strong>④ 念仏と御文</strong>：「南無阿弥陀仏」と、蓮如上人の手紙（御文）。</p>
+  <p>般若心経は、自分の智慧と修行で「空」を悟る教えです。浄土真宗は、阿弥陀仏の願いにおまかせして救われる（他力）教えなので、般若心経は用いず、上の4つを中心にします。</p>
+  <p>読みは一般的な（本願寺派の経本に近い）ものです。節回しや細かな読みは、宗派・地域・お寺によって違います。当日は配られる経本に従ってください。</p>
+</div>
+
+<!-- ==================== 正信偈 ==================== -->
+<h2 id="shoshinge">① 正信偈（正信念仏偈）</h2>
+<p class="lead">親鸞聖人の主著『教行信証』の「行巻」の末にある偈（詩）です。七言120句を、2句ずつ区切って読みと訳を付けました。左の数字は句の番号です。</p>
+
+<div class="sec">総讃（1〜2句）<small>阿弥陀仏に帰依する、冒頭の二句</small></div>
+
+<div class="v"><span class="no">1–2</span>
+<div class="ln"><ruby>帰命無量寿如来<rt>きみょうむりょうじゅにょらい</rt></ruby></div>
+<div class="ln"><ruby>南無不可思議光<rt>なもふかしぎこう</rt></ruby></div>
+<div class="y">限りないいのちの如来（阿弥陀仏）に帰命いたします。思いはかることのできない光の仏に、おまかせいたします。</div></div>
+
+<div class="sec">依経段 ── 弥陀章（3〜20句）<small>『無量寿経』にもとづいて、阿弥陀仏の本願と光明をたたえる</small></div>
+
+<div class="v"><span class="no">3–4</span>
+<div class="ln"><ruby>法蔵菩薩因位時<rt>ほうぞうぼさついんにじ</rt></ruby></div>
+<div class="ln"><ruby>在世自在王仏所<rt>ざいせじざいおうぶっしょ</rt></ruby></div>
+<div class="y">阿弥陀仏がまだ法蔵菩薩として修行しておられたとき、世自在王仏のみもとで、</div></div>
+
+<div class="v"><span class="no">5–6</span>
+<div class="ln"><ruby>覩見諸仏浄土因<rt>とけんしょぶつじょうどいん</rt></ruby></div>
+<div class="ln"><ruby>国土人天之善悪<rt>こくどにんでんしぜんまく</rt></ruby></div>
+<div class="y">もろもろの仏がたの浄土の因と、その国土や人々の善し悪しをごらんになり、</div></div>
+
+<div class="v"><span class="no">7–8</span>
+<div class="ln"><ruby>建立無上殊勝願<rt>こんりゅうむじょうしゅしょうがん</rt></ruby></div>
+<div class="ln"><ruby>超発希有大弘誓<rt>ちょうほつけうだいぐぜい</rt></ruby></div>
+<div class="y">この上なくすぐれた願いを建て、世にもまれな広大な誓いを起こされた。</div></div>
+
+<div class="v"><span class="no">9–10</span>
+<div class="ln"><ruby>五劫思惟之摂受<rt>ごこうしゆいししょうじゅ</rt></ruby></div>
+<div class="ln"><ruby>重誓名声聞十方<rt>じゅうせいみょうしょうもんじっぽう</rt></ruby></div>
+<div class="y">五劫という長い時間をかけて思いをめぐらし、浄土を選び取られた。さらに「わが名があらゆる世界に聞こえるように」と重ねて誓われた。</div></div>
+
+<div class="v"><span class="no">11–12</span>
+<div class="ln"><ruby>普放無量無辺光<rt>ふほうむりょうむへんこう</rt></ruby></div>
+<div class="ln"><ruby>無碍無対光炎王<rt>むげむたいこうえんのう</rt></ruby></div>
+<div class="y">あまねく、はかりなく果てしない光を放たれる。さえぎるものがなく（無碍光）、並ぶものがなく（無対光）、炎のように輝く光の王（光炎王）。</div></div>
+
+<div class="v"><span class="no">13–14</span>
+<div class="ln"><ruby>清浄歓喜智慧光<rt>しょうじょうかんぎちえこう</rt></ruby></div>
+<div class="ln"><ruby>不断難思無称光<rt>ふだんなんじむしょうこう</rt></ruby></div>
+<div class="y">清らかで（清浄光）、喜びを与え（歓喜光）、智慧そのものの光（智慧光）。絶えることなく（不断光）、思いはかれず（難思光）、言葉で言い表せない（無称光）光。</div></div>
+
+<div class="v"><span class="no">15–16</span>
+<div class="ln"><ruby>超日月光照塵刹<rt>ちょうにちがっこうしょうじんせつ</rt></ruby></div>
+<div class="ln"><ruby>一切群生蒙光照<rt>いっさいぐんじょうむこうしょう</rt></ruby></div>
+<div class="y">太陽や月をこえる光（超日月光）が、塵の数ほどの無数の世界を照らし、すべての生きとし生けるものがこの光に照らされている。</div></div>
+
+<div class="v"><span class="no">17–18</span>
+<div class="ln"><ruby>本願名号正定業<rt>ほんがんみょうごうしょうじょうごう</rt></ruby></div>
+<div class="ln"><ruby>至心信楽願為因<rt>ししんしんぎょうがんにいん</rt></ruby></div>
+<div class="y">本願の名号（南無阿弥陀仏）こそ、往生が定まる正しいはたらき（正定業）である。その因は、「至心信楽」の願（第十八願）にある。</div></div>
+
+<div class="v"><span class="no">19–20</span>
+<div class="ln"><ruby>成等覚証大涅槃<rt>じょうとうがくしょうだいねはん</rt></ruby></div>
+<div class="ln"><ruby>必至滅度願成就<rt>ひっしめつどがんじょうじゅ</rt></ruby></div>
+<div class="y">さとりに等しい位（等覚）となり、大いなる涅槃を証する。「必ず滅度（涅槃）に至らせる」という願（第十一願）が成就したのである。</div></div>
+
+<div class="sec">依経段 ── 釈迦章（21〜44句）<small>釈尊がこの世に出られた目的と、信心によって救われる道</small></div>
+
+<div class="v"><span class="no">21–22</span>
+<div class="ln"><ruby>如来所以興出世<rt>にょらいしょいこうしゅっせ</rt></ruby></div>
+<div class="ln"><ruby>唯説弥陀本願海<rt>ゆいせつみだほんがんかい</rt></ruby></div>
+<div class="y">釈迦如来がこの世に出られたわけは、ただ、阿弥陀仏の海のように広い本願を説くためである。</div></div>
+
+<div class="v"><span class="no">23–24</span>
+<div class="ln"><ruby>五濁悪時群生海<rt>ごじょくあくじぐんじょうかい</rt></ruby></div>
+<div class="ln"><ruby>応信如来如実言<rt>おうしんにょらいにょじつげん</rt></ruby></div>
+<div class="y">五つの濁りに満ちた悪い時代の、海のように数多い人々よ。如来の真実のお言葉を信じなさい。</div></div>
+
+<div class="v"><span class="no">25–26</span>
+<div class="ln"><ruby>能発一念喜愛心<rt>のうほついちねんきあいしん</rt></ruby></div>
+<div class="ln"><ruby>不断煩悩得涅槃<rt>ふだんぼんのうとくねはん</rt></ruby></div>
+<div class="y">ひとたび喜び愛する心（信心）が起これば、煩悩を断ち切らないままで、涅槃のさとりを得る。</div></div>
+
+<div class="v"><span class="no">27–28</span>
+<div class="ln"><ruby>凡聖逆謗斉回入<rt>ぼんしょうぎゃくほうさいえにゅう</rt></ruby></div>
+<div class="ln"><ruby>如衆水入海一味<rt>にょしゅすいにゅうかいいちみ</rt></ruby></div>
+<div class="y">凡夫も聖者も、重い罪を犯した者も法を謗った者も、みな等しく本願の海に入る。多くの川の水が海に入って一つの味になるように。</div></div>
+
+<div class="v"><span class="no">29–30</span>
+<div class="ln"><ruby>摂取心光常照護<rt>せっしゅしんこうじょうしょうご</rt></ruby></div>
+<div class="ln"><ruby>已能雖破無明闇<rt>いのうすいはむみょうあん</rt></ruby></div>
+<div class="y">阿弥陀仏は、すべてを摂め取る慈悲の光で常に照らし護ってくださる。その光によって、すでに無明（迷いの根本）の闇は破られているけれども、</div></div>
+
+<div class="v"><span class="no">31–32</span>
+<div class="ln"><ruby>貪愛瞋憎之雲霧<rt>とんないしんぞうしうんむ</rt></ruby></div>
+<div class="ln"><ruby>常覆真実信心天<rt>じょうぶしんじつしんじんてん</rt></ruby></div>
+<div class="y">貪りや愛着、怒りや憎しみの雲や霧が、いつも真実の信心の空をおおっている。</div></div>
+
+<div class="v"><span class="no">33–34</span>
+<div class="ln"><ruby>譬如日月被雲霧<rt>ひにょにちがつひうんむ</rt></ruby></div>
+<div class="ln"><ruby>雲霧之下明無闇<rt>うんむしげみょうむあん</rt></ruby></div>
+<div class="y">たとえば、太陽や月が雲や霧におおわれても、雲や霧の下は明るくて闇ではないようなものである。</div></div>
+
+<div class="v"><span class="no">35–36</span>
+<div class="ln"><ruby>獲信見敬大慶喜<rt>ぎゃくしんけんきょうだいきょうき</rt></ruby></div>
+<div class="ln"><ruby>即横超截五悪趣<rt>そくおうちょうぜつごあくしゅ</rt></ruby></div>
+<div class="y">信心を得て、仏を見て敬い、大いに慶び喜ぶ人は、たちまち、横さまに迷いの世界（五悪趣）を超え断ち切る。</div></div>
+
+<div class="v"><span class="no">37–38</span>
+<div class="ln"><ruby>一切善悪凡夫人<rt>いっさいぜんなくぼんぶにん</rt></ruby></div>
+<div class="ln"><ruby>聞信如来弘誓願<rt>もんしんにょらいぐぜいがん</rt></ruby></div>
+<div class="y">善人であれ悪人であれ、すべての凡夫が、如来の広大な誓願を聞いて信じるならば、</div></div>
+
+<div class="v"><span class="no">39–40</span>
+<div class="ln"><ruby>仏言広大勝解者<rt>ぶつごんこうだいしょうげしゃ</rt></ruby></div>
+<div class="ln"><ruby>是人名分陀利華<rt>ぜにんみょうふんだりけ</rt></ruby></div>
+<div class="y">釈尊は「広大で最もすぐれた理解をもつ者」と言われ、この人を「分陀利華（白い蓮の花）」と名づけられた。</div></div>
+
+<div class="v"><span class="no">41–42</span>
+<div class="ln"><ruby>弥陀仏本願念仏<rt>みだぶつほんがんねんぶつ</rt></ruby></div>
+<div class="ln"><ruby>邪見憍慢悪衆生<rt>じゃけんきょうまんあくしゅじょう</rt></ruby></div>
+<div class="y">阿弥陀仏の本願の念仏は、よこしまな見方をして、おごり高ぶる悪い者にとっては、</div></div>
+
+<div class="v"><span class="no">43–44</span>
+<div class="ln"><ruby>信楽受持甚以難<rt>しんぎょうじゅじじんになん</rt></ruby></div>
+<div class="ln"><ruby>難中之難無過斯<rt>なんちゅうしなんむかし</rt></ruby></div>
+<div class="y">信じ受けとめることがきわめて難しい。難しいことの中でも、これ以上に難しいことはない。</div></div>
+
+<div class="sec">依釈段 ── はじめ（45〜48句）<small>ここから、インド・中国・日本の七人の高僧（七高僧）の教えをたたえる</small></div>
+
+<div class="v"><span class="no">45–46</span>
+<div class="ln"><ruby>印度西天之論家<rt>いんどさいてんしろんげ</rt></ruby></div>
+<div class="ln"><ruby>中夏日域之高僧<rt>ちゅうげじちいきしこうそう</rt></ruby></div>
+<div class="y">インドの論師たち、中国と日本の高僧がたは、</div></div>
+
+<div class="v"><span class="no">47–48</span>
+<div class="ln"><ruby>顕大聖興世正意<rt>けんだいしょうこうせしょうい</rt></ruby></div>
+<div class="ln"><ruby>明如来本誓応機<rt>みょうにょらいほんぜいおうき</rt></ruby></div>
+<div class="y">大聖釈尊がこの世に出られた正しい御心を明らかにし、如来の本願が私たちのような者にこそかなうことを示してくださった。</div></div>
+
+<div class="sec">龍樹菩薩（49〜60句）<small>インド ── 難行の道と易行の道を分けた</small></div>
+
+<div class="v"><span class="no">49–50</span>
+<div class="ln"><ruby>釈迦如来楞伽山<rt>しゃかにょらいりょうがせん</rt></ruby></div>
+<div class="ln"><ruby>為衆告命南天竺<rt>いしゅうごうみょうなんてんじく</rt></ruby></div>
+<div class="y">釈迦如来は楞伽山で、人々のためにこう告げられた。南インドに、</div></div>
+
+<div class="v"><span class="no">51–52</span>
+<div class="ln"><ruby>龍樹大士出於世<rt>りゅうじゅだいじしゅつおせ</rt></ruby></div>
+<div class="ln"><ruby>悉能摧破有無見<rt>しつのうざいはうむけん</rt></ruby></div>
+<div class="y">龍樹大士が世に出て、「有る」「無い」という偏った見方をことごとく打ち破るであろう、と。</div></div>
+
+<div class="v"><span class="no">53–54</span>
+<div class="ln"><ruby>宣説大乗無上法<rt>せんぜつだいじょうむじょうほう</rt></ruby></div>
+<div class="ln"><ruby>証歓喜地生安楽<rt>しょうかんぎじしょうあんらく</rt></ruby></div>
+<div class="y">龍樹は大乗のこの上ない教えを説き広め、歓喜地という位を得て安楽浄土に生まれると示された。</div></div>
+
+<div class="v"><span class="no">55–56</span>
+<div class="ln"><ruby>顕示難行陸路苦<rt>けんじなんぎょうろくろく</rt></ruby></div>
+<div class="ln"><ruby>信楽易行水道楽<rt>しんぎょういぎょうすいどうらく</rt></ruby></div>
+<div class="y">難行の道は、陸の道を歩むような苦しみ。信じて行う易行の道は、船で水路を行くような楽しみ、と示された。</div></div>
+
+<div class="v"><span class="no">57–58</span>
+<div class="ln"><ruby>憶念弥陀仏本願<rt>おくねんみだぶつほんがん</rt></ruby></div>
+<div class="ln"><ruby>自然即時入必定<rt>じねんそくじにゅうひつじょう</rt></ruby></div>
+<div class="y">阿弥陀仏の本願を心にかけ続ければ、おのずから、すぐさま「必ず仏になる身」と定まる位（必定）に入る。</div></div>
+
+<div class="v"><span class="no">59–60</span>
+<div class="ln"><ruby>唯能常称如来号<rt>ゆいのうじょうしょうにょらいごう</rt></ruby></div>
+<div class="ln"><ruby>応報大悲弘誓恩<rt>おうほうだいひぐぜいおん</rt></ruby></div>
+<div class="y">ただ、常に如来の名を称えて、大いなる悲しみ（大悲）と広大な誓いのご恩に報いなさい。</div></div>
+
+<div class="sec">天親菩薩（61〜72句）<small>インド ── 「一心」を明らかにし、往相・還相を示した</small></div>
+
+<div class="v"><span class="no">61–62</span>
+<div class="ln"><ruby>天親菩薩造論説<rt>てんじんぼさつぞうろんせつ</rt></ruby></div>
+<div class="ln"><ruby>帰命無碍光如来<rt>きみょうむげこうにょらい</rt></ruby></div>
+<div class="y">天親菩薩は論（浄土論）を著して、「さえぎるもののない光の如来に帰命いたします」と説かれた。</div></div>
+
+<div class="v"><span class="no">63–64</span>
+<div class="ln"><ruby>依修多羅顕真実<rt>えしゅたらけんしんじつ</rt></ruby></div>
+<div class="ln"><ruby>光闡横超大誓願<rt>こうせんおうちょうだいせいがん</rt></ruby></div>
+<div class="y">経典（修多羅）に依って真実を明らかにし、迷いを横さまに超える大いなる誓願を、光り輝くように説き開かれた。</div></div>
+
+<div class="v"><span class="no">65–66</span>
+<div class="ln"><ruby>広由本願力回向<rt>こうゆほんがんりきえこう</rt></ruby></div>
+<div class="ln"><ruby>為度群生彰一心<rt>いどぐんじょうしょういっしん</rt></ruby></div>
+<div class="y">すべては本願力の回向（はたらきかけ）によることを広く示し、人々を救うために「一心（信心）」を明らかにされた。</div></div>
+
+<div class="v"><span class="no">67–68</span>
+<div class="ln"><ruby>帰入功徳大宝海<rt>きにゅうくどくだいほうかい</rt></ruby></div>
+<div class="ln"><ruby>必獲入大会衆数<rt>ひつぎゃくにゅうだいえしゅしゅ</rt></ruby></div>
+<div class="y">功徳の大いなる宝の海（名号）に帰入すれば、必ず、浄土の大会衆の仲間に入ることができる。</div></div>
+
+<div class="v"><span class="no">69–70</span>
+<div class="ln"><ruby>得至蓮華蔵世界<rt>とくしれんげぞうせかい</rt></ruby></div>
+<div class="ln"><ruby>即証真如法性身<rt>そくしょうしんにょほっしょうしん</rt></ruby></div>
+<div class="y">蓮華蔵世界（浄土）に至ることができれば、ただちに、真如（さとりそのもの）である法性の身を得る。</div></div>
+
+<div class="v"><span class="no">71–72</span>
+<div class="ln"><ruby>遊煩悩林現神通<rt>ゆぼんのうりんげんじんづう</rt></ruby></div>
+<div class="ln"><ruby>入生死園示応化<rt>にゅうしょうじおんじおうげ</rt></ruby></div>
+<div class="y">そして煩悩の林に遊び、自在なはたらき（神通）を現し、生死の迷いの園に入って、さまざまな姿で人々を導く（還相回向）。</div></div>
+
+<div class="sec">曇鸞大師（73〜84句）<small>中国 ── 他力のはたらきを明らかにした</small></div>
+
+<div class="v"><span class="no">73–74</span>
+<div class="ln"><ruby>本師曇鸞梁天子<rt>ほんしどんらんりょうてんじ</rt></ruby></div>
+<div class="ln"><ruby>常向鸞処菩薩礼<rt>じょうこうらんしょぼさつらい</rt></ruby></div>
+<div class="y">師である曇鸞大師に、梁の天子（武帝）は、いつも大師のおられる方に向かって「菩薩」と礼拝された。</div></div>
+
+<div class="v"><span class="no">75–76</span>
+<div class="ln"><ruby>三蔵流支授浄教<rt>さんぞうるしじゅじょうきょう</rt></ruby></div>
+<div class="ln"><ruby>焚焼仙経帰楽邦<rt>ぼんじょうせんぎょうきらくほう</rt></ruby></div>
+<div class="y">三蔵法師の菩提流支から浄土の教えを授かると、仙人の経典を焼き捨てて、極楽浄土（楽邦）に帰された。</div></div>
+
+<div class="v"><span class="no">77–78</span>
+<div class="ln"><ruby>天親菩薩論註解<rt>てんじんぼさつろんちゅうげ</rt></ruby></div>
+<div class="ln"><ruby>報土因果顕誓願<rt>ほうどいんがけんせいがん</rt></ruby></div>
+<div class="y">天親菩薩の論に注釈を加え、浄土（報土）に生まれる因も果も、阿弥陀仏の誓願によることを明らかにされた。</div></div>
+
+<div class="v"><span class="no">79–80</span>
+<div class="ln"><ruby>往還回向由他力<rt>おうげんえこうゆたりき</rt></ruby></div>
+<div class="ln"><ruby>正定之因唯信心<rt>しょうじょうしいんゆいしんじん</rt></ruby></div>
+<div class="y">浄土へ往く姿も、還って人々を導く姿も、すべて他力（阿弥陀仏のはたらき）による。往生が定まる正しい因は、ただ信心である。</div></div>
+
+<div class="v"><span class="no">81–82</span>
+<div class="ln"><ruby>惑染凡夫信心発<rt>わくぜんぼんぶしんじんほつ</rt></ruby></div>
+<div class="ln"><ruby>証知生死即涅槃<rt>しょうちしょうじそくねはん</rt></ruby></div>
+<div class="y">迷いに染まった凡夫でも信心が起これば、生死の迷いがそのまま涅槃のさとりに通じることを、はっきり知らされる。</div></div>
+
+<div class="v"><span class="no">83–84</span>
+<div class="ln"><ruby>必至無量光明土<rt>ひっしむりょうこうみょうど</rt></ruby></div>
+<div class="ln"><ruby>諸有衆生皆普化<rt>しょうしゅじょうかいふけ</rt></ruby></div>
+<div class="y">必ず無量光明土（浄土）に至り、あらゆる生きとし生けるものを、みな等しく教え導く。</div></div>
+
+<div class="sec">道綽禅師（85〜92句）<small>中国 ── 聖道門と浄土門を分けた</small></div>
+
+<div class="v"><span class="no">85–86</span>
+<div class="ln"><ruby>道綽決聖道難証<rt>どうしゃくけつしょうどうなんしょう</rt></ruby></div>
+<div class="ln"><ruby>唯明浄土可通入<rt>ゆいみょうじょうどかつうにゅう</rt></ruby></div>
+<div class="y">道綽禅師は、自力で修行する聖道門ではさとりを得がたいと決断し、ただ浄土の道だけが通り入ることのできる道であると明らかにされた。</div></div>
+
+<div class="v"><span class="no">87–88</span>
+<div class="ln"><ruby>万善自力貶勤修<rt>まんぜんじりきへんごんしゅ</rt></ruby></div>
+<div class="ln"><ruby>円満徳号勧専称<rt>えんまんとくごうかんせんしょう</rt></ruby></div>
+<div class="y">さまざまな善を自力で励むことを退け、功徳が欠けることなく満ちている名号を、ひたすら称えることを勧められた。</div></div>
+
+<div class="v"><span class="no">89–90</span>
+<div class="ln"><ruby>三不三信誨慇懃<rt>さんぷさんしんけおんごん</rt></ruby></div>
+<div class="ln"><ruby>像末法滅同悲引<rt>ぞうまっぽうめつどうひいん</rt></ruby></div>
+<div class="y">信心がある・ないの違い（三不信・三信）を、ねんごろに教え諭し、像法・末法・法滅の世の人々を、同じように悲しみ、導いてくださる。</div></div>
+
+<div class="v"><span class="no">91–92</span>
+<div class="ln"><ruby>一生造悪値弘誓<rt>いっしょうぞうあくちぐぜい</rt></ruby></div>
+<div class="ln"><ruby>至安養界証妙果<rt>しあんにょうかいしょうみょうか</rt></ruby></div>
+<div class="y">一生のあいだ悪を造り続けた者でも、広大な誓い（本願）にであえば、安養の世界（浄土）に至って、すばらしいさとりの果を証する。</div></div>
+
+<div class="sec">善導大師（93〜100句）<small>中国 ── 阿弥陀仏の正しい御心を明らかにした</small></div>
+
+<div class="v"><span class="no">93–94</span>
+<div class="ln"><ruby>善導独明仏正意<rt>ぜんどうどくみょうぶっしょうい</rt></ruby></div>
+<div class="ln"><ruby>矜哀定散与逆悪<rt>こうあいじょうさんよぎゃくあく</rt></ruby></div>
+<div class="y">善導大師は、ただお一人、仏さまの正しい御心を明らかにされた。心を静めて善を行う者（定善）、散り乱れた心で善を行う者（散善）、そして重い罪を犯した悪人を、あわれんでくださった。</div></div>
+
+<div class="v"><span class="no">95–96</span>
+<div class="ln"><ruby>光明名号顕因縁<rt>こうみょうみょうごうけんいんねん</rt></ruby></div>
+<div class="ln"><ruby>開入本願大智海<rt>かいにゅうほんがんだいちかい</rt></ruby></div>
+<div class="y">光明（光）と名号（名）によって、人を救う因と縁を明らかにし、本願の大いなる智慧の海へと、開き入らせてくださった。</div></div>
+
+<div class="v"><span class="no">97–98</span>
+<div class="ln"><ruby>行者正受金剛心<rt>ぎょうじゃしょうじゅこんごうしん</rt></ruby></div>
+<div class="ln"><ruby>慶喜一念相応後<rt>きょうきいちねんそうおうご</rt></ruby></div>
+<div class="y">念仏を行じる人は、決して壊れない信心（金剛心）をいただき、一念の喜びが仏の願いにかなったのちに、</div></div>
+
+<div class="v"><span class="no">99–100</span>
+<div class="ln"><ruby>与韋提等獲三忍<rt>よいだいとうぎゃくさんにん</rt></ruby></div>
+<div class="ln"><ruby>即証法性之常楽<rt>そくしょうほっしょうしじょうらく</rt></ruby></div>
+<div class="y">韋提希夫人たちと同じように三忍（三つのさとりの境地）を得て、ただちに、法性（さとり）の永遠の安らぎを証する。</div></div>
+
+<div class="sec">源信和尚（101〜108句）<small>日本 ── 浄土の教えを広く開いた</small></div>
+
+<div class="v"><span class="no">101–102</span>
+<div class="ln"><ruby>源信広開一代教<rt>げんしんこうかいいちだいきょう</rt></ruby></div>
+<div class="ln"><ruby>偏帰安養勧一切<rt>へんきあんにょうかんいっさい</rt></ruby></div>
+<div class="y">源信和尚は、釈尊一代の教えを広く開き、ひとえに安養浄土に帰依して、すべての人に勧められた。</div></div>
+
+<div class="v"><span class="no">103–104</span>
+<div class="ln"><ruby>専雑執心判浅深<rt>せんぞうしゅうしんはんせんじん</rt></ruby></div>
+<div class="ln"><ruby>報化二土正弁立<rt>ほうけにどしょうべんりゅう</rt></ruby></div>
+<div class="y">念仏だけを専ら行う者（専修）と、他の行も交える者（雑修）の、心の深さ・浅さを見分け、真実の浄土（報土）と仮の浄土（化土）の違いを、正しく立て分けられた。</div></div>
+
+<div class="v"><span class="no">105–106</span>
+<div class="ln"><ruby>極重悪人唯称仏<rt>ごくじゅうあくにんゆいしょうぶつ</rt></ruby></div>
+<div class="ln"><ruby>我亦在彼摂取中<rt>がやくざいひせっしゅちゅう</rt></ruby></div>
+<div class="y">「きわめて罪の重い悪人は、ただ仏の名を称えるしかない。私もまた、あの阿弥陀仏の摂め取りのただなかにいる。</div></div>
+
+<div class="v"><span class="no">107–108</span>
+<div class="ln"><ruby>煩悩障眼雖不見<rt>ぼんのうしょうげんすいふけん</rt></ruby></div>
+<div class="ln"><ruby>大悲無倦常照我<rt>だいひむけんじょうしょうが</rt></ruby></div>
+<div class="y">煩悩が眼をさえぎって、仏の光を見ることはできないけれども、大いなる悲しみ（大悲）は倦むことなく、いつも私を照らしてくださっている」と。</div></div>
+
+<div class="sec">源空上人（109〜116句）<small>日本 ── 親鸞聖人の師、法然上人</small></div>
+
+<div class="v"><span class="no">109–110</span>
+<div class="ln"><ruby>本師源空明仏教<rt>ほんしげんくうみょうぶっきょう</rt></ruby></div>
+<div class="ln"><ruby>憐愍善悪凡夫人<rt>れんみんぜんなくぼんぶにん</rt></ruby></div>
+<div class="y">師である源空上人（法然）は、仏の教えを明らかにされ、善人も悪人も、すべての凡夫をあわれんでくださった。</div></div>
+
+<div class="v"><span class="no">111–112</span>
+<div class="ln"><ruby>真宗教証興片州<rt>しんしゅうきょうしょうこうへんしゅう</rt></ruby></div>
+<div class="ln"><ruby>選択本願弘悪世<rt>せんじゃくほんがんぐあくせ</rt></ruby></div>
+<div class="y">真実の教えと、そのさとりを、片すみの国（日本）に興し、選び取られた本願（選択本願）を、この悪い世に広められた。</div></div>
+
+<div class="v"><span class="no">113–114</span>
+<div class="ln"><ruby>還来生死輪転家<rt>げんらいしょうじりんでんげ</rt></ruby></div>
+<div class="ln"><ruby>決以疑情為所止<rt>けつい ぎじょう いしょし</rt></ruby></div>
+<div class="y">迷いの生死をくり返す家に、また還ってくるのは、まさしく、仏の智慧を疑う心が原因で、そこにとどまるのである。</div></div>
+
+<div class="v"><span class="no">115–116</span>
+<div class="ln"><ruby>速入寂静無為楽<rt>そくにゅうじゃくじょうむいらく</rt></ruby></div>
+<div class="ln"><ruby>必以信心為能入<rt>ひついしんじんいのうにゅう</rt></ruby></div>
+<div class="y">すみやかに、静かな安らぎのさとり（涅槃）に入るには、必ず、信心こそがその入り口である。</div></div>
+
+<div class="sec">結び（117〜120句）<small>七高僧をたたえ、信じることをすすめる</small></div>
+
+<div class="v"><span class="no">117–118</span>
+<div class="ln"><ruby>弘経大士宗師等<rt>ぐきょうだいじしゅうしとう</rt></ruby></div>
+<div class="ln"><ruby>拯済無辺極濁悪<rt>じょうさいむへんごくじょくあく</rt></ruby></div>
+<div class="y">お経を広めてくださった大士・宗師がたは、果てしなくけがれた悪い世の人々を、救い上げてくださる。</div></div>
+
+<div class="v"><span class="no">119–120</span>
+<div class="ln"><ruby>道俗時衆共同心<rt>どうぞくじしゅぐどうしん</rt></ruby></div>
+<div class="ln"><ruby>唯可信斯高僧説<rt>ゆいかしんしこうそうせつ</rt></ruby></div>
+<div class="y">僧も在家の人も、今の世のすべての人々よ、心を一つにして、ただこの高僧がたの教えを信じなさい。</div></div>
+
+<div class="box">
+  <h3>正信偈の読み方メモ</h3>
+  <p>全体は「総讃（1〜2）→ 依経段（3〜44）→ 依釈段（45〜120）」の三つに分かれます。依経段は、お経（無量寿経）にもとづいて阿弥陀仏の本願をたたえ、依釈段は、七人の高僧がその教えをどう伝えたかをたたえています。</p>
+  <p>七高僧は、インドの龍樹・天親、中国の曇鸞・道綽・善導、日本の源信・源空（法然）です。親鸞聖人は、自分の師である法然上人までを、一つの流れとして仰いでいます。</p>
+</div>
+
+<!-- ==================== 和讃 ==================== -->
+<h2 id="wasan">② 和讃</h2>
+<p class="lead">親鸞聖人が、漢文の教えを日本語の七五調（四句）にして作った讃歌です。『浄土和讃』『高僧和讃』『正像末和讃』の三帖があります。法要でどの和讃を唱えるかは、法要の種類やお寺によって変わるため、ここでは代表的なものを挙げます。</p>
+
+<div class="sec">浄土和讃 ── 阿弥陀仏の光明をたたえる<small>「弥陀成仏のこのかたは」ほか</small></div>
+
+<div class="v"><span class="no">浄土1</span>
+<div class="ln wa"><ruby>弥陀成仏<rt>みだじょうぶつ</rt></ruby>のこのかたは</div>
+<div class="ln wa">いまに<ruby>十劫<rt>じっこう</rt></ruby>をへたまへり</div>
+<div class="ln wa"><ruby>法身<rt>ほっしん</rt></ruby>の<ruby>光輪<rt>こうりん</rt></ruby>きはもなく</div>
+<div class="ln wa">世の<ruby>盲冥<rt>もうみょう</rt></ruby>をてらすなり</div>
+<div class="y">阿弥陀仏が仏となられてから、今まですでに十劫という長い時が経っている。そのさとりの光は果てしなく、迷いの世の暗闇を照らしてくださる。</div></div>
+
+<div class="v"><span class="no">浄土2</span>
+<div class="ln wa"><ruby>智慧<rt>ちえ</rt></ruby>の<ruby>光明<rt>こうみょう</rt></ruby>はかりなし</div>
+<div class="ln wa"><ruby>有量<rt>うりょう</rt></ruby>の<ruby>諸相<rt>しょそう</rt></ruby>ことごとく</div>
+<div class="ln wa"><ruby>光暁<rt>こうぎょう</rt></ruby>かぶらぬものはなし</div>
+<div class="ln wa"><ruby>真実明<rt>しんじつみょう</rt></ruby>に<ruby>帰命<rt>きみょう</rt></ruby>せよ</div>
+<div class="y">智慧の光明は、はかり知れない。限りある姿をもつものは、ことごとくこの光を蒙らないものはない。真実の光（真実明）である阿弥陀仏に帰命しなさい。</div></div>
+
+<div class="v"><span class="no">浄土3</span>
+<div class="ln wa"><ruby>解脱<rt>げだつ</rt></ruby>の<ruby>光輪<rt>こうりん</rt></ruby>きはもなし</div>
+<div class="ln wa"><ruby>光触<rt>こうそく</rt></ruby>かふるものはみな</div>
+<div class="ln wa"><ruby>有無<rt>うむ</rt></ruby>をはなるとのべたまふ</div>
+<div class="ln wa"><ruby>平等覚<rt>びょうどうかく</rt></ruby>に<ruby>帰命<rt>きみょう</rt></ruby>せよ</div>
+<div class="y">迷いから解き放たれた光は際限がない。この光に触れた者はみな、「有る・無い」という偏った見方を離れると説かれている。平等のさとり（平等覚）の阿弥陀仏に帰命しなさい。</div></div>
+
+<div class="v"><span class="no">浄土4</span>
+<div class="ln wa"><ruby>光雲無碍如虚空<rt>こううんむげにょこくう</rt></ruby></div>
+<div class="ln wa"><ruby>一切<rt>いっさい</rt></ruby>の<ruby>有碍<rt>うげ</rt></ruby>にさはりなし</div>
+<div class="ln wa"><ruby>光沢<rt>こうたく</rt></ruby>かふらぬものぞなき</div>
+<div class="ln wa"><ruby>難思議<rt>なんじぎ</rt></ruby>を<ruby>帰命<rt>きみょう</rt></ruby>せよ</div>
+<div class="y">光の雲は、虚空のようにさえぎるものがなく、さまたげのある一切のものにも妨げられない。その恵みを蒙らない者はいない。思いはかることのできない仏（難思議）に帰命しなさい。</div></div>
+
+<div class="v"><span class="no">浄土5</span>
+<div class="ln wa"><ruby>清浄光明<rt>しょうじょうこうみょう</rt></ruby>ならびなし</div>
+<div class="ln wa"><ruby>遇斯光<rt>ぐしこう</rt></ruby>のゆゑなれば</div>
+<div class="ln wa"><ruby>一切<rt>いっさい</rt></ruby>の<ruby>業繋<rt>ごうけ</rt></ruby>ものぞこりぬ</div>
+<div class="ln wa"><ruby>畢竟依<rt>ひっきょうえ</rt></ruby>を<ruby>帰命<rt>きみょう</rt></ruby>せよ</div>
+<div class="y">清らかな光明は、並ぶものがない。この光にあえたゆえに、あらゆる業のしばり（業繋）は除かれる。究極のよりどころ（畢竟依）である阿弥陀仏に帰命しなさい。</div></div>
+
+<div class="sec">浄土和讃（現世利益和讃）<small>念仏する人は、諸仏に護られる</small></div>
+
+<div class="v nembutsu"><span class="no">現世</span>
+<div class="ln wa"><ruby>南無阿弥陀仏<rt>なもあみだぶつ</rt></ruby>をとなふれば</div>
+<div class="ln wa"><ruby>十方<rt>じっぽう</rt></ruby><ruby>無量<rt>むりょう</rt></ruby>の<ruby>諸仏<rt>しょぶつ</rt></ruby>は</div>
+<div class="ln wa"><ruby>百重千重<rt>ももえちえ</rt></ruby><ruby>囲繞<rt>いにょう</rt></ruby>して</div>
+<div class="ln wa">よろこびまもりたまふなり</div>
+<div class="y">南無阿弥陀仏と称える人を、あらゆる世界の数えきれない諸仏が、幾重にも取り囲んで、喜んで護ってくださる。</div></div>
+
+<div class="sec">高僧和讃<small>七高僧をたたえる和讃のひとつ</small></div>
+
+<div class="v"><span class="no">高僧</span>
+<div class="ln wa"><ruby>弥陀<rt>みだ</rt></ruby>の<ruby>名号<rt>みょうごう</rt></ruby>となへつつ</div>
+<div class="ln wa"><ruby>信心<rt>しんじん</rt></ruby>まことにうるひとは</div>
+<div class="ln wa"><ruby>憶念<rt>おくねん</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>つねにして</div>
+<div class="ln wa"><ruby>仏恩<rt>ぶっとん</rt></ruby><ruby>報<rt>ほう</rt></ruby>ずるおもひあり</div>
+<div class="y">阿弥陀仏の名号を称えながら、まことの信心をいただいた人は、いつも仏さまを心にかけ、そのご恩に報いたいという思いが自然に起こってくる。</div></div>
+
+<div class="sec">恩徳讃<small>法要の最後に、みなで唱和することが多い</small></div>
+
+<div class="v"><span class="no">恩徳</span>
+<div class="ln wa"><ruby>如来大悲<rt>にょらいだいひ</rt></ruby>の<ruby>恩徳<rt>おんどく</rt></ruby>は</div>
+<div class="ln wa"><ruby>身<rt>み</rt></ruby>を<ruby>粉<rt>こ</rt></ruby>にしても<ruby>報<rt>ほう</rt></ruby>ずべし</div>
+<div class="ln wa"><ruby>師主知識<rt>ししゅちしき</rt></ruby>の<ruby>恩徳<rt>おんどく</rt></ruby>も</div>
+<div class="ln wa">ほねをくだきても<ruby>謝<rt>しゃ</rt></ruby>すべし</div>
+<div class="y">如来の大いなる慈悲のご恩は、身を粉にしてでも報いなければならない。師やよき友（知識）として教えを伝えてくださった方がたのご恩も、骨を砕いてでも感謝しなければならない。</div></div>
+
+<!-- ==================== 浄土三部経 ==================== -->
+<h2 id="sanbukyo">③ 浄土三部経</h2>
+<p class="lead">浄土真宗の根本となる3つのお経です。長いため、法事では全文ではなく、一部（とくに『阿弥陀経』）が読まれることが多いです。</p>
+
+<div class="sutra">
+  <h3>仏説無量寿経（大経）<span class="tag">真実の教え</span></h3>
+  <p>康僧鎧（こうそうがい）訳。阿弥陀仏が法蔵菩薩として四十八の願を建て、長い修行の末に仏となられたことを説きます。親鸞聖人は、このお経こそ釈尊の本意を説く「真実の教え」とされました。法要では、この経の偈（詩）の部分が読まれることもあります。</p>
+</div>
+<div class="sutra">
+  <h3>仏説観無量寿経（観経）<span class="tag">悪人の救い</span></h3>
+  <p>畺良耶舎（きょうりょうやしゃ）訳。わが子に幽閉された韋提希夫人の悲しみに応えて、釈尊が浄土のありさまを説きます。凡夫や悪人こそ、阿弥陀仏のお救いの目当てであることが示されます。</p>
+</div>
+<div class="sutra">
+  <h3>仏説阿弥陀経（小経）<span class="tag">最もよく読まれる</span></h3>
+  <p>鳩摩羅什（くまらじゅう）訳。極楽浄土のすばらしいありさまと、念仏をすすめる教えを、短くまとめたお経です。三部経のなかで最も短く、法事などで読まれる機会が多いお経です。</p>
+</div>
+
+<div class="sec">本願の言葉 ── 第十八願（『無量寿経』より）<small>浄土真宗で最も大切にされる願</small></div>
+
+<div class="v nembutsu"><span class="no">十八願</span>
+<div class="ln"><ruby>設我得仏<rt>せつがとくぶつ</rt></ruby>　<ruby>十方衆生<rt>じっぽうしゅじょう</rt></ruby></div>
+<div class="ln"><ruby>至心信楽<rt>ししんしんぎょう</rt></ruby>　<ruby>欲生我国<rt>よくしょうがこく</rt></ruby></div>
+<div class="ln"><ruby>乃至十念<rt>ないしじゅうねん</rt></ruby>　<ruby>若不生者<rt>にゃくふしょうじゃ</rt></ruby></div>
+<div class="ln"><ruby>不取正覚<rt>ふしゅしょうがく</rt></ruby></div>
+<div class="ln"><ruby>唯除五逆<rt>ゆいじょごぎゃく</rt></ruby>　<ruby>誹謗正法<rt>ひほうしょうぼう</rt></ruby></div>
+<div class="y">もし私が仏となるとき、あらゆる世界の人々が、心から信じ喜んで、わが国に生まれたいと願い、少なくとも十回でも念じてなお生まれないようであれば、私は決してさとりを取らない。ただし、五逆の罪を犯す者と、正しい教えを謗る者は除く。</div></div>
+
+<div class="box">
+  <p>最後の「唯除五逆　誹謗正法」の一句は、浄土真宗では、救いから除外する言葉というより、「その罪はそれほど重い」と気づかせる戒めの言葉として受けとめられ、すべての人が阿弥陀仏の救いの対象であるとされます。</p>
+</div>
+
+<div class="sec">極楽の説示 ── 『阿弥陀経』冒頭近くより</div>
+
+<div class="v"><span class="no">阿弥陀経</span>
+<div class="ln"><ruby>従是西方<rt>じゅうぜさいほう</rt></ruby>　<ruby>過十万億仏土<rt>かじゅうまんのくぶつど</rt></ruby></div>
+<div class="ln"><ruby>有世界<rt>うせかい</rt></ruby>　<ruby>名曰極楽<rt>みょうわくごくらく</rt></ruby></div>
+<div class="ln"><ruby>其土有仏<rt>ごどうぶつ</rt></ruby>　<ruby>号阿弥陀<rt>ごうあみだ</rt></ruby></div>
+<div class="ln"><ruby>今現在説法<rt>こんげんざいせっぽう</rt></ruby></div>
+<div class="y">ここから西の方角へ、十万億の仏の国々を過ぎたところに世界があり、名を「極楽」という。その国に仏がおられ、「阿弥陀」と名づける。今まさに、そこで教えを説いておられる。</div></div>
+
+<!-- ==================== 念仏と御文 ==================== -->
+<h2 id="nembutsu">④ 念仏と御文</h2>
+<p class="lead">お経の本文のほかに、法事で必ず出会う「念仏」と「御文」です。</p>
+
+<div class="sec">念仏（称名）<small>浄土真宗の中心となる一句</small></div>
+
+<div class="v nembutsu"><span class="no">念仏</span>
+<div class="ln"><ruby>南無阿弥陀仏<rt>なもあみだぶつ</rt></ruby></div>
+<div class="y">「阿弥陀仏に帰命し、おまかせします」という意味。浄土真宗では、念仏は「称えて救われる条件」ではなく、すでに救われている喜びと感謝（報恩）のあらわれとして称えます。</div></div>
+
+<div class="sec">回向文<small>お勤めの最後に唱えることが多い</small></div>
+
+<div class="v"><span class="no">回向</span>
+<div class="ln wa"><ruby>願以此功徳<rt>がんにしくどく</rt></ruby>　<ruby>平等施一切<rt>びょうどうせいっさい</rt></ruby></div>
+<div class="ln wa"><ruby>同発菩提心<rt>どうほつぼだいしん</rt></ruby>　<ruby>往生安楽国<rt>おうじょうあんらくこく</rt></ruby></div>
+<div class="y">このお勤めの功徳を、あらゆる人に等しくふりむけて、みなともにさとりを求める心を起こし、安楽の国（浄土）に往生できますように。</div></div>
+
+<div class="sec">白骨の御文（蓮如上人）<small>葬儀や法事でよく読まれる、蓮如上人の手紙（御文）。歴史的仮名づかいのまま、ふりがなと訳を付けました</small></div>
+
+<div class="v"><span class="no">一</span>
+<div class="ln wa">それ、<ruby>人間<rt>にんげん</rt></ruby>の<ruby>浮生<rt>ふしょう</rt></ruby>なる<ruby>相<rt>すがた</rt></ruby>をつらつら<ruby>観<rt>かん</rt></ruby>ずるに、おほよそはかなきものは、この世の<ruby>始中終<rt>しちゅうじゅう</rt></ruby>、まぼろしのごとくなる<ruby>一期<rt>いちご</rt></ruby>なり。</div>
+<div class="y">人の世のはかない姿をよくよく見つめると、およそはかないものは、この世の始めも中ほども終わりも、まぼろしのようなひとときの一生である。</div></div>
+
+<div class="v"><span class="no">二</span>
+<div class="ln wa">されば、いまだ<ruby>万歳<rt>まんざい</rt></ruby>の<ruby>人身<rt>にんじん</rt></ruby>をうけたりといふことをきかず、<ruby>一生<rt>いっしょう</rt></ruby>すぎやすし。いまにいたりて、たれか<ruby>百年<rt>ひゃくねん</rt></ruby>の<ruby>形体<rt>ぎょうたい</rt></ruby>をたもつべきや。</div>
+<div class="y">だから、一万年も生きた人がいたとは聞いたことがなく、一生はまたたく間に過ぎてしまう。今この時、いったい誰が百年の命を保てるだろうか。</div></div>
+
+<div class="v"><span class="no">三</span>
+<div class="ln wa">われやさき、<ruby>人<rt>ひと</rt></ruby>やさき、けふともしらず、あすともしらず、おくれさきだつ人は、もとのしづく、すゑの<ruby>露<rt>つゆ</rt></ruby>よりもしげしといへり。</div>
+<div class="y">私が先か、人が先か。今日とも知れず、明日とも知れない。あとに残る人、先に逝く人は、根もとに落ちるしずくや、葉末の露よりも数が多いという。</div></div>
+
+<div class="v"><span class="no">四</span>
+<div class="ln wa">されば、<ruby>朝<rt>あした</rt></ruby>には<ruby>紅顔<rt>こうがん</rt></ruby>ありて<ruby>夕<rt>ゆうべ</rt></ruby>には<ruby>白骨<rt>はっこつ</rt></ruby>となれる身なり。すでに<ruby>無常<rt>むじょう</rt></ruby>の風きたりぬれば、すなはちふたつのまなこたちまちにとぢ、ひとつの息ながくたえぬれば、<ruby>紅顔<rt>こうがん</rt></ruby>むなしく<ruby>変<rt>へん</rt></ruby>じて<ruby>桃李<rt>とうり</rt></ruby>のよそほひを失ひぬるときは、<ruby>六親眷属<rt>ろくしんけんぞく</rt></ruby>あつまりてなげきかなしめども、さらにその<ruby>甲斐<rt>かい</rt></ruby>あるべからず。</div>
+<div class="y">朝には血色のよい顔をしていても、夕方には白骨となってしまう身である。ひとたび無常の風が吹けば、二つの眼はたちまち閉じ、一つの息が永遠に絶えれば、血色のよい顔もむなしく変わり、桃や李の花のような美しさも失われる。そうなれば、親族が集まって嘆き悲しんでも、もはやどうすることもできない。</div></div>
+
+<div class="v"><span class="no">五</span>
+<div class="ln wa">さてしもあるべきことならねばとて、<ruby>野外<rt>やがい</rt></ruby>におくりて<ruby>夜半<rt>よわ</rt></ruby>の<ruby>煙<rt>けぶり</rt></ruby>となしはてぬれば、ただ<ruby>白骨<rt>はっこつ</rt></ruby>のみぞのこれり。あはれといふもなかなかおろかなり。</div>
+<div class="y">そのままにしておくこともできないので、野辺に送り、夜半の煙として焼き終えてしまえば、ただ白骨だけが残る。「哀れ」という言葉でも、とても言い尽くせない。</div></div>
+
+<div class="v nembutsu"><span class="no">六</span>
+<div class="ln wa">されば、<ruby>人間<rt>にんげん</rt></ruby>のはかなきことは<ruby>老少不定<rt>ろうしょうふじょう</rt></ruby>のさかひなれば、たれの人もはやく<ruby>後生<rt>ごしょう</rt></ruby>の<ruby>一大事<rt>いちだいじ</rt></ruby>を心にかけて、<ruby>阿弥陀仏<rt>あみだぶつ</rt></ruby>をふかくたのみまゐらせて、<ruby>念仏<rt>ねんぶつ</rt></ruby>まうすべきものなり。あなかしこ、あなかしこ。</div>
+<div class="y">人の世のはかなさは、老いも若きも定まりがない世界である。だから、誰もが早く、死後のいのちの行方という一大事を心にかけ、阿弥陀仏を深くたのみにして、念仏を申しなさい。（恐れ多いことでございます。）</div></div>
+
+<!-- ==================== 法事メモ ==================== -->
+<h2 id="memo">法事メモ</h2>
+<p class="lead">当日の流れと、押さえておきたい点です。</p>
+
+<table class="compare">
+  <tr><th>項目</th><th>浄土真宗の考え方</th></tr>
+  <tr><td>お経を読む意味</td><td>故人を救うためではなく、阿弥陀仏への感謝と、教えを聞く機会とする。</td></tr>
+  <tr><td>亡き人</td><td>阿弥陀仏の願いにより、すでに浄土に往生していると受けとめる。</td></tr>
+  <tr><td>名前</td><td>「戒名」ではなく「法名」と呼ぶ。</td></tr>
+  <tr><td>お供えの表書き</td><td>「御仏前」を用いる（「御霊前」は用いない）。</td></tr>
+  <tr><td>言葉づかい</td><td>「ご冥福をお祈りします」は使わない。「お悔やみ申し上げます」などを使う。</td></tr>
+  <tr><td>焼香</td><td>香を額にいただかない。回数は本願寺派が1回、大谷派が2回が目安。</td></tr>
+</table>
+
+<div class="box">
+  <h3>当日の流れ（一般的な例）</h3>
+  <ul class="memo">
+    <li>僧侶が入堂し、正信偈・念仏・和讃などを読経する（15〜20分ほど）。</li>
+    <li>読経の途中でお焼香がある。</li>
+    <li>回向（えこう）のあと、僧侶の法話がある。</li>
+    <li>恩徳讃などを唱和して終わる場合もある。</li>
+  </ul>
+  <p style="margin-top:12px;">経本が配られれば、それを見ながら声を出して構いません。唱和せず、静かに聞くだけでも失礼にはなりません。宗派（本願寺派・大谷派など）が分かれば、より具体的な作法を調べておくと安心です。</p>
+</div>
+
+<p class="note">本文は親鸞聖人（正信偈・和讃）、蓮如上人（御文）の著作、および漢訳経典（浄土三部経）によります。現代語訳は一般的な解釈にもとづく参考訳で、訳語の細部は注釈書・宗派によって異なります。読み（ふりがな）も、宗派・地域・お寺によって違いがあります。</p>
+
+</div>
+
+<footer>浄土真宗のお経 ・ 正信偈 ・ 和讃 ・ 三部経 ・ 御文<br><small>ver.2（章切り替え式）</small></footer>
+
+<script>
+(function(){
+  /* 目次：スクロールに頼らず、押した章だけを表示する（Obsidianモバイル対策） */
+  var wrap=document.querySelector('.wrap');
+  var groups=[], cur=null;
+  Array.prototype.slice.call(wrap.children).forEach(function(el){
+    if(el.tagName==='H2'){
+      cur=document.createElement('section');
+      cur.setAttribute('data-sec',el.id);
+      wrap.insertBefore(cur,el);
+      groups.push(cur);
+    }
+    if(cur) cur.appendChild(el);
+  });
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  function show(id,noScroll){
+    groups.forEach(function(g){
+      g.style.display=(id==='all'||g.getAttribute('data-sec')===id)?'block':'none';
+    });
+    links.forEach(function(a){
+      a.classList.toggle('on',a.getAttribute('href')==='#'+id);
+    });
+    if(noScroll) return;
+    try{ window.scrollTo(0,0); }catch(x){}
+    var first=groups.filter(function(g){return g.style.display==='block';})[0];
+    try{
+      if(first){
+        var nv=document.querySelector('nav');
+        first.style.scrollMarginTop=(nv?nv.offsetHeight:0)+'px';
+        first.scrollIntoView();
+      }
+    }catch(x){}
+  }
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      show(this.getAttribute('href').slice(1));
+    });
+  });
+  show('intro',true);
+  var b=document.getElementById('toggle');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var h=document.body.classList.toggle('hide-yaku');
+    b.textContent=h?'訳を表示':'訳を隠す';
+    b.setAttribute('aria-pressed',h?'true':'false');
+  });
+})();
+</script>
+</body>
+</html>

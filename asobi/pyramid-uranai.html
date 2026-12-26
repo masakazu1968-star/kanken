@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ピラミッド占い">
+<meta name="theme-color" content="#0f1030">
+<title>ピラミッド占い</title>
+<style>
+:root{
+  --bg1:#0f1030; --bg2:#1d1b4b; --gold:#e8c66a; --gold2:#b8923a; --ink:#f4efe0;
+  --card:#fffdf6; --red:#c62f3d; --blk:#1d2036; --cw:56px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg1) 70%);color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+body{padding:max(12px,env(safe-area-inset-top)) 10px max(16px,env(safe-area-inset-bottom));min-height:100vh}
+.wrap{max-width:560px;margin:0 auto}
+header{text-align:center;margin-bottom:6px}
+h1{font-size:20px;letter-spacing:.2em;margin:4px 0 2px;color:var(--gold);font-weight:700}
+.sub{font-size:12px;opacity:.7}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:8px 2px;gap:8px}
+.hud b{color:var(--gold);font-size:16px}
+.btn{appearance:none;border:1px solid var(--gold2);background:rgba(232,198,106,.1);color:var(--gold);
+  padding:9px 14px;border-radius:999px;font-size:14px;font-family:inherit;cursor:pointer}
+.btn:active{background:rgba(232,198,106,.25)}
+.btn.primary{background:linear-gradient(180deg,#f0d27c,#c9a04a);color:#2a1f05;border-color:#f0d27c;font-weight:700}
+.btn.small{padding:6px 11px;font-size:12px}
+#board{position:relative;margin:6px auto 4px;width:100%}
+.card{position:absolute;width:var(--cw);height:calc(var(--cw)*1.4);background:var(--card);border-radius:calc(var(--cw)*.1);
+  box-shadow:0 2px 6px rgba(0,0,0,.45);color:var(--blk);font-weight:700;user-select:none;
+  transition:transform .22s ease,opacity .25s ease,box-shadow .15s;overflow:hidden}
+.card.red{color:var(--red)}
+.card .cn{position:absolute;left:12%;top:6%;line-height:1;font-size:calc(var(--cw)*.3);text-align:center}
+.card .cn i{display:block;font-style:normal;font-size:.8em}
+.card .big{position:absolute;right:10%;bottom:6%;font-size:calc(var(--cw)*.5);line-height:1}
+.card.locked{filter:brightness(.62) saturate(.7)}
+.card.free{cursor:pointer}
+.card.sel{transform:translateY(-6px);box-shadow:0 0 0 2px var(--gold),0 0 16px 3px rgba(232,198,106,.8);filter:none}
+.card.gone{opacity:0;transform:scale(.5) rotate(8deg);pointer-events:none}
+.card.back{background:repeating-linear-gradient(45deg,#3b2f8f 0 6px,#4a3cb0 6px 12px);border:2px solid var(--gold2)}
+.card.back .cn,.card.back .big{display:none}
+.card.empty{background:transparent;border:2px dashed rgba(232,198,106,.35);box-shadow:none}
+.tray{display:flex;justify-content:center;gap:18px;align-items:flex-start;margin-top:8px;height:calc(var(--cw)*1.4 + 28px)}
+.slot{position:relative;width:var(--cw);height:calc(var(--cw)*1.4)}
+.slot .card{left:0;top:0}
+.slot small{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--cw)*1.4 + 4px);font-size:11px;opacity:.75;white-space:nowrap}
+.hint{text-align:center;font-size:12px;opacity:.65;margin-top:4px}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(8,8,28,.88);z-index:10;backdrop-filter:blur(3px)}
+.screen.hidden{display:none}
+.panel{width:100%;max-width:380px;text-align:center;background:linear-gradient(180deg,#25235e,#171640);
+  border:1px solid var(--gold2);border-radius:18px;padding:26px 20px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.panel h2{margin:0 0 6px;color:var(--gold);letter-spacing:.2em;font-size:22px}
+.panel p{font-size:13px;line-height:1.7;opacity:.85;margin:8px 0}
+.panel .row{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.rules{text-align:left;font-size:12px;line-height:1.7;background:rgba(0,0,0,.25);padding:10px 12px;border-radius:10px;margin-top:12px}
+.grade{font-size:64px;font-weight:800;color:var(--gold);margin:6px 0 0;letter-spacing:.1em;text-shadow:0 0 24px rgba(232,198,106,.6)}
+.gradeEn{font-size:12px;letter-spacing:.3em;opacity:.6}
+.stats{font-size:12px;opacity:.7;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;z-index:20;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ピラミッド占い</h1>
+    <div class="sub" id="modeLabel">カードを重ねて13をつくる</div>
+  </header>
+  <div class="hud">
+    <div>残り <b id="left">28</b> 枚</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn small" id="btnFinish">結果を見る</button>
+      <button class="btn small" id="btnMenu">メニュー</button>
+    </div>
+  </div>
+  <div id="board"></div>
+  <div class="tray">
+    <div class="slot" id="stockSlot"><small id="stockInfo"></small></div>
+    <div class="slot" id="wasteSlot"><small>めくった札</small></div>
+  </div>
+  <div class="hint">足して13になる2枚をタップ。Kは1枚でOK。山札は何度かやり直せます。</div>
+</div>
+
+<div class="screen" id="startScreen">
+  <div class="panel">
+    <h2>ピラミッド占い</h2>
+    <p>すき間時間の1ゲーム。<br>ピラミッドをどこまで崩せるかで、いまの運勢を占います。</p>
+    <div class="rules">
+      ・A=1、J=11、Q=12、K=13<br>
+      ・足して13になる2枚、またはK1枚を消す<br>
+      ・下に重なりがない札だけ選べます<br>
+      ・山札をめくった札も組み合わせに使えます
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnDaily">今日の運勢を占う（日替わり）</button>
+      <button class="btn" id="btnRandom">ランダムで占う</button>
+    </div>
+    <div class="stats" id="statsLine"></div>
+  </div>
+</div>
+
+<div class="screen hidden" id="resultScreen">
+  <div class="panel">
+    <div class="gradeEn" id="gradeEn"></div>
+    <div class="grade" id="grade"></div>
+    <p id="msg"></p>
+    <p id="detail" style="opacity:.6;font-size:12px"></p>
+    <div class="row">
+      <button class="btn primary" id="btnAgain">もう一度占う</button>
+      <button class="btn" id="btnCopy">結果をコピー</button>
+      <button class="btn" id="btnClose">盤面を見る</button>
+    </div>
+    <div class="stats" id="statsLine2"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var SUITS=["♠","♥","♦","♣"], RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+var MAX_RECYCLE=2;
+
+var board=document.getElementById("board");
+var stockSlot=document.getElementById("stockSlot"), wasteSlot=document.getElementById("wasteSlot");
+var leftEl=document.getElementById("left");
+var state=null, cw=56, ch=78;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function todaySeed(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function dateLabel(){var d=new Date();return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+
+function newGame(mode){
+  var rnd=mode==="daily"?mulberry32(todaySeed()):Math.random;
+  var deck=[];
+  for(var s=0;s<4;s++)for(var r=1;r<=13;r++)deck.push({s:s,r:r});
+  for(var i=deck.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}
+  var pyr=[],k=0;
+  for(var row=0;row<7;row++)for(var col=0;col<=row;col++){
+    pyr.push({row:row,col:col,card:deck[k++],removed:false,el:null});
+  }
+  state={mode:mode,pyr:pyr,stock:deck.slice(28),waste:[],recycles:0,sel:null,over:false,finished:false};
+  board.innerHTML="";
+  pyr.forEach(function(p){
+    var el=makeCard(p.card);
+    el.addEventListener("click",function(){tapPyr(p)});
+    board.appendChild(el);p.el=el;
+  });
+  document.getElementById("modeLabel").textContent=mode==="daily"?(dateLabel()+" の運勢"):"ランダム占い";
+  layout();render();
+}
+
+function makeCard(c){
+  var el=document.createElement("div");
+  el.className="card"+((c.s===1||c.s===2)?" red":"");
+  el.innerHTML='<div class="cn">'+RANKS[c.r-1]+'<i>'+SUITS[c.s]+'</i></div><div class="big">'+SUITS[c.s]+'</div>';
+  return el;
+}
+
+function layout(){
+  var W=board.clientWidth||320;
+  cw=Math.max(34,Math.min(68,Math.floor((W-8)/7.4)));
+  ch=Math.round(cw*1.4);
+  document.documentElement.style.setProperty("--cw",cw+"px");
+  var step=cw*1.06,vstep=ch*0.5;
+  board.style.height=(6*vstep+ch+8)+"px";
+  if(!state)return;
+  state.pyr.forEach(function(p){
+    var x=W/2+(p.col-p.row/2)*step-cw/2;
+    p.el.style.left=x+"px";p.el.style.top=(p.row*vstep+4)+"px";
+    p.el.style.zIndex=p.row;
+  });
+}
+
+function isFree(p){
+  if(p.removed)return false;
+  if(p.row===6)return true;
+  var a=find(p.row+1,p.col),b=find(p.row+1,p.col+1);
+  return a.removed&&b.removed;
+}
+function find(row,col){return state.pyr[row*(row+1)/2+col]}
+function wasteTop(){return state.waste.length?state.waste[state.waste.length-1]:null}
+
+function tapPyr(p){
+  if(state.over||!isFree(p))return;
+  choose({type:"pyr",p:p,c:p.card});
+}
+function tapWaste(){
+  var c=wasteTop();if(!c||state.over)return;
+  choose({type:"waste",c:c});
+}
+function same(a,b){return a.type===b.type&&(a.type==="waste"||a.p===b.p)}
+function choose(item){
+  if(item.c.r===13){removeItems([item]);return}
+  if(state.sel){
+    if(same(state.sel,item)){state.sel=null;render();return}
+    if(state.sel.c.r+item.c.r===13){removeItems([state.sel,item]);return}
+  }
+  state.sel=item;render();
+}
+function removeItems(items){
+  items.forEach(function(it){
+    if(it.type==="pyr")it.p.removed=true;else state.waste.pop();
+  });
+  state.sel=null;render();checkEnd();
+}
+
+function drawStock(){
+  if(state.over)return;
+  state.sel=null;
+  if(state.stock.length){
+    state.waste.push(state.stock.pop());
+  }else if(state.recycles<MAX_RECYCLE&&state.waste.length){
+    state.recycles++;
+    state.stock=state.waste.reverse();state.waste=[];
+  }
+  render();checkEnd();
+}
+
+function remaining(){return state.pyr.filter(function(p){return!p.removed}).length}
+
+function hasMove(){
+  if(state.stock.length)return true;
+  if(state.recycles<MAX_RECYCLE&&state.waste.length)return true;
+  var cs=[];
+  state.pyr.forEach(function(p){if(isFree(p))cs.push(p.card)});
+  var w=wasteTop();if(w)cs.push(w);
+  for(var i=0;i<cs.length;i++){
+    if(cs[i].r===13)return true;
+    for(var j=i+1;j<cs.length;j++)if(cs[i].r+cs[j].r===13)return true;
+  }
+  return false;
+}
+function checkEnd(){
+  if(state.over)return;
+  if(remaining()===0||!hasMove()){
+    state.over=true;
+    setTimeout(showResult,remaining()===0?500:700);
+  }
+}
+
+function render(){
+  state.pyr.forEach(function(p){
+    var cl="card"+((p.card.s===1||p.card.s===2)?" red":"");
+    if(p.removed)cl+=" gone";
+    else if(isFree(p))cl+=" free";else cl+=" locked";
+    if(state.sel&&state.sel.type==="pyr"&&state.sel.p===p)cl+=" sel";
+    p.el.className=cl;
+  });
+  leftEl.textContent=remaining();
+  // stock
+  stockSlot.querySelectorAll(".card").forEach(function(e){e.remove()});
+  var sc=document.createElement("div");
+  if(state.stock.length){
+    sc.className="card back free";
+  }else{
+    sc.className="card empty"+((state.recycles<MAX_RECYCLE&&state.waste.length)?" free":"");
+    sc.innerHTML='<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:'+Math.round(cw*.5)+'px;color:#e8c66a">'+((state.recycles<MAX_RECYCLE&&state.waste.length)?"↻":"")+'</div>';
+  }
+  sc.addEventListener("click",drawStock);
+  stockSlot.insertBefore(sc,stockSlot.firstChild);
+  var info=state.stock.length?("山札 "+state.stock.length):("やり直し あと"+(MAX_RECYCLE-state.recycles)+"回");
+  document.getElementById("stockInfo").textContent=info;
+  // waste
+  wasteSlot.querySelectorAll(".card").forEach(function(e){e.remove()});
+  var w=wasteTop(),wc;
+  if(w){
+    wc=makeCard(w);wc.classList.add("free");
+    if(state.sel&&state.sel.type==="waste")wc.classList.add("sel");
+    wc.addEventListener("click",tapWaste);
+  }else{wc=document.createElement("div");wc.className="card empty"}
+  wasteSlot.insertBefore(wc,wasteSlot.firstChild);
+}
+
+/* ---- 占い結果 ---- */
+var GRADES=[
+  {max:0,  k:"大吉",en:"DAIKICHI",m:"ピラミッドが完全に崩れました。流れは最高潮。迷っていたことは、今日思い切って動いてOKです。"},
+  {max:4,  k:"中吉",en:"CHUKICHI",m:"ほぼ完成。惜しいところまで来ています。最後のひと押しをすれば、物事はうまく運びそうです。"},
+  {max:10, k:"小吉",en:"SHOKICHI",m:"まずまずの運気。着実な一歩が実を結びます。小さな楽しみを大切に。"},
+  {max:18, k:"末吉",en:"SUEKICHI",m:"運気は上向きの途中。焦らず、足元を整える日です。ひと休みも作戦のうち。"},
+  {max:99, k:"凶",  en:"KYO",     m:"今日は無理せず守りの日。早めに切り上げて、美味しいものでも食べましょう。ゲームは気軽に、もう一回。"}
+];
+function gradeOf(n){for(var i=0;i<GRADES.length;i++)if(n<=GRADES[i].max)return GRADES[i]}
+function loadStats(){try{return JSON.parse(localStorage.getItem("pyramid-fortune")||"{}")}catch(e){return{}}}
+function saveStats(g){
+  try{
+    var s=loadStats();s.total=(s.total||0)+1;s[g]=(s[g]||0)+1;
+    localStorage.setItem("pyramid-fortune",JSON.stringify(s));
+  }catch(e){}
+}
+function statsText(){
+  var s=loadStats();if(!s.total)return"";
+  return "これまで "+s.total+"回 ／ 大吉 "+(s["大吉"]||0)+"回";
+}
+var lastText="";
+function showResult(){
+  if(state.finished)return;
+  state.finished=true;state.over=true;
+  var n=remaining(),g=gradeOf(n);
+  saveStats(g.k);
+  document.getElementById("grade").textContent=g.k;
+  document.getElementById("gradeEn").textContent=g.en;
+  document.getElementById("msg").textContent=g.m;
+  var det="ピラミッド残り "+n+" 枚";
+  document.getElementById("detail").textContent=det;
+  document.getElementById("statsLine2").textContent=statsText();
+  lastText="ピラミッド占い "+(state.mode==="daily"?dateLabel()+" の運勢":"ランダム")+" → "+g.k+"（残り"+n+"枚）";
+  document.getElementById("resultScreen").classList.remove("hidden");
+}
+
+function toast(t){
+  var el=document.getElementById("toast");el.textContent=t;el.classList.add("show");
+  setTimeout(function(){el.classList.remove("show")},1600);
+}
+
+document.getElementById("btnDaily").onclick=function(){hide("startScreen");newGame("daily")};
+document.getElementById("btnRandom").onclick=function(){hide("startScreen");newGame("random")};
+document.getElementById("btnAgain").onclick=function(){hide("resultScreen");show("startScreen");updateStats()};
+document.getElementById("btnClose").onclick=function(){hide("resultScreen")};
+document.getElementById("btnMenu").onclick=function(){show("startScreen");updateStats()};
+document.getElementById("btnFinish").onclick=function(){if(state&&!state.finished){showResult()}else if(state){show("resultScreen")}};
+document.getElementById("btnCopy").onclick=function(){
+  try{navigator.clipboard.writeText(lastText).then(function(){toast("コピーしました")},function(){toast(lastText)})}
+  catch(e){toast(lastText)}
+};
+function hide(id){document.getElementById(id).classList.add("hidden")}
+function show(id){document.getElementById(id).classList.remove("hidden")}
+function updateStats(){document.getElementById("statsLine").textContent=statsText()}
+window.addEventListener("resize",function(){layout();if(state)render()});
+updateStats();
+// 背景に最初の盤面（スタート画面の裏）
+newGame("random");
+})();
+</script>
+</body>
+</html>

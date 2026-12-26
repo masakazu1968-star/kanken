@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="数独">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#EAE7DC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17161A" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIuaVsOeLrCDigJQg6ZqZ6ZaT5pmC6ZaT44Gr44Gy44Go44Oe44K5IiwgInNob3J0X25hbWUiOiAi5pWw54usIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMxNzE2MUEiLCAidGhlbWVfY29sb3IiOiAiIzE3MTYxQSIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUxRQUFBQzBDQUlBQUFDeXI1RmxBQUFhYUVsRVFWUjRuTzJkZVh4VnhkbkhuNWs1KzExeUUwTEM4ckp2QlFGWkJCWFFpc3FtSWtyQld0bXNGTFNsV3RFcXRXNm9WVUQwQmF0U1hLcFFGM0FyaTRvc0tsYnNxMVZRVUxZa1JFaU1BcExrNXU3M25tWG0vZU9FeUhZb0g1MlQ4TWQ4UC95UmtQczU4OXc1dnpQenpNeVozNkRpb2xZZ0VKd0kzTlFCQ0U1ZmhEZ0VuZ2h4Q0R3UjRoQjRJc1FoOEVTSVErQ0pFSWZBRXlFT2dTZENIQUpQaERnRW5naHhDRHdSNGhCNElzUWg4RVNJUStDSkVJZkFFeUVPZ1NkQ0hBSlBoRGdFbmdoeENEd1I0aEI0SXNRaDhFU0lRK0NKRUlmQUU4blhxeU9FL0xzNFk2eHBZempGQUU2VEdINEVmb2tEWTR3UXNtMmJNVUFJK0g0RmhJQXhKc3NTWTBBcDlmb1lJWVJTNmpnT1FzaVBBRERHa2tRY2gzcmRJWVFRSWRpeWJFcXBUekZJa29RUWNoeUg1NlVQNDRzNENDR1pUQ2FUeVRaclZ1QXFnKytUd3hoZ2pHcHI2ekRHb1ZEdytLcEJDQ0dFb3RFNlZWVkNvUkNsbEg4QUNGbVdmYWk2Tmk4Y2tpVHBlSTFpakMzTGlrYVRCUVVSUWlUR21BK1ZnT1B4dUdYWmtVaVlVc2E5RmVFdkRrSndORnJYcTFlUEc2WlA2ZGZ2VEVLSUgwMGZ3bWpuenBJbFM1YTkvOEdtZ3Z6OEkrOE5Rb2hTbWtxbEowd1lQMjdzNkxadFcxdVd6YjFoeHhpblVxa1Avdlh2Ulg5N0xocU5CUUxHa1RFUVF1S0paSXZpNW4rK1krYVFJZWNZdW42U0Z1N0h3UmlUWkduZjNzcFhYbDM1K2h1clFxRVFRb2h2VlNPK2UyVUpJZEZvM2NTSlZ6MzR3SjhMbXpWREVnWkVBTGlMQXdHanpIR1N5ZVRDeHhiUGUvanhjRGprMXI3YnhtS01IMzlzN3BneG94UkZBVUlBa0M4eFVJYzZUbW5wbmh0Kys4Y3RuMjhMaDBOdUcwWUlpY1hpUXdhZi9lUVREM2ZvMEE0VEF0aWZTZ0FHanBQTDVWNTVkZVV0dDk1RkNPSDdEUEFVQjBJb2w4dDE2ZExwcmRVdmgwTEJhTFR1emJmV0hUcFVJMGtTejZRRElVb2RYZE12djN4a2NYR1JMSk9ycjVuKzdydi9DZ1lEbEZMM3hzeTY3YWE3WjkrZXFJdVhsSlJ0ZVBjRGpESGZXNE13eXBsbWo1OTF2ZkRDOC9QeXdwOSsrdmt2eGsreGJRZGpEQUNPNHhpR3ZtckZpejE3ZG8vRjR1czNiTnl6WjYraXlJeHlySVQ2R2gwNTRzSk9uVHFFOGtLemJwLzk1S0svTnp3a2ZBcmhLQTVKSWpVMTBTZWZtSC90bEtzUEh2eCs2clEvckYvL2dTUVI0UHJVdUkrRzR6ZzllM1pmOXRJem5UcDMvT2lqajY4Y08xblhOUUN3TEt0NTg4SjMxNzlSV0ZqNC9zWVByLzMxakxwWUhBSGkrOWdpQUlTUTdUZ3ovM0REM1hmOTBURDBHMithdFdUcDh2ejhDQURVMWtadm5ERnQzdHg3RW9ua24rLzZ5K0tubDhxU3hEY2pjQ3VCTVZaWTJPekZGeFlQR2pUdzI2cnZoZzBmRzAra0pJbGJQODR0NTBBSW1hWmRXRmpRdjE5dklPVE5OOWV0My9CQnExWXRLS1UrdEtoQWlQVGxWenVmWC9MeW5JZnU3dGExYzhjTzdmWldWQVlEUml3V0h6Q2diMkZoczJ3dSsraWppNUxKZEl2aUlqK1NlWVNRYlR2UFBQdkNsVmRlZXZZNVo1ODM1TnlsLzNnRm9INEVNV1RJMlF4TG03ZHNXL3FQVjRxTENoSEMvbFFDK2Y3NzZvVUxGdzhjMEs5Rmk2SStmWHV2WGZkZUpDK1AxL2ZsbjVCaWpESEcxZFUxa2lSUjZ0aTJMNk1zeGtCVmxPcnFHZ0RBQkIvWjF5S0VDQ0Ztem96SDQ0cWl1Q05KUDJKd2g4clJhQjBtc3R1aC9CQUR4cGpJdGJWUnhwZzdwUGNqQUVxWnBpblJ1cGhsV2JxdThVKzYrVjZ1QVVtU2ZKMmZnY1BQcU5kZlhZbjRHb003T3BVa3lhTlZxQS9QMXhnb1paTEVPUTl0d0M5eCtLMk1VeW1sRVdKZzdHU2xuQTZWOEZNUWF5c0NUNFE0Qko3NHUvQW1PSFV3T21xUmdUTE9DMUkvQWlHT3BnY2pZQUNwSEhPY2VqMGdCS3FNTkJrNXZneXpUaFVoamlhR1lFamxHTUhRcjVNMnFMc2UxREZDVUZKbGZySTdVM25JQ3VtWSs1cjJxU1BFMFpRUURQRTA3ZDFCdTM1VXBGYzdWU0xJWFRDNWRBRFVKcHcxbnlXZjIxQ0hFQ0s0YWZRaHhORmtFQXlKRE8zVFNadDNiVkZBeDRuMFVWUEpxb3l1R3g0cHpwY2VYRjZOZkpwaC9XK0kwVXJUZ0JHa2M2eGJhM1hldFVXeWhPSnBTakFjK1k5U09Gam5qT29mbkRXdVdkYmsvQzdJcVFiWkJHVUtBQUNBTXBoMFVUaGs0S3pKcE9QdUEwSWdFNmhOT01QN0I4L3FvcVZ5RkRmNnZSTGlhQUlRZ3B6Rk9oVExBenJyeVF5VmlPY25HUUJHTUtKZjBLSFErRzJIRUVjVGdCRmtMZGEza3hyVThja0hxeGhCMW1TOTJpdk5Rc1N5RzFzZlFoeE5ob1JQZGIyTW5QSW4rU0xFSWZCRWlLTUpvQXdVQ1gxVmtVdm4yTW5UVE1wQVZWQkpsVm1iY0NUUzJLTlpJWTRtZ0RIUVpGVDZyYm1qTW1zby95WHRRQUR2YlVzeEJvMmZrUXB4TkEwSWcrT3dsemJHRVFLQzRZU3ZIbHNPNUFmdzVyTE1wdTNwb0liOWVaM3RaQWh4TkEyVVFsREhuNVprL3JLOFdsZXhLaVBiWVpRQ1pVQVpPQlFvaGNJdzJiWTNkOS9MMVJpakpoaklpdW56SnNTaEVETHdtczFKaDhMMW95S3RtMGsyclgrdFN5TEl0Tm43MjFMejM2aEpaS2dtSTQ2N0drNGRJWTZteEtFUUNlQjN0eWEzN01tY2Q0WnhlRlVXbFg2YjI3UTkvVVY1MWwyNGJ4SmxnQkJIaytOUUNPbzRZN0lWSHlmZStqVHBEbDRzbTJHTUFocG1jT0owcEhFUTRtaDZLQVdDSUJMQWpOVVBWblVGTWRhVXNuQVI0amd0WUFCSERtaWRwcGFGaXhpdENEd1I0aEI0NHBjNEdtZWw2T1NsTk0xcVZhUGozOWZrTHc1M3BPNmFMWEcvK0pGNDJSMjVyMXN5eGx5ekpWOWpBQUJLR1J5MzdjejkxYWM5dWtmaU90VzRlU3ozUklWelFvb1F3aGd6U25WZGR4eEhraVNmM295VkpNbHhIRTNUM0YrUDNNZE1DS2FVU1pJa3l6S2wxUDBrOXdBUUFnREVHTk4xbFZLSGtLUGUyQ0dFVU9yb3V1WmFoL20wTGtJSWNSeXF5REltbURGR2VMOHJ4azBjakRGWkpyVzEwWjI3U25xYzhiUExMeCs1OUlYbFgzMjFVMUVVN3BzNTNUYWpzTERaNUVtL2RDaFU3UHRtWDhVM3FxSTREdFUwOWN0dDIrdnFZbm1SOExScGs2ZmZNTk9xdHNDSERhV0U0RlE2UGVGWDQvcWMyUXNjYS9PV0x4cXNoV3piM3JKbDJ5V2pMajc3N1A3RGh3OWR1V3FOSDdaUGdCQUNCZ2hQbnpaRjFkVHZEeDdhc1dPWHBtb2N2eW5QbG9NeHdKZzh2MlRacUpFWEZ4Y1hMWHZwNmVlV3ZGeGRYU3Z6M1hHUEVIVWNUZE1tVDdxcWUvZXVDT2p6UzE1T3B6T1J2SkJEcWFacHBXVmZyMXo1OXZUcGs2OFljMGtrTDd6NnJYV0U4SGIyUVNobm1tZjA2RFp4d2xXR29aZVdscTlZdWFiQkZzd3dqRmRmV3pscDB2aVdMVm84L3RlNUE4N3FXMWIydGFMSTNBWEtHQnQ3NVdXREJnOVVaT25WMTFaVlZGU2R2czQrQUVBSXFhbU4zbm5IekZtMzM4VGRvdW80R0tYczVXV3Z6N2h4VmpBUWNLc2VZNXd6elhBb3VIelpzMmYxNzROZER6VmZ3bUFJSWVyUWVDSTUvZnFaYjYzWlVKQWZjZnN2MStIb3F2RmpIdi9yM0lCaFlJejlXbkJuREJCaWpIMzA3LzljTTJHNmFacDhuUzg0aXdQQTlUOU1EQjgrOU1iZlQrdld0VE1oUGxRTll3aWhmUlhmUFAvOHl5OHRlejBZQ01BUkhZZnI4WWd4dnZubUcwWmZPcUs0cUxsREhlNW1seGpqZENhelpmTzJ1UTgvVmxLeXgzVWthL2c3SVNRZVQ1elorNHpiYnJ1eGI1OWVtcVpTU3ZuR3dCZ2ptQnc0Y1BDZks5NSs0c2xuWEZOVXluVldsYjg0QUFCam5FeW1NTVlkTzdaemUwYStNR0FZNDhyS3FsUTZIUTZGNExpVUFtUGtPRFFlVHhRVkZSWVhOYmNkaCsrYXR4dEFOcHZkdTdkU1ZSVk4wMDdvUTVySlpDM0w2dENobmFvcWxGTHVNVWlFN0Q5d3NMcW1OaThjNXU0ekNUNkpBK3FIRHl5YnpkVTdHSE85T0hKdG4xU0ZFT0kxRW5ISFRaWmxXWmFGRUgvRE9OY29WOU0wUmluMXVDc1lZNFFnbTgxUnl2eXBCS1lvaWsvRE1mQlBIQUNBRUpJSThlOHRGY2VoL3pYNUlnUmpYenhBQVFBWUE4ZHhUdjY4dXU1VHZxVmV5SEVjLzJaVGZGbDRRd2hoakhJNU14YUwrM0Y5RjAxVE5VMWo3TVFtamhoanhsZ3ltVFpOMHkvTExJd05RNWRsMmV2QkpZUllsaFdQSjN4eVptS01xYXFpNjNyOVZCaHYrSXZEbllSSUpESnQyclFlY0ZaZjl5WnhUMGdKSWR1MjdTZ3RLMWRVUlZXVVk2b0dZNXhPcHhIQy9mcjE3dFN4dldsWm1Ic3lTRWdpa2Z6a1AxdWkwYnBRS0hqQzJ4K0x4UXNMQzRZT1BjOHdkT3B3VG9vWlk3SXNsNVdWZi9ubFRvUkE5MkVxaGY4TUthVVVZM3o3YlRkTnZlNmF3c0ptUHRrS01zYnE2bUlyVnJ3OVo5N0NaRElseTFKRG91Nm1pbDI2ZEhyZy9qc0duWE5XSUJCa1BuUXJDQ0V6bDZ1c3JKb3o3NityMzN4SFZkVWp2eVpDS0pjekowNFlmK3N0TTFxM2JxbXBpbGRlOGhPalNDUVNIMjc2K043WmN5dS8rVlpUVmI3NjRKeHp1T1BZNTU5N2ZQd3ZyOHlsczdsY05wZmozNnE3SnBPQmdDSEw4bWVmZlQ1NnpBUUFRQmpYanpEVDZTNWRPcjN6OWl2aHZIREdvV1l5eWJmMGVpaVRERjJXU05Bdy9qUnI5b0xIRmpjdmJPYjZqVXFTVkYxZGM5ZWR0OXgxeisyNWRNYTI3VlFxamYzWkJ4ME9oekRHQjc4L05ITGsrRysvMjMrTVJuOGlQTVhodXVKUHVHYmNrMDg4bk11WkgzMzB5YU1MRnNWaWNZbXZIeWhDakZKWmxxZE5tM3pGbUVzQ3djRDgrWS9mLzhEOGdvSjhkN1V2bThzdGUvSHBDeTg2UHhxdHEzanR0ZjBmZm9nSjRYM1dDYUtXSFd6YnB1dlVxZUcyYmF4MFp2UVZFM2J0TGpNTUhRQlNxWFQvZm1lKzhmb1NSWkYzN1M2Yk0yZEJSV1dWTEV0Y3ZjOFJNRVlwR3p2MnN0OU1uUlNKaEZldGZ1ZTZxVGNHakFCbDNCb1BudDBLcFZSVmxYSGpMcGRrK2NzdmQweTU3dmVwWkVwVkZiNHpNM0M0ODVwKy9jeElYdDZsbDQwY1BYckU0c1hQWjdKWldaYVN5WFQvZnIwSG5YdFd4cUVWcjc2MmM5RWlKVDhmdUI5bkFZQXhqcFhzVGg4NE1QRFJSNHFLaTY0WWM4bldiUThIQWdZQVdKWTE5c3JMSXBGSTFUZFYwNmJmdkgzN3JuQTQ1UEMyOTBJSU1NWjMzSG1mSkpHYmJycisvUFBPN2RHOTI2NlNQWVorZ2ttWEh3ZFA3M1BicHVGd3FNMy90RWFFYk5qd1FTd1diMUhjM0RRdFA3b1ZXWllzeTFyOTF0clJvMGNVRlRVdkxpNHEzVk91cW9wcG1oMDd0ZzhFZzdYUnV2MGZibEx6ODRtcU1oOHllUWFnTlc4ZUt5dUxsNVEyYjlXcWE1ZU9ic2ZoZG5tZE9uY0FJbisyZVd0SnlaNldMWXY5T1BBRmdHRk1JalN5K3MyMTAzNHpPUzh2M0s1OTIyMWY3UWdZT3E4Q2VMWWNDQUdsMUxadGR3TEtIYlo0RFRWL0l1N2hXZVR3RVJadW9RQ0FFTElzeTgzK0VNR01Va1k5ajluNmlUREhRWVM0eDBLWmx2WEQvelBtenJ5NWt4eitWUUlBZGQ5SmNIOXlDK1Y0ZGY1WlVrTjhqV1B1REljUDdUcnExOFlwR0E2L1dYVGM2MWlOV1FsdUVjZFVBaGZFTzZRQ1Q0UTRCSjRJY1FnOEVlSVFlQ0xFSWZCRWlFUGdpUkNId0JNaERvRW5RaHdDVDRRNEJKNEljUWc4RWVJUWVDTEVJZkJFaUVQZ2lSQ0h3Qk1oRG9FblFod0NUNFE0Qko0SWNRZzhFZUlRZUNMRUlmQkVpRVBnaVJDSHdCTWhEb0VuUWh3Q1QveXl0MjVVNy9Pak41WDlzTW1zRVdKQXlDM2xoUGJXZnV4Q08xRUlmdTJ1NHl3T2QzY29BTGhtUzc1V0RjYllORTBBd0FRZmJXOU5YR3M5Wmx2SUgxY01GNFFRVU1ycVBUbU9zcmQyZjdVc2kxS0tzWStWUUFnMlRZc3gxbER6SE9HN2tScFpscFZNcGFqamRPL2UxWEVjMjNaOE1pMUJDTktaZEk4ZVAyT0EwdWwwSnBOMS9XZ3h4b2xFMHN6bFpGMFB0R2tiMjEyaU5XOE9mcGp0WVd4bk1sSWdZTFJxU1cwN0ZrczBQTGVNc1hnOFNXMnJZOGQyaHFHbjAxblh1NHg3Q0lUZ3VycDR0NjZkTkUzTFpuT3BaSXB2YlhQMlBxK3VydjNYdi81OVZ2OCtGMTU0L3N5YmIzajIyUmRjUXhXZU5ZTUFHRERHSnZ4cTNNUUo0Nm5qYk5tOGJlKytpcnk4c09OUXc5QS8rYytXeXNwdlc3ZHIwMjNxMU15QkE3R3lNbC9hRDhha1FPQ01HVFAwbHEyb2FhNWQ5NzdiU3JyZUlldld2ZitMc1pkMTY5YjV2dGwvdXYrQitZbEVFbU91bFFBQUFKVFNuLzk4OEcxL3ZCRWhWRjYrYjh2bld3M2RPSDN0clNtbGhxR3ZYZk5xMTY2ZFU2bjA5aDI3b3RFNmlVZ2NYYmtRSUlkU1hWUDc5T21sNjNvNm5SbytZbno1MS90VVZYRjkzR0t4K0xoZlhMNWs2YUpZUEpGTkp1T2xwZnk5cFJGUTJ6RmF0VFJhdG1xV24vL2E4dGVuVHY5RE1CQTQ3STJQczluc2l5Lzg3ZExSbzFMeGVIbjV2bStxdnBObDN0NW9EQkJDZmZyMERBWUR1cTVmZGZYVXRXdmZDNFdDcDY4NE1NYXBkTHJ2bWIzbXpybG53SUMrUkpZQlNRQjgvYTNkcXpuTXRrcEt5dSsrNTZGMTZ6Y2U2UzZORU1ybGN0T25UYm4xbHQ4VkZqWmprdVRQa2IySU9oYk41VmFzZnVldXV4K3FxWW02TnNWUTcxaVhhOW15YU02RGQ0OGNlWkdpcW9CbDNwWGdRcGx0SFRod2NON0RqeTladXN3OXdZUGoxZm1iMUJLQzQvRmtPQndhYy9uSTg4NDdGMlBDR09Qc05BbU1FTEo1OHhjclZxNnBxdm91LzdBamZRTVlvOXJhdXI1OWU0KzVmRlMzTGgxTjAwSjhzMElHaEpCWVBMNTIzY2ExNjk2VFpmbVlReEZjUjBQRzJDV2poZzBiZGtFZ1lEaThMYllwWTRvaTc5cFZ1bkxWbXUzYmR4VVU1SE8zbXZURndaZ1FiTnRPUEpIazYvNTVESlRTUUNDZ3Fzb0pQV0lsU1VvbVU3bGN6cWVNR0FEY01VSmVYdmlFeGoxdWt1RTYxUG8zYXFPVWFwb1dDQml1a1NGZi9MSzNkcDJmL0xqeWtkQ1RXanE1MWxOK3gzQnkzM0h1dzh2amNROHM4K1BLL3A0cjY2dnAwU25lZVA5aWNFM0ltalFFZnljYmZSR0g2L2xkVnhkenZjejhBQ0d3TE5zd2RGM1Q3Qk4zS3lTUlNGcVc3Wk9Gc2pzQlJpbk55d3U3UHgvekFkZlh1N1kyU2doQm1QKzVJdUJPTE5tMnFzakJZTkNQYm9YL3pTTUV1NTdmMTA2NWVzamdjekRHakh1aXpoZ21aTXVXcmErOXRtcFArVjdYbnZiSXZ5T0VEbFhYRGg0MGNPd1ZsM2J1N0VkQ3lnZ2g4VVJpM2ZxTksxZXVRUWpWSDdkekdJeHhKcE1oaEV5YWVOV3dpK3NUVXM3ZTU1VEppbHhTVXZiR0cyOSt0dm1MZ29JSWY3OVgzc2Q0NFVRaU5lamNBZlBtM3R1clZ3OHNTWUI4YWp3Y1p0djc5bFhPdm0vZVAxZThmY3o0M3JLc21UZi9kc2J2cHViblI0RElQaDNPQ05TeVRIUERoZzl1bTNYdi92MEhHNDdrY1kvaGFkKyt6ZnlINzd2ZzU0TWxXUVlzK3hJQU1MQ3Q2cHFhQlFzWFAvbTN2K3U4NTJGNWlzTTlHREdTbDdmMm5WZmJ0MitiVEthMmZMNjF0cVpPa3JpNlN5T2dsT3FhZHZiWi9RT0JnR25tUmwzNnk1MDdTelZOYlpnRW16aGgvT0tuRjZUaXlkcmEyczgyYitWK1doUkNZRnAycDQ3dHVuWHJITXpMVzczaXJTbS9udEV3Uis0dUl5eGY5dXpGdzRZbTQvRWRPMHNxSzZwa21lc3BxcWgrckRSd1FMOUlKQzhRTUNaTi91M0tWV3RPMzBrd1NTTFYxYlZ6SHJyN3BwdXVqOVhGN3JsMzd0Si9MR2VNSVFUY08zM0cyUERoUTU5NGJHNVJjZEdhZHpaTW1IaDlPQnhpakRtT1l4ajZoblgvYk5PMjlmYnR1NlpOdjdtMGRJODcxOEt4ZElTQU1hYnIrbjJ6WjAyZWRMV2l5TCsrN3ZjclY3MFRpZVFCUURSYU4zSEMrRVZQenM5bXNrODlzL1RCaHhhWVpvN3pHZ0lBQUZCR2UvWHM4ZXpUQzd0MjdWeGF1bWZFcUhHT3d6RG1kcDRYVDN0cnkzSUtDaUpEaHB5RE1GNi9mdU5UVHk4cEtpcDBSYzY3WFVjWW81V3IzaDV3VnQ5WnMyN3UwNmRYeHc3dHFyN2JiK2g2UEo0WU9uUkk2OVl0YmR1ZU0yZkI5dTI3V3JZczVuN0tGV1AxZmNjRER6d3laUEE1UFh2MUhIYngwSldyM2dFQWQvRnYyTVVYWUNMdjJMbnR3WWNXRUlJamtRaWxsUHZBZ2hDeWVjdlcrWTg4L3RSVEM5cTNiOXUvZjUrTkgvdzdMeHppOVgzNW5pdkxKRWsyZEIwVHNtZlAxMFNTTU1hV3hUK0xCZ0FBWXVoR1dWazVBcVpwcW51MHNmdEFHNGFocWtwdFRiU2k0cHRRS0dUYnZoeDBSU25WZFRVZVQzNVQ5VzN2dnYxY1Mzd1hoSkFSTUxDa1ZGWldtYVlaaVlUOUdFb0FBR01RRGdYMzdxdk1aWE9Hb2V1Nnp2Z2RtUURjMytkb21KQng3NWF2OHh5VVVrVlIzRUtQTE1pZEdVTVl1Y2VWK3hrQXd4akxzZ3pBam5sWUhjY0JZTElzKzNGbzQ5RXgwSVpTdUg5Wkg2ZVdmYnJ5cVpmU09MN2pKM3p6RFIxK1BhelJ2TS85UUx4REt2QkVpRVBnaVJDSHdCTWhEb0VuUWh3Q1Q0UTRCSjRJY1FnOEVlSVFlQ0xFSWZCRWlFUGdpUkNId0JNaERvRW5RaHdDVDRRNEJKNEljUWc4RWVJUWVDTEVJZkJFaUVQZ2lSQ0h3Qk1oRG9FblFod0NUNFE0Qko0SWNRZzhFZUlRZUNMRUlmREVMKzl6YUN6N2N6aHVZMW5qYkxaejhmSWRiL0pLNEFMZmpkU0FNVzZ3V2FLVUVrSzQyODI0dUVac2JrR0VrSVpDR1dPeVhPK1VRaW5GR1B2blcwY0lPZXpQL0VPaEFJQVFrdVY2NTBuSGNRamhhazl5VkFBWVk5VGdHTk5RS0M4NDIxdkhZdkY5RlpVLzY5NTF4SWdMLy9yRU05OS9YNjJxQ3VYdFF3cUFLS1VJb2JGWFhrWVpITmgvY1AvK0E0cWlVRXBWVlNrckswOGtrcUZ3YU96WXkrNjQ4MzdHSXR4M0dETUFpWkJvWGV5Qzh3ZjNPYk1uT09hdTNhV0g3WXVSYmRzbEpXVWpSMXcwY0dDL1hyMTZiTjY4TlJ3T09wUnlyd1NFa1d2WHJCdEdYVFQ2ZGZsZVZWRTU2b092TVQ1WWx2M0tLeXN2dXZEOFRwMDZ2UGpDNG9VTEYwZnI2dmhhdGlGQWxGRkZscWRObXp4NDBFQUU3SjhyM3E2dWlSWVVSQnpIMFhYOXl5OTNiTnIwOFNXWERQdk4xRW1TSksxK2N5MWZmMjBBd0FqbFRLdGJ0MDYzM2ZyN1lEQjQ0TURCVmF2V3VOWkNBS0FvOGh0dnZEbHh3dmhJSk8vWnB4Zk9mK1NKdmZzcUZGbW1QQ3NCR0FDbGJOd3ZSays0Wmh6QjZMMzNQOXhkVWhZTW5xN09QZ0JBQ0k3V3hSY3ZlbVR5bEt2TmJNNnliTXV5K1BlN2pHRkNORTJWSkduVHB2OGJPKzdhQnR0Q2pIRTZrMm5mcnMzYmJ5MHZMbW9PREZMcE5PZlM2ME5ndXE2NVBjak1XKzc4MjFOTG1oYzJzK3VQMTVDcXEydHV2V1hHZzMrNTB6Uk5TbWsybS9NcCtUQU1IV05VVWZudEpaZiswbTJuZVQ2SGZNWGhkc0MyYlUrOWJ1TDEwNmUwYUZIRS9hbDFZWXpWMU5TKzh1cXFSLy8zU2N1eUNQbkIyQWxqbk12bFdyVnFNZnZlUDUxLzNqbDU0VEJsalBPdFlZQXd5bVp6NVYvdmZXak93ZzBiTmhxR2NZeWJZRHFkR1gzWmlOdHZ1N0Y5KzdhcXFqREsyZDZJTVVBSXhXS3g5OTc3OEw0SDVoODZWSzJxS3Q4T2xMK0RzWHVtUkNxVkxpb3E3TnUzTjBiSUQya1FRclp2MzFWUldhWHJtaXhMeDZTOXJ2VzRiVHM5ZW5ScjM3NHQvOWFMTVV4SUtwbmF2R1ZiT3AwT0JnUEhQNjhJb1dReUZRb0YrdmZyb3hzNjVXNDF5WmdzeStYbGUzZnZMbE1VbWJzeXdDZDdhNFFReHNnMDdVd213L2diZ2dFQ1lBeDBYVHVKZjVBN1NNbGtNcVpwOFRZVHJBOEFZeHdJR0JoanI3dmllc0NuMHhuWEVNeVBHRlJWMFRRTmdQa3hLdlRMK3h6OHR6OC91Zkc1aTYvMjU2Zml0SVJjY3pzZlk2QStUUmFBcjk3bnJ2R2pmOWMvRlh6MUJEc1ZHQUJyNmhoK05HTDZYT0NKRUlmQUV5RU9nU2RDSEFKUGhEZ0VuZ2h4Q0R3UjRoQjRJc1FoOEVTSVErQ0pFSWZBRXlFT2dTZENIQUpQaERnRW5naHhDRHdSNGhCNElzUWg4RVNJUStDSkVJZkFFeUVPZ1NkQ0hBSlBoRGdFbmdoeENEd1I0aEI0OHY5Ri9PTHNXTjM1NkFBQUFBQkpSVTVFcmtKZ2dnPT0iLCAic2l6ZXMiOiAiMTgweDE4MCIsICJ0eXBlIjogImltYWdlL3BuZyJ9LCB7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUNBQUFBQWdDQUlBQUFEOEdPMmpBQUFGcjBsRVFWUjRuTDFXelpNVVJSWi9MN09xSzZ1cXU3cG5KZ1kvR0taUmlIRUpFQWcwQ0ZBUVZsUlFReThlZFBlMC84anVQN0lYajRZM2pRbFV4dkRqQm9xSURJem91SWdjV2thZ3BTdTdQaklySzk4ZXFxZW5waEV1ZnJ4VHhzdVgrWHVaNy9jKzhLRXRqOEtmS2V4UHZSMEFuRWxBaGdCWTF4QVJFVEUyNllxMUZoRVI4Vjc5ZlFFUU1VMHpZMHBFQkNBQUpDTGZGNXh6S1ljRVZMc013ekF3WlptbFdkMlljKzc3WXRPZDR4Z2dvakZtMTY2RjZhbU9LVXNFSkNDSE95dmZmamNZeEFjTzdITWR4eEloQUNCWWF5OWN1QlFFL3A0OXU4cXlSQnpkSHNmeXlwV3I5ZWVPQUJoamFacnUzYnY3MkxGbkwzNjlMSHhCUkdSdEVBYlRVNTFidCs1czJUSjc3ZHAxejJzQWdOYkYvUHpXd1VBMlcyR2FaaktXZ01nWnkvSjg3NU83dnp6LzlkbXo1NXZOc1BxcmpTOHl4a3hQVFYyOHVMeDQrc05XTTZxMkVmR2YvM2hqZG5ibXpOS24zNi8rNEFzZkFKUlcyK2EydnZyS1MwVlJ2UC8rQnpKUlRaOFhKU2JKSU0veTZabnBzdHdJd3daQTlVVis0RWZOcUJXMUtnRE9HQ0lXaFdtMW11MG9Fa0lBZ05KZUZMV01NUXhCQksyOU8xci9mbXYyOG8zaVAyLy81QWQrYVV3OThKTkJKcUxTanFTdXR6Vmx0VUJFQk1wVnVXdE83T2syUW9HaFI4WllyN0dKVjVzQWlNaGFnczFpTFRGR1JEUmhTVVNscFVEZzRoZEQzMlAvKzluY2taWXpzSnN0bmZvWngzSEMwRWZFRVEySUhJY0hnVUJBSVR4RTVJd0JBRU1VbnVkNUhoRjVEVmNPaS85K0ZEZGM3cmtvaE04ZFh2ZG14S0lxQUZOVG5WT25UcWhjQVNJQ1dHdUR3UC94K28xZTcrYVJvNGZqV0ZiQTF0b29hcDA3KzJXbjNYN2lpWjFKa3JvT0l3SlQyaUR3bHo3K2ZHM3RGOWQxS3hobjdEN25mRENJYjkrNk16czdVeGlEZ0l3eFJPejFidlorWHFNOG53bEVkUVlCeTBMM2VtdHBraTBzN0hCY3B3cWZjQnY5L3QxKy8xZkhjY2FQMk1nREtZZEhqeHhhV05oNVp1bVRWck5waWNpUzczdFBIM3lLOHZ4ZklldXQvdUFLQVFCR3FZZTN6NzlqR2hubnk5OWNqZ2VTY2NZUTVYQjQvTmlSbTJ1L25EbnphYlRPdzNxUXlYR2NhejllWDEyOUZrV1J0U1VBTXNTRnZ5M01CSDV2OWZ1YlA5MXdQUThBak5aV2EzZm43dHRKdHJKeVZha0NFUmpqVXNaelc3ZTJPOUdEV0NSRzRvM3pnREZHUks0UXJ1ZFZBSWpvQ2tFRWpLSHYrNGlzNGtWUkNDRzhDYjc5dGVVYUViWFdTbW10ZFdrdEFqQkVheTBDR0tXTTFsVnhObG9YU2xVMFUwcHByYXRhcEpSV1NqZTh4bjBCckxYYnUvUGJ0ajFhaFlpSWhPZEZVYXNzaW9lM2Q2M1c2MEhXajJ5ZnR3eWJZZmo0WTkwNEhqTE9HRExabHQzdVhMOS9kNVBUOVphSmlDKytjTHpUaVVibG1zanpHdWUrK0tyWFczdno5Wk11b2wybktURjhkM0dwMDRtT0hqbWtWUFV5WW93UGsyUnA2Yk9pS01hTnlCbGZYWlpscTlWc3RzTENHQ0FnR0pXSFRydWRKbG5PK08wMFk4Z0F5QkkxdzZEVGlUcWROaUNXMWpKRUFMRFdOTU1nRElONkttemtRUnpMRTg4L056MHo5ZDU3cDl2dHFDd3RBTG11Ky9wckx4UFpieTVkV2JseTFROThBTWlWMnZGWTkrREJwd0R3OUFjZnAybUN5RGhqZ3pnK2RmSkVhZTNpNGtmdGRqU1pCNGhnclIwTVlxVjBucXRxVzJ1VEpJbmpPSEVzbGRiSUdBQW9yV001VkVxWHBVMlNSR3RkMFZSclBSakV3aGYxUm4xdjAyZTRMZ0RBMktoZ2pQWFZmNjRyc1c0LzF0K1hSVVJVR1kyYmFyV29wb3F4bm8yeUQ4YnI4YW1xbzl3UGdEam5XWjdMb1VURXFsUUFqc3E0bE1NNGxrVlJBR0N1bFpSRHpwa3hObzZsMXJvcUZiR1VXWmFKelZQRkJrQmw4Y3poZzNtV0I0RlBsaXpaSUFoODMrLzNmejErL05tNXVVZUVWN1ZNM2UzT0RaT2tHUVluWC9yN0lKYWNNV1NZcGRtQkEvc3VMYS84eGxSUmliVjIvNzQ5VTdXeHhYV2M1Y3NyL2Y3ZHc0ZWU1bnk5a3lBQzBkbHo1OE13M0wvL1NXTU1JZ0lSNDF4S2VlSENwWG9ZY0dJMlRkT3NtblBHVWZGOTRUak9jSmhNMENFTUEydHRPaHE4UnNhY3N5QUk2bWFUQVBlT2lIL2s2SGp2OW9QMUZmWnYybTk0L09EdDN5Ly9CNDlFUWVMTkJkaElBQUFBQUVsRlRrU3VRbUNDIiwgInNpemVzIjogIjMyeDMyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIn1dfQ==">
+<title>数独 — 隙間時間にひとマス</title>
+<style>
+  :root {
+    --bg: #EAE7DC;
+    --bg-panel: #F5F3EC;
+    --paper: #FBFAF6;
+    --ink: #26241F;
+    --ink-soft: #5B584E;
+    --ink-faint: #948F80;
+    --line-thin: #C9C4B4;
+    --line-thick: #3A362C;
+    --user-num: #2E5C8A;
+    --accent: #A73B32;
+    --wash: rgba(198, 146, 54, 0.20);
+    --wash-strong: rgba(198, 146, 54, 0.36);
+    --same-num: rgba(51, 133, 121, 0.22);
+    --card-shadow: 0 1px 0 rgba(38,36,31,0.06);
+    --c-easy: #5C7F5A;
+    --c-easy-soft: rgba(92,127,90,0.15);
+    --c-normal: #3B6EA5;
+    --c-normal-soft: rgba(59,110,165,0.15);
+    --c-hard: #B4762C;
+    --c-hard-soft: rgba(180,118,44,0.16);
+    --c-extreme: #A73B32;
+    --c-extreme-soft: rgba(167,59,50,0.15);
+    --font-display: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "Noto Serif JP", serif;
+    --font-body: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17161A;
+      --bg-panel: #1E1D22;
+      --paper: #232227;
+      --ink: #EDEAE0;
+      --ink-soft: #B6B1A2;
+      --ink-faint: #75705F;
+      --line-thin: #3B3A3D;
+      --line-thick: #C9C4B4;
+      --user-num: #7FB0E8;
+      --accent: #E08A7D;
+      --wash: rgba(216, 168, 84, 0.24);
+      --wash-strong: rgba(216, 168, 84, 0.40);
+      --same-num: rgba(101, 196, 182, 0.26);
+      --card-shadow: 0 1px 0 rgba(0,0,0,0.3);
+      --c-easy: #86AC82;
+      --c-easy-soft: rgba(134,172,130,0.18);
+      --c-normal: #7FB0E8;
+      --c-normal-soft: rgba(127,176,232,0.16);
+      --c-hard: #D99C55;
+      --c-hard-soft: rgba(217,156,85,0.18);
+      --c-extreme: #E08A7D;
+      --c-extreme-soft: rgba(224,138,125,0.18);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17161A; --bg-panel: #1E1D22; --paper: #232227; --ink: #EDEAE0; --ink-soft: #B6B1A2;
+    --ink-faint: #75705F; --line-thin: #3B3A3D; --line-thick: #C9C4B4; --user-num: #7FB0E8;
+    --accent: #E08A7D; --wash: rgba(216,168,84,0.24); --wash-strong: rgba(216,168,84,0.40);
+    --same-num: rgba(101,196,182,0.26); color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; overscroll-behavior: contain; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    touch-action: manipulation;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  button {
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    touch-action: manipulation;
+  }
+
+  #app { min-height: 100%; display: flex; flex-direction: column; }
+
+  .screen { display: none; flex-direction: column; min-height: 100%; padding: 18px 16px 28px; max-width: 520px; margin: 0 auto; width: 100%; }
+  .screen.active { display: flex; }
+
+  /* ---------- Home ---------- */
+  .home-header { padding: 10px 2px 4px; }
+  .home-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(34px, 10vw, 44px);
+    letter-spacing: 0.06em;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .home-tagline { color: var(--ink-soft); font-size: 14px; margin: 6px 0 0; letter-spacing: 0.02em; }
+
+  .continue-card {
+    margin-top: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line-thin);
+    border-radius: 4px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+  }
+  .continue-card:active { background: var(--wash); }
+  .continue-left { display: flex; flex-direction: column; gap: 3px; }
+  .continue-label { font-size: 12px; color: var(--ink-faint); letter-spacing: 0.04em; }
+  .continue-value { font-size: 16px; font-weight: 700; }
+  .continue-arrow { font-size: 20px; color: var(--ink-soft); }
+
+  .diff-grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .diff-card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line-thin);
+    border-radius: 4px;
+    padding: 18px 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .diff-card:active { transform: translateY(1px); }
+  .diff-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--c);
+  }
+  .diff-name { font-family: var(--font-display); font-weight: 700; font-size: 21px; margin: 0 0 10px; }
+  .diff-progress-track { height: 4px; background: var(--line-thin); border-radius: 2px; overflow: hidden; }
+  .diff-progress-fill { height: 100%; background: var(--c); border-radius: 2px; }
+  .diff-progress-text { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); }
+
+  .home-foot { margin-top: auto; padding-top: 26px; font-size: 12px; color: var(--ink-faint); text-align: center; }
+  .sync-line { text-align: center; font-size: 11px; color: var(--ink-faint); margin: 6px 0 0; min-height: 14px; }
+
+  /* ---------- Select ---------- */
+  .topbar {
+    display: flex; align-items: center; gap: 10px; padding: 6px 2px 4px;
+  }
+  .back-btn {
+    background: none; border: none; color: var(--ink-soft); font-size: 15px;
+    padding: 8px 4px; cursor: pointer; display: flex; align-items: center; gap: 4px;
+  }
+  .back-btn:active { color: var(--ink); }
+  .topbar-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; flex: 1; }
+  .topbar-badge { font-size: 12px; padding: 3px 9px; border-radius: 20px; font-weight: 700; }
+
+  .select-sub { color: var(--ink-soft); font-size: 13px; margin: 10px 2px 16px; }
+
+  .puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .puzzle-btn {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-thin);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .puzzle-btn .pb-time { font-size: 8.5px; font-weight: 500; color: var(--ink-faint); margin-top: 1px; }
+  .puzzle-btn.in-progress { border-color: var(--c); border-style: dashed; }
+  .puzzle-btn.done { background: var(--c-soft); border-color: var(--c); color: var(--c); }
+  .puzzle-btn.done::after {
+    content: "✓";
+    position: absolute; top: -3px; right: -3px;
+    width: 17px; height: 17px; border-radius: 50%;
+    background: var(--c); color: var(--paper);
+    font-size: 10px; display: flex; align-items: center; justify-content: center;
+  }
+  .puzzle-btn:active { transform: scale(0.94); }
+
+  /* ---------- Game ---------- */
+  .game-topbar { display: flex; align-items: center; gap: 8px; padding: 6px 2px 2px; }
+  .game-title { flex: 1; font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+  .timer { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 700; color: var(--ink-soft); background: var(--bg-panel); padding: 5px 10px; border-radius: 20px; }
+
+  .board-wrap { margin-top: 16px; display: flex; justify-content: center; }
+  .board {
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    background: var(--paper);
+    border: 2px solid var(--line-thick);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .cell {
+    background: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(15px, 4.6vw, 22px);
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    position: relative;
+    border-right: 1px solid var(--line-thin);
+    border-bottom: 1px solid var(--line-thin);
+  }
+  .cell.given { font-weight: 700; color: var(--ink); cursor: default; }
+  .cell.user-num { color: var(--user-num); font-weight: 700; }
+  .cell.in-line { background: var(--wash); }
+  .cell.same-num { background: var(--same-num); }
+  .cell.selected { background: var(--wash-strong); box-shadow: inset 0 0 0 2px var(--accent); z-index: 1; }
+  .cell.edge-r { border-right: none; }
+  .cell.edge-b { border-bottom: none; }
+  .cell.br-r { border-right: 2px solid var(--line-thick); }
+  .cell.br-b { border-bottom: 2px solid var(--line-thick); }
+
+  .status-line { text-align: center; min-height: 20px; margin-top: 10px; font-size: 13px; color: var(--accent); font-weight: 700; }
+
+  .numpad { margin-top: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .num-btn {
+    background: var(--paper); border: 1px solid var(--line-thin); border-radius: 6px;
+    padding: 12px 0; font-size: 19px; font-weight: 700; color: var(--ink); cursor: pointer;
+  }
+  .num-btn:active { background: var(--wash); }
+  .num-btn.erase { color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+
+  .complete-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--paper);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+  .complete-btn:active { opacity: 0.85; }
+
+  /* ---------- Clear overlay ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(20,18,15,0.55);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    z-index: 20;
+  }
+  .overlay.active { display: flex; }
+  .overlay-card {
+    background: var(--paper); border-radius: 6px; padding: 30px 26px 26px;
+    max-width: 340px; width: 100%; text-align: center;
+    border: 1px solid var(--line-thin);
+  }
+  .overlay-stamp {
+    width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--accent);
+    color: var(--accent); font-family: var(--font-display); font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+    transform: rotate(-8deg);
+  }
+  .overlay-title { font-family: var(--font-display); font-weight: 800; font-size: 22px; margin: 0 0 6px; }
+  .overlay-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 4px; }
+  .overlay-best { color: var(--ink-faint); font-size: 12px; margin: 0 0 20px; }
+  .overlay-btns { display: flex; gap: 8px; }
+  .overlay-btn {
+    flex: 1; padding: 12px 0; border-radius: 6px; border: none; font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+  .overlay-btn.primary { background: var(--ink); color: var(--paper); }
+  .overlay-btn.secondary { background: var(--bg-panel); color: var(--ink); border: 1px solid var(--line-thin); }
+
+  .data-transfer-row { margin-top: 14px; display: flex; gap: 4px; justify-content: center; }
+  .link-btn {
+    background: none; border: none; color: var(--ink-soft); font-size: 12.5px;
+    text-decoration: underline; text-underline-offset: 2px; cursor: pointer; padding: 8px;
+  }
+  .modal-textarea {
+    width: 100%; min-height: 108px; margin: 12px 0 0; padding: 10px;
+    border: 1px solid var(--line-thin); border-radius: 6px;
+    background: var(--bg-panel); color: var(--ink);
+    font-size: 12px; line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    resize: vertical;
+    -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+  }
+  .modal-msg { font-size: 12.5px; color: var(--ink-soft); min-height: 16px; margin: 8px 0 4px; }
+  .modal-msg.error { color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="home-header">
+      <h1 class="home-title">数独</h1>
+      <p class="home-tagline">隙間時間にひとマス、頭のストレッチを。</p>
+    </div>
+
+    <div class="continue-card" id="continue-card" style="display:none;">
+      <div class="continue-left">
+        <span class="continue-label">前回の続き</span>
+        <span class="continue-value" id="continue-value"></span>
+      </div>
+      <span class="continue-arrow">→</span>
+    </div>
+
+    <div class="diff-grid" id="diff-grid"></div>
+
+    <div class="home-foot">4つの難易度 × 25問、全100問</div>
+    <p class="sync-line" id="sync-line"></p>
+    <div class="data-transfer-row">
+      <button class="link-btn" id="export-open-btn">進捗を書き出す</button>
+      <button class="link-btn" id="import-open-btn">進捗を読み込む</button>
+    </div>
+  </div>
+
+  <!-- SELECT -->
+  <div class="screen" id="screen-select">
+    <div class="topbar">
+      <button class="back-btn" id="select-back">← 戻る</button>
+      <span class="topbar-title" id="select-title"></span>
+      <span class="topbar-badge" id="select-badge"></span>
+    </div>
+    <p class="select-sub" id="select-sub"></p>
+    <div class="puzzle-grid" id="puzzle-grid"></div>
+  </div>
+
+  <!-- GAME -->
+  <div class="screen" id="screen-game">
+    <div class="game-topbar">
+      <button class="back-btn" id="game-back">← 戻る</button>
+      <span class="game-title" id="game-title"></span>
+      <span class="timer" id="game-timer">00:00</span>
+    </div>
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+    </div>
+    <div class="status-line" id="status-line"></div>
+    <div class="numpad" id="numpad"></div>
+    <button class="complete-btn" id="btn-complete">完了</button>
+  </div>
+
+</div>
+
+<div class="overlay" id="clear-overlay">
+  <div class="overlay-card">
+    <div class="overlay-stamp">完成</div>
+    <p class="overlay-title">クリア！</p>
+    <p class="overlay-sub" id="clear-time"></p>
+    <p class="overlay-best" id="clear-best"></p>
+    <div class="overlay-btns">
+      <button class="overlay-btn secondary" id="clear-to-list">一覧へ</button>
+      <button class="overlay-btn primary" id="clear-next">次の問題</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="export-overlay">
+  <div class="overlay-card">
+    <p class="overlay-title" style="font-size:18px;">進捗を書き出す</p>
+    <p class="overlay-sub">この文字列をコピーして、もう一方の端末に貼り付けてください。（自動でコピーできない場合は、文字列を長押しして「すべてを選択」→「コピー」）</p>
+    <textarea class="modal-textarea" id="export-textarea" readonly></textarea>
+    <p class="modal-msg" id="export-msg"></p>
+    <div class="overlay-btns">
+      <button class="overlay-btn secondary" id="export-close-btn">閉じる</button>
+      <button class="overlay-btn primary" id="export-copy-btn">コピーする</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="import-overlay">
+  <div class="overlay-card">
+    <p class="overlay-title" style="font-size:18px;">進捗を読み込む</p>
+    <p class="overlay-sub">コピーした文字列を貼り付けてください。含まれる問題の進捗だけが上書きされます。</p>
+    <textarea class="modal-textarea" id="import-textarea" placeholder="ここに貼り付け"></textarea>
+    <p class="modal-msg" id="import-msg"></p>
+    <div class="overlay-btns">
+      <button class="overlay-btn secondary" id="import-close-btn">閉じる</button>
+      <button class="overlay-btn primary" id="import-apply-btn">読み込む</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PUZZLES = {"easy":[{"givens":"001089704547106309090450010175293408086700093000800571050008020062540030700602005","solution":"621389754547126389893457612175293468486715293239864571354978126962541837718632945","clueCount":45},{"givens":"010006957053700086000845030182003500060058300305190008028600790700081245491570003","solution":"814326957253719486679845132182463579967258314345197628528634791736981245491572863","clueCount":45},{"givens":"520047001079065080086210500317000049602103058900476120204631800060982000001004006","solution":"523847961179365482486219537317528649642193758958476123294631875765982314831754296","clueCount":45},{"givens":"200456001457001280196070004845123060700600403063045800020000005684000009071932640","solution":"238456791457391286196278534845123967712689453963745812329864175684517329571932648","clueCount":45},{"givens":"895040000120387400340002861750000906263009040081026357010000680530208700678100030","solution":"895641273126387495347952861754813926263579148981426357412735689539268714678194532","clueCount":45},{"givens":"012500003300009047080340062604753010703098406891400000048000791579012634000970008","solution":"412567983365289147987341562624753819753198426891426375248635791579812634136974258","clueCount":45},{"givens":"006071050908603721170090080000900004003714090540238100402087010085160302091005876","solution":"236871459958643721174592683817956234623714598549238167462387915785169342391425876","clueCount":45},{"givens":"468070309710409000250008607590740281021006075870510036000081003000004708005327094","solution":"468275319713469852259138647596743281321896475874512936947681523132954768685327194","clueCount":45},{"givens":"460021700200907400795004280006140830080703645000850912609400000020078169001269070","solution":"468521793213987456795634281956142837182793645347856912679415328524378169831269574","clueCount":45},{"givens":"007050009089034001614000050901040078053278196870901034240003980030500060700402315","solution":"327156849589734621614829753961345278453278196872961534245613987138597462796482315","clueCount":45},{"givens":"000371602700506000100200780501429076976103020032807009000902000640710200297638504","solution":"859371642724586931163294785581429376976153428432867159315942867648715293297638514","clueCount":45},{"givens":"300104275100090000480756301046027038208060049970340000004872950790000682005000417","solution":"369184275157293864482756391546927138238561749971348526614872953793415682825639417","clueCount":45},{"givens":"647082930890600725030000600019260073702039400360000009020300167173400598980100300","solution":"647582931891643725235971684419265873752839416368714259524398167173426598986157342","clueCount":45},{"givens":"100506000507432001203017050010075040006100805350648097745000080009763514601804070","solution":"194586723587432961263917458918375642476129835352648197745291386829763514631854279","clueCount":45},{"givens":"490783005320405790805600041009007086150268000687594013500071800760000009900006430","solution":"491783625326415798875629341249137586153268974687594213534971862768342159912856437","clueCount":45},{"givens":"050980400001063009389000600805607390027400006003158724008004903004895002912370048","solution":"256981437471563289389742615845627391127439856693158724568214973734895162912376548","clueCount":45},{"givens":"000284016204000350107590820010008967850007143700000285621040000493005600078032401","solution":"935284716284176359167593824312458967856927143749361285621749538493815672578632491","clueCount":45},{"givens":"050003917670000835839051002590107040068230090300940206905800003700004509080590674","solution":"254683917671429835839751462592167348468235791317948256945876123726314589183592674","clueCount":45},{"givens":"034680005158340602090100003380016450216500009470030020503490060801720500907005201","solution":"734682915158349672692157843389216457216574389475938126523491768861723594947865231","clueCount":45},{"givens":"004000571703451698080976304370080100400010000261004003000849210816020000942103085","solution":"694238571723451698185976324379685142458312967261794853537849216816527439942163785","clueCount":45},{"givens":"604501230000003058800042196010406782000308019078210003050867324043020000006034075","solution":"694581237127693458835742196319456782462378519578219643951867324743925861286134975","clueCount":45},{"givens":"590000820600700015103809064239400000006273000071605340962010007308527690710904200","solution":"597146823684732915123859764239481576456273189871695342962318457348527691715964238","clueCount":45},{"givens":"810025030005460000600891754008210305000580200501609008200050107750048690180072543","solution":"814725936975463821632891754498217365367584219521639478249356187753148692186972543","clueCount":45},{"givens":"000602005002957180017308009804571063005209801301860250470105300200700018100400076","solution":"948612735632957184517348629824571963765239841391864257476185392253796418189423576","clueCount":45},{"givens":"700040502392080674450037908027103480034805029060402150040700090200004067679000005","solution":"781649532392581674456237918527193486134865729968472153845726391213954867679318245","clueCount":45}],"normal":[{"givens":"300152000000008405000007238080600572065000000002509000070806000204901600836005920","solution":"348152796627398415591467238983614572765283149412579863179826354254931687836745921","clueCount":35},{"givens":"091040000002001006003800100000760592070130008240000307109008004604007081800406003","solution":"791643825582971436463825179318764592975132648246589317139258764654397281827416953","clueCount":35},{"givens":"800043000400902803206007500083290000000601089900080120008400706001000052040050930","solution":"879543261415962873236817594183295647524671389967384125358429716691738452742156938","clueCount":35},{"givens":"003158006004070983000000000060005032030026090402010075045000360308000204000504809","solution":"293158746154672983876493521769845132531726498482319675945281367318967254627534819","clueCount":35},{"givens":"060350000504600000390002000700000194000020500603905870016007000025003708937508020","solution":"268351947574689213391472685752836194189724536643915872816247359425193768937568421","clueCount":35},{"givens":"027090600090003002463870591049038000300906000206000037000300000608240010000010780","solution":"827591643195463872463872591549738126371926458286154937714389265658247319932615784","clueCount":35},{"givens":"000601009056200400320478500907580206268900000003000807002705000400000082001000650","solution":"874651329156293478329478561917584236268937145543162897682745913495316782731829654","clueCount":35},{"givens":"310040056000681309000500020923700001000800702000400060054070010806000005139200640","solution":"317942856542681379698537124923765481465813792781429563254376918876194235139258647","clueCount":35},{"givens":"500090247032007900000200000290070130370004020056320079000800010017632080080000090","solution":"568193247132457968749286351294578136371964825856321479625849713917632584483715692","clueCount":35},{"givens":"300901000059070341000054720105003004040007200060490003407180060000706000600042007","solution":"374921685259678341816354729185263974943817256762495813437189562521736498698542137","clueCount":35},{"givens":"000906008560008200309210465000100600090020003204683009700000030028000504103500006","solution":"472956318561438297389217465837195642695724183214683759756842931928361574143579826","clueCount":35},{"givens":"945860700630057004070490680396570040000000509014000300000009400409000006700006800","solution":"945862731638157924172493685396571248287634519514928367863719452429385176751246893","clueCount":35},{"givens":"100800450400000789387090621050980002030010000021603000608230005000140030000000908","solution":"192867453465321789387495621756984312934512867821673594648239175579148236213756948","clueCount":35},{"givens":"140302006283000007005080001030201769004605100000000200850410090060520070000708010","solution":"149372586283156947675984321538241769724695138916837254857413692461529873392768415","clueCount":35},{"givens":"965020000403500067007083000850060940004201800020000710100030008040800021600092070","solution":"965724183483519267217683459851367942794251836326948715172435698549876321638192574","clueCount":35},{"givens":"200000310390000820514200070462050003000020060000006902800604001157380096000001030","solution":"278965314396147825514238679462759183981423567735816942823694751157382496649571238","clueCount":35},{"givens":"430021080000597004000800520070060492901000007006400108590748000004006075600050000","solution":"435621789182597364769834521378165492941283657256479138593748216824316975617952843","clueCount":35},{"givens":"000291300100008007009045106710004090000003702025070810003000500007089230000357008","solution":"674291385152638947839745126718524693946813752325976814483162579567489231291357468","clueCount":35},{"givens":"510000402700030019000009750003108570100970040400056001007005190090081007641000000","solution":"519867432782534619364219758923148576156972843478356921837625194295481367641793285","clueCount":35},{"givens":"200000975031200806005070100000520610102300700009004003000002309000060450690050287","solution":"286431975731295846945678132473529618152386794869714523517842369328967451694153287","clueCount":35},{"givens":"410078002600000000207400508806010305570083001103005040301007600060000480700009003","solution":"415378962689152734237496518826914375574683291193725846351847629962531487748269153","clueCount":35},{"givens":"620850030000000700430067000580049000003001890040608002000482070095006408800900023","solution":"627854931158293746439167285582349167763521894941678352316482579295736418874915623","clueCount":35},{"givens":"865100402009000500030000008020070859001960020000503060300207605070094000900056047","solution":"865139472149782536237645918623471859451968723798523164384217695576394281912856347","clueCount":35},{"givens":"020000009000070040865040271709000105180400026600731904300007050000004000000659410","solution":"427518369931276548865943271749862135183495726652731984394187652516324897278659413","clueCount":35},{"givens":"600090470000085200510270036052003008004029000703000900000107080800030010301408509","solution":"628391475437685291519274836952743168164829753783516942296157384845932617371468529","clueCount":35}],"hard":[{"givens":"062500001100900000500780000006005070201030000053200004000000008000010030410379065","solution":"962543781187926543534781629846195372291437856753268194379652418625814937418379265","clueCount":29},{"givens":"003000006590027008020000030700009803300080002000106470687000050205000000000015020","solution":"173548296596327148428961735741259863369784512852136479687492351215673984934815627","clueCount":29},{"givens":"409000000000914208000300060000506001100200009900780035003620000008100006007400100","solution":"429867513356914278781352964834596721175243689962781435513629847248175396697438152","clueCount":29},{"givens":"000000807030000002007003406000800020001526004000009710603780009000400301002630000","solution":"159264837436978152827153496594817623371526984268349715613785249785492361942631578","clueCount":29},{"givens":"000007300073040060960000240000271800000980600098000501016002000000004010507090000","solution":"841627359273549168965318247654271893132985674798463521416732985329854716587196432","clueCount":29},{"givens":"000560028750008090006007000067002800095800007000100000689004300072000005000700600","solution":"934561728751328496826497513167932854295846137348175269689254371472613985513789642","clueCount":29},{"givens":"270450801010000040008030005700003029390860000005970003000500000037000000004090100","solution":"273459861519628347468731295786143529392865714145972683921587436637214958854396172","clueCount":29},{"givens":"907050060015837000020000000380200079106009023090001000500000086000700000030010900","solution":"947152368615837492823694715384265179156479823792381654571943286469728531238516947","clueCount":29},{"givens":"000184090000009030004000000007315040400000070900408100000200017702001000058067300","solution":"376184295581729436294536781867315942413692578925478163649253817732841659158967324","clueCount":29},{"givens":"060400039042010500009238000007002050006540700104309000000003018000890000000005000","solution":"861457239342916587579238146937682451286541793154379862425763918713894625698125374","clueCount":29},{"givens":"600009000510000090004080015000700000000004200208005301047800000860200034109003006","solution":"683519427512647893794382615431728569956134278278965341347896152865271934129453786","clueCount":29},{"givens":"729000403045700009308000000000028000000500271900000000000060000006083002004159036","solution":"729816453145732689368945127417328965683594271952671348831267594596483712274159836","clueCount":29},{"givens":"024030890000050000703290060001040070007100958060000103800904010000000500200080000","solution":"124637895698451327753298461981543276347126958562879143835964712476312589219785634","clueCount":29},{"givens":"010000005070890000020315600140000700000004290030020048200000009007008020008100067","solution":"613247985574896312829315674142589736785634291936721548261473859457968123398152467","clueCount":29},{"givens":"300010000004030028960420015000500070005000104003070609500089000830000001607000000","solution":"372815946154936728968427315416598273795263184283174659521689437839742561647351892","clueCount":29},{"givens":"300100640086720905070000000008006070000002800651000029004800001800600003900070000","solution":"392158647186724935475369182238916574749532816651487329524893761817645293963271458","clueCount":29},{"givens":"700501000809003000201007000000000390000000280000070500005008019080049700967025003","solution":"736591428849263175251487936672854391594316287318972564425738619183649752967125843","clueCount":29},{"givens":"009670210000030000070001005940080001702093580008020000000009030097004000500002800","solution":"439675218125938467876241395943586721712493586658127943281759634397864152564312879","clueCount":29},{"givens":"008000029010600008000820010806390000900400703000207080300000050081040000040070032","solution":"658731429412659378793824516876395241925418763134267985367982154281543697549176832","clueCount":29},{"givens":"901000032020030000000060410000000000016000040005010080509000061108296050070050308","solution":"961745832824931576357862419483679125716528943295413687549387261138296754672154398","clueCount":29},{"givens":"008002090070500000400900000500060010007100408000003000604008009735000042080405036","solution":"158342697973516284426987351592864713367159428841723965614238579735691842289475136","clueCount":29},{"givens":"710000005000050000304201008000006000070035000000182300200060013007000200008327406","solution":"712648935986753124354291678823476591471935862569182347245869713637514289198327456","clueCount":29},{"givens":"000005370010030042040007000070090003002074860100600000000521904000000000031740020","solution":"628415379715839642349267185476198253592374861183652497867521934254983716931746528","clueCount":29},{"givens":"001000030090506000700120080087005302530790000040000700950061003000000850000004020","solution":"821479536493586217765123984187645392536792148249318765952861473614237859378954621","clueCount":29},{"givens":"304000200900000084050007900179000062003000407040020090601290000000013000090000035","solution":"314589276967132584258647913179354862823961457546728391631295748785413629492876135","clueCount":29}],"extreme":[{"givens":"020007000060000010100040050050300060000400003000072000200010008605800020970006000","solution":"429157836563928714187643259751389462892461573346572981234715698615894327978236145","clueCount":24},{"givens":"000400000105300900090050000520000067006000008900008005060200800007080000000503010","solution":"732496581185372946694851273528934167416725398973618425361247859257189634849563712","clueCount":24},{"givens":"410000000000050600300080401000002100560900070900300000000008000005020300108700500","solution":"416293758827451639359687421734862195562914873981375264273548916645129387198736542","clueCount":24},{"givens":"083001700000000690000050000002003000000000000604580300008072009050049070400000060","solution":"583961724147328695926754138712493586835216947694587312368172459251649873479835261","clueCount":24},{"givens":"780190000000805007010000000403000005000040300000002040009060520000901004020000001","solution":"785196432294835167316274958473619285862547319951382746149768523538921674627453891","clueCount":24},{"givens":"040601000060000507109000360057800000000004002000000050200403800010050000500000020","solution":"345671289862349517179285364957826143681534792423197658296413875718952436534768921","clueCount":24},{"givens":"340000000000007006900600000000820000700060009004005083070000600060900010081050200","solution":"346519872812437956957682341195823764738164529624795183579241638263978415481356297","clueCount":24},{"givens":"400600000300480900000005072534000080000200700010000009100050004000900100000040005","solution":"429671538357482916681395472534769281968214753712538649196857324845923167273146895","clueCount":24},{"givens":"300020000104005060200007008009000006400000500500039700000000070753200000000010004","solution":"376128945184395267295647138839571426417862593562439781641953872753284619928716354","clueCount":24},{"givens":"004700385120000000000000040000060470008070500070034001005000900900082000001000000","solution":"694721385123458697857396142312865479468179523579234861245617938936582714781943256","clueCount":24},{"givens":"004000017200000050000627000000510000008036901060000040080002070405080000000000003","solution":"634895217297341856851627439342519768578436921169278345983162574415783692726954183","clueCount":24},{"givens":"000000000000010003965000000300009025006020070000800030621080000050000008080405001","solution":"132594786847216953965738412378649125596321874214857639621983547459172368783465291","clueCount":24},{"givens":"049005800600030000000700003420000000003602570070000000200004000000050908000019600","solution":"349125867657438192812796453426571389983642571571983246298364715164257938735819624","clueCount":24},{"givens":"700020905100076000006000107605000300090082000000600500001860000000100000300000040","solution":"784321965152976438936458127625719384493582716817634592541863279269147853378295641","clueCount":24},{"givens":"000200000006000053400706000300070400000104000000008006012093500030000000080420010","solution":"873215964126849753459736821361972485598164237247358196712693548934581672685427319","clueCount":24},{"givens":"000000900905400000000900387613000000000300000008500060107000600020050010050020800","solution":"381762945975438126264915387613274598592386471748591263137849652829653714456127839","clueCount":24},{"givens":"090018000000200005600000904040000038075000000000804020000041000000000809406700300","solution":"597418263134296785682573914241967538875132496369854127958341672713625849426789351","clueCount":24},{"givens":"001400630900000001005030090000901000000000060032700000600500074080340050000600000","solution":"871492635963875241425136798746981523198253467532764819619528374287349156354617982","clueCount":24},{"givens":"000508000004000560060020003300007000001009200020000900059000000700043805000002007","solution":"132568749874391562965724183398217456541639278627485931259876314716943825483152697","clueCount":24},{"givens":"000960001080050000902008000000090070701040203200700000400000700000000006003000125","solution":"375962841184357962962418357638291574751846293249735618416523789527189436893674125","clueCount":24},{"givens":"003000200050870309400000708105020000200000006000900000000098000000002500070463000","solution":"783649215652871349419235768195326487237184956846957123324598671968712534571463892","clueCount":24},{"givens":"300085000600000054000006009004000025001200940002710000009000600000100090000040002","solution":"347985216698321754215476389734698125861253947952714863489532671523167498176849532","clueCount":24},{"givens":"060000042000000800700902000008009200000004050000205609203806000070000016100000000","solution":"369758142524361897781942563658179234932684751417235689293816475875423916146597328","clueCount":24},{"givens":"900006200800040000060820090003000005000000020050300078000604000084000000507002009","solution":"941756283872943516365821794413278965798465321256319478129634857684597132537182649","clueCount":24},{"givens":"000001800510008000000030020080010309024000000790504000000000030000950001000007908","solution":"237491856516278493849635127685712349124369785793584612971826534468953271352147968","clueCount":24}]};
+
+const DIFF_KEYS = ["easy","normal","hard","extreme"];
+const DIFF_LABEL = { easy:"簡単", normal:"普通", hard:"難関", extreme:"激ムズ" };
+const DIFF_DESC = {
+  easy: "はじめての方にも。ゆったり解ける入門編。",
+  normal: "数独の基本を一通り使う、標準の手応え。",
+  hard: "候補を絞り込む力が試される上級編。",
+  extreme: "最少級のヒントで挑む、最上位クラス。"
+};
+
+const STORAGE_KEY = "sudoku_app_state_v1";
+
+function blankFilled(){ return "0".repeat(81); }
+
+function defaultState(){
+  const progress = {};
+  DIFF_KEYS.forEach(k=>{
+    progress[k] = PUZZLES[k].map(()=>({ filled: blankFilled(), completed:false, elapsed:0, best:null }));
+  });
+  return { progress, lastPlayed: null };
+}
+
+function loadState(){
+  let s = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) s = JSON.parse(raw);
+  } catch(e) { s = null; }
+  if (!s || !s.progress) s = defaultState();
+  DIFF_KEYS.forEach(k=>{
+    if (!Array.isArray(s.progress[k]) || s.progress[k].length !== PUZZLES[k].length) {
+      s.progress[k] = PUZZLES[k].map(()=>({ filled: blankFilled(), completed:false, elapsed:0, best:null }));
+    }
+  });
+  return s;
+}
+
+let state = loadState();
+
+function saveLocal(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+/* ---------------- cloud sync (Claude artifact db capability) ---------------- */
+// Keeps progress on Anthropic's servers, tied to this artifact, so it survives
+// even if iOS clears this site's local storage after a long period of disuse.
+// Falls back silently to local-only storage when unavailable.
+let db = null;
+let cloudReady = false;
+let writeQueue = Promise.resolve();
+
+function puzzleDocId(diff, idx){ return diff + '_' + idx; }
+
+function queueWrite(fn){
+  writeQueue = writeQueue.then(fn).catch(()=>{});
+  return writeQueue;
+}
+
+function setSyncStatus(text){
+  const el = document.getElementById('sync-line');
+  if (el) el.textContent = text;
+}
+
+function persistPuzzle(diff, idx){
+  saveLocal();
+  if (!cloudReady) return;
+  const rec = state.progress[diff][idx];
+  queueWrite(()=> db.doc('progress/' + puzzleDocId(diff, idx)).set({
+    filled: rec.filled, completed: rec.completed, elapsed: rec.elapsed, best: rec.best
+  }));
+}
+
+function persistLastPlayed(){
+  saveLocal();
+  if (!cloudReady) return;
+  queueWrite(()=> db.doc('meta/state').set({ lastPlayed: state.lastPlayed }));
+}
+
+async function loadFromCloud(){
+  try {
+    const snap = await db.collection('progress').get();
+    snap.docs.forEach(docSnap=>{
+      if (!docSnap.exists) return;
+      const m = docSnap.id.match(/^(easy|normal|hard|extreme)_(\d+)$/);
+      if (!m) return;
+      const diff = m[1], idx = parseInt(m[2], 10);
+      if (diff === currentDiff && idx === currentIndex) return; // don't clobber the puzzle on screen right now
+      if (!state.progress[diff] || idx < 0 || idx >= state.progress[diff].length) return;
+      const d = docSnap.data();
+      if (!d || typeof d.filled !== 'string' || d.filled.length !== 81) return;
+      state.progress[diff][idx] = {
+        filled: d.filled,
+        completed: !!d.completed,
+        elapsed: Number(d.elapsed) || 0,
+        best: (d.best === null || d.best === undefined) ? null : Number(d.best)
+      };
+    });
+    const metaSnap = await db.doc('meta/state').get();
+    if (metaSnap.exists){
+      const d = metaSnap.data();
+      if (d && d.lastPlayed && DIFF_KEYS.includes(d.lastPlayed.diff)) state.lastPlayed = d.lastPlayed;
+    }
+    saveLocal();
+    if (screens.home.classList.contains('active')) renderHome();
+    else if (screens.select.classList.contains('active')) renderSelect(currentDiff);
+  } catch(e) { /* keep whatever local state we already have */ }
+}
+
+async function initCloud(){
+  try {
+    if (!window.claude || !window.claude.use) { setSyncStatus(''); return; }
+    db = await window.claude.use('db');
+  } catch(e) { db = null; }
+  if (!db){
+    setSyncStatus('この端末のブラウザ内に自動保存されます');
+    return;
+  }
+  cloudReady = true;
+  setSyncStatus('☁ 自動でクラウドにも保存されています');
+  await loadFromCloud();
+}
+
+function fmtTime(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,'0') + ":" + String(s).padStart(2,'0');
+}
+
+/* ---------------- navigation ---------------- */
+const screens = {
+  home: document.getElementById('screen-home'),
+  select: document.getElementById('screen-select'),
+  game: document.getElementById('screen-game'),
+};
+function showScreen(name){
+  Object.values(screens).forEach(el=>el.classList.remove('active'));
+  screens[name].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+let currentDiff = null, currentIndex = null, selectedCell = null, timerInterval = null;
+
+function goHome(){
+  stopGameSession();
+  renderHome();
+  showScreen('home');
+}
+
+function goSelect(diff){
+  stopGameSession();
+  currentDiff = diff;
+  renderSelect(diff);
+  showScreen('select');
+}
+
+function goGame(diff, index){
+  stopGameSession();
+  currentDiff = diff; currentIndex = index; selectedCell = null;
+  state.lastPlayed = { diff, index };
+  persistLastPlayed();
+  renderGame();
+  showScreen('game');
+  startTimer();
+}
+
+function stopGameSession(){
+  stopTimer();
+}
+
+/* ---------------- HOME ---------------- */
+function renderHome(){
+  const grid = document.getElementById('diff-grid');
+  grid.innerHTML = '';
+  DIFF_KEYS.forEach(k=>{
+    const list = state.progress[k];
+    const done = list.filter(r=>r.completed).length;
+    const total = list.length;
+    const card = document.createElement('button');
+    card.className = 'diff-card';
+    card.style.setProperty('--c', `var(--c-${k})`);
+    card.innerHTML = `
+      <p class="diff-name">${DIFF_LABEL[k]}</p>
+      <div class="diff-progress-track"><div class="diff-progress-fill" style="width:${total? (done/total*100):0}%"></div></div>
+      <p class="diff-progress-text">${done} / ${total} クリア</p>
+    `;
+    card.addEventListener('click', ()=>goSelect(k));
+    grid.appendChild(card);
+  });
+
+  const cc = document.getElementById('continue-card');
+  const lp = state.lastPlayed;
+  if (lp && state.progress[lp.diff] && state.progress[lp.diff][lp.index] && !state.progress[lp.diff][lp.index].completed) {
+    cc.style.display = 'flex';
+    document.getElementById('continue-value').textContent = `${DIFF_LABEL[lp.diff]} No.${lp.index+1}`;
+    cc.onclick = ()=>goGame(lp.diff, lp.index);
+  } else {
+    cc.style.display = 'none';
+  }
+}
+
+/* ---------------- SELECT ---------------- */
+function renderSelect(diff){
+  document.getElementById('select-title').textContent = DIFF_LABEL[diff];
+  const badge = document.getElementById('select-badge');
+  badge.textContent = DIFF_LABEL[diff];
+  badge.style.background = `var(--c-${diff}-soft)`;
+  badge.style.color = `var(--c-${diff})`;
+  document.getElementById('select-sub').textContent = DIFF_DESC[diff];
+
+  const grid = document.getElementById('puzzle-grid');
+  grid.innerHTML = '';
+  state.progress[diff].forEach((rec, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'puzzle-btn';
+    btn.style.setProperty('--c', `var(--c-${diff})`);
+    btn.style.setProperty('--c-soft', `var(--c-${diff}-soft)`);
+    if (rec.completed) btn.classList.add('done');
+    else if (rec.filled !== blankFilled()) btn.classList.add('in-progress');
+    let inner = `<span>${i+1}</span>`;
+    if (rec.completed) inner += `<span class="pb-time">${fmtTime(rec.best!==null?rec.best:rec.elapsed)}</span>`;
+    btn.innerHTML = inner;
+    btn.addEventListener('click', ()=>goGame(diff, i));
+    grid.appendChild(btn);
+  });
+}
+
+document.getElementById('select-back').addEventListener('click', goHome);
+
+/* ---------------- GAME ---------------- */
+function currentPuzzle(){ return PUZZLES[currentDiff][currentIndex]; }
+function currentRec(){ return state.progress[currentDiff][currentIndex]; }
+
+function renderGame(){
+  document.getElementById('game-title').textContent = `${DIFF_LABEL[currentDiff]} No.${currentIndex+1}`;
+  document.getElementById('status-line').textContent = '';
+  buildNumpad();
+  renderBoard();
+  updateTimerDisplay(currentRec().elapsed);
+}
+
+function buildNumpad(){
+  const pad = document.getElementById('numpad');
+  pad.innerHTML = '';
+  for (let n=1; n<=9; n++){
+    const b = document.createElement('button');
+    b.className = 'num-btn';
+    b.textContent = n;
+    b.addEventListener('click', ()=>inputNumber(n));
+    pad.appendChild(b);
+  }
+  const erase = document.createElement('button');
+  erase.className = 'num-btn erase';
+  erase.textContent = '消す';
+  erase.addEventListener('click', eraseCell);
+  pad.appendChild(erase);
+}
+
+function renderBoard(){
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  const puzzle = currentPuzzle();
+  const rec = currentRec();
+  const givens = puzzle.givens;
+  const filled = rec.filled;
+
+  let selRow = -1, selCol = -1, selVal = '0';
+  if (selectedCell !== null){
+    selRow = Math.floor(selectedCell/9); selCol = selectedCell%9;
+    selVal = givens[selectedCell] !== '0' ? givens[selectedCell] : filled[selectedCell];
+  }
+
+  for (let idx=0; idx<81; idx++){
+    const r = Math.floor(idx/9), c = idx%9;
+    const g = givens[idx];
+    const f = filled[idx];
+    const val = g !== '0' ? g : f;
+
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    if (c===2 || c===5) cell.classList.add('br-r');
+    if (r===2 || r===5) cell.classList.add('br-b');
+    if (c===8) cell.classList.add('edge-r');
+    if (r===8) cell.classList.add('edge-b');
+    if (g !== '0') cell.classList.add('given');
+    else if (f !== '0') cell.classList.add('user-num');
+
+    if (selectedCell !== null){
+      if (idx === selectedCell) cell.classList.add('selected');
+      else if (r===selRow || c===selCol || (Math.floor(r/3)===Math.floor(selRow/3) && Math.floor(c/3)===Math.floor(selCol/3))) cell.classList.add('in-line');
+      if (selVal !== '0' && val === selVal) cell.classList.add('same-num');
+    }
+
+    cell.textContent = val !== '0' ? val : '';
+    cell.addEventListener('click', ()=>{ selectedCell = idx; renderBoard(); });
+    board.appendChild(cell);
+  }
+}
+
+function inputNumber(n){
+  if (selectedCell === null) return;
+  const puzzle = currentPuzzle();
+  if (puzzle.givens[selectedCell] !== '0') return;
+  const rec = currentRec();
+  const arr = rec.filled.split('');
+  arr[selectedCell] = (arr[selectedCell] === String(n)) ? '0' : String(n);
+  rec.filled = arr.join('');
+  persistPuzzle(currentDiff, currentIndex);
+  renderBoard();
+  clearStatus();
+}
+
+function eraseCell(){
+  if (selectedCell === null) return;
+  const puzzle = currentPuzzle();
+  if (puzzle.givens[selectedCell] !== '0') return;
+  const rec = currentRec();
+  const arr = rec.filled.split('');
+  arr[selectedCell] = '0';
+  rec.filled = arr.join('');
+  persistPuzzle(currentDiff, currentIndex);
+  renderBoard();
+  clearStatus();
+}
+
+function clearStatus(){ document.getElementById('status-line').textContent = ''; }
+function setStatus(msg){ document.getElementById('status-line').textContent = msg; }
+
+function handleComplete(){
+  const rec = currentRec();
+  const puzzle = currentPuzzle();
+  const givens = puzzle.givens, solution = puzzle.solution;
+  const arr = rec.filled.split('');
+  let wrongCount = 0, filledCount = 0, blankCount = 0;
+
+  for (let i=0; i<81; i++){
+    if (givens[i] !== '0') continue;
+    if (arr[i] === '0'){ blankCount++; continue; }
+    filledCount++;
+    if (arr[i] !== solution[i]){
+      arr[i] = '0';
+      wrongCount++;
+    }
+  }
+
+  if (wrongCount > 0){
+    rec.filled = arr.join('');
+    persistPuzzle(currentDiff, currentIndex);
+    renderBoard();
+    setStatus(`間違っていた${wrongCount}マスを消しました。もう一度入力してみましょう。`);
+    return;
+  }
+
+  if (blankCount > 0){
+    setStatus('ここまでは合っています。この調子で続けましょう。');
+    return;
+  }
+
+  // all filled, all correct
+  rec.completed = true;
+  if (rec.best === null || rec.elapsed < rec.best) rec.best = rec.elapsed;
+  stopTimer();
+  clearStatus();
+  openClearOverlay();
+}
+
+document.getElementById('btn-complete').addEventListener('click', handleComplete);
+
+/* ---------------- timer ---------------- */
+function updateTimerDisplay(sec){ document.getElementById('game-timer').textContent = fmtTime(sec); }
+
+function startTimer(){
+  stopTimer();
+  let tick = 0;
+  timerInterval = setInterval(()=>{
+    const rec = currentRec();
+    if (rec.completed) return;
+    rec.elapsed += 1;
+    updateTimerDisplay(rec.elapsed);
+    tick++;
+    if (tick % 5 === 0) saveLocal(); // frequent local cache only; cloud syncs on real actions, not every tick
+  }, 1000);
+}
+function stopTimer(){
+  if (timerInterval){
+    clearInterval(timerInterval);
+    timerInterval = null;
+    if (currentDiff !== null && currentIndex !== null) persistPuzzle(currentDiff, currentIndex);
+  }
+}
+
+/* ---------------- clear overlay ---------------- */
+function openClearOverlay(){
+  const rec = currentRec();
+  document.getElementById('clear-time').textContent = `タイム　${fmtTime(rec.elapsed)}`;
+  document.getElementById('clear-best').textContent = rec.best!==null ? `ベストタイム　${fmtTime(rec.best)}` : '';
+  document.getElementById('clear-overlay').classList.add('active');
+}
+function closeClearOverlay(){ document.getElementById('clear-overlay').classList.remove('active'); }
+
+document.getElementById('clear-to-list').addEventListener('click', ()=>{
+  closeClearOverlay();
+  goSelect(currentDiff);
+});
+document.getElementById('clear-next').addEventListener('click', ()=>{
+  closeClearOverlay();
+  const list = state.progress[currentDiff];
+  let next = currentIndex;
+  for (let i=1; i<=list.length; i++){
+    const cand = (currentIndex + i) % list.length;
+    if (!list[cand].completed){ next = cand; break; }
+  }
+  goGame(currentDiff, next);
+});
+
+document.getElementById('game-back').addEventListener('click', goHome);
+
+/* ---------------- export / import (move progress between devices) ---------------- */
+const EXPORT_PREFIX = 'SDKU1_';
+
+function b64encode(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64decode(str){ return decodeURIComponent(escape(atob(str))); }
+
+function isTouchedRec(rec){
+  return rec.filled !== blankFilled() || rec.completed || rec.elapsed > 0;
+}
+
+function buildExportString(){
+  const payload = { v: 1, lastPlayed: state.lastPlayed, progress: {} };
+  DIFF_KEYS.forEach(k=>{
+    const obj = {};
+    state.progress[k].forEach((rec, i)=>{
+      if (isTouchedRec(rec)) obj[i] = rec;
+    });
+    if (Object.keys(obj).length) payload.progress[k] = obj;
+  });
+  return EXPORT_PREFIX + b64encode(JSON.stringify(payload));
+}
+
+// Pull every long base64-looking run out of the pasted text (ignores whatever
+// label text, quotes, or line-wrap newlines an intermediate app added around it).
+function extractCandidates(raw){
+  const s = raw.replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, '');
+  const matches = s.match(/[A-Za-z0-9+/=]{20,}/g) || [];
+  matches.sort((a, b)=> b.length - a.length);
+  return matches;
+}
+
+// A surviving prefix marker (or a stray character or two from copying) can shift
+// the start of the base64 run by a few characters. Try trimming a few characters
+// off the front, and a couple of padding lengths, before giving up on a candidate.
+function tryParsePayload(s){
+  for (let cut = 0; cut <= 8; cut++){
+    const candidate = s.slice(cut);
+    if (candidate.length < 12) break;
+    for (let padTry = 0; padTry <= 2; padTry++){
+      try {
+        const obj = JSON.parse(b64decode(candidate + '='.repeat(padTry)));
+        if (obj && typeof obj === 'object' && obj.progress) return obj;
+      } catch(e) { /* try next offset */ }
+    }
+  }
+  return null;
+}
+
+function openExportModal(){
+  document.getElementById('export-textarea').value = buildExportString();
+  const msg = document.getElementById('export-msg');
+  msg.textContent = ''; msg.classList.remove('error');
+  document.getElementById('export-overlay').classList.add('active');
+}
+function closeExportModal(){ document.getElementById('export-overlay').classList.remove('active'); }
+
+function copyExportText(){
+  const ta = document.getElementById('export-textarea');
+  const msg = document.getElementById('export-msg');
+  const done = ()=>{ msg.classList.remove('error'); msg.textContent = 'コピーしました。'; };
+  const fail = ()=>{ msg.classList.add('error'); msg.textContent = '自動コピーできませんでした。文字列を長押しして「すべてを選択」→「コピー」してください。'; };
+  const fallbackSelect = ()=>{
+    try {
+      ta.removeAttribute('readonly');
+      ta.focus();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand('copy');
+      ta.setAttribute('readonly', 'readonly');
+      ok ? done() : fail();
+    } catch(e){ fail(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done).catch(fallbackSelect);
+  } else {
+    fallbackSelect();
+  }
+}
+
+function openImportModal(){
+  document.getElementById('import-textarea').value = '';
+  const msg = document.getElementById('import-msg');
+  msg.textContent = ''; msg.classList.remove('error');
+  document.getElementById('import-overlay').classList.add('active');
+}
+function closeImportModal(){ document.getElementById('import-overlay').classList.remove('active'); }
+
+function applyImport(){
+  const msg = document.getElementById('import-msg');
+  const raw = document.getElementById('import-textarea').value;
+  msg.classList.remove('error');
+
+  if (!raw || !raw.trim()){
+    msg.classList.add('error');
+    msg.textContent = '文字列が貼り付けられていません。コピーした内容を貼り付けてください。';
+    return;
+  }
+
+  const candidates = extractCandidates(raw);
+  let payload = null;
+  for (const c of candidates){
+    payload = tryParsePayload(c);
+    if (payload) break;
+  }
+
+  if (!payload){
+    msg.classList.add('error');
+    msg.textContent = '読み込めませんでした。コピーした文字列の一部が欠けていないか確認し、もう一度コピーし直してみてください。';
+    return;
+  }
+
+  let count = 0;
+  const touched = [];
+  DIFF_KEYS.forEach(k=>{
+    const src = payload.progress[k];
+    if (!src) return;
+    Object.keys(src).forEach(idxStr=>{
+      const idx = parseInt(idxStr, 10);
+      if (isNaN(idx) || idx < 0 || idx >= state.progress[k].length) return;
+      const r = src[idxStr];
+      if (!r || typeof r.filled !== 'string' || r.filled.length !== 81) return;
+      state.progress[k][idx] = {
+        filled: r.filled,
+        completed: !!r.completed,
+        elapsed: Number(r.elapsed) || 0,
+        best: (r.best === null || r.best === undefined) ? null : Number(r.best)
+      };
+      touched.push([k, idx]);
+      count++;
+    });
+  });
+  const gotLastPlayed = payload.lastPlayed && DIFF_KEYS.includes(payload.lastPlayed.diff);
+  if (gotLastPlayed) state.lastPlayed = payload.lastPlayed;
+  saveLocal();
+  touched.forEach(([k, idx])=> persistPuzzle(k, idx));
+  if (gotLastPlayed) persistLastPlayed();
+  msg.textContent = `${count}問分の進捗を読み込みました。`;
+  renderHome();
+  setTimeout(closeImportModal, 1000);
+}
+
+document.getElementById('export-open-btn').addEventListener('click', openExportModal);
+document.getElementById('export-close-btn').addEventListener('click', closeExportModal);
+document.getElementById('export-copy-btn').addEventListener('click', copyExportText);
+document.getElementById('import-open-btn').addEventListener('click', openImportModal);
+document.getElementById('import-close-btn').addEventListener('click', closeImportModal);
+document.getElementById('import-apply-btn').addEventListener('click', applyImport);
+
+/* ---------------- keyboard support ---------------- */
+document.addEventListener('keydown', (e)=>{
+  if (!screens.game.classList.contains('active')) return;
+  if (document.getElementById('clear-overlay').classList.contains('active')) return;
+  if (e.key >= '1' && e.key <= '9'){ inputNumber(parseInt(e.key,10)); return; }
+  if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0'){ eraseCell(); return; }
+  if (e.key === 'Enter'){ handleComplete(); return; }
+  if (selectedCell === null) return;
+  let r = Math.floor(selectedCell/9), c = selectedCell%9;
+  if (e.key === 'ArrowUp'){ r = (r+8)%9; e.preventDefault(); }
+  else if (e.key === 'ArrowDown'){ r = (r+1)%9; e.preventDefault(); }
+  else if (e.key === 'ArrowLeft'){ c = (c+8)%9; e.preventDefault(); }
+  else if (e.key === 'ArrowRight'){ c = (c+1)%9; e.preventDefault(); }
+  else return;
+  selectedCell = r*9+c;
+  renderBoard();
+});
+
+/* ---------------- background/close flush ---------------- */
+document.addEventListener('visibilitychange', ()=>{
+  if (document.visibilityState === 'hidden' && currentDiff !== null && currentIndex !== null){
+    persistPuzzle(currentDiff, currentIndex);
+  }
+});
+window.addEventListener('pagehide', ()=>{
+  if (currentDiff !== null && currentIndex !== null){
+    persistPuzzle(currentDiff, currentIndex);
+  }
+});
+
+/* ---------------- init ---------------- */
+renderHome();
+showScreen('home');
+initCloud();
+</script>
+</body>
+</html>
