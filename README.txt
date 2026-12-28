@@ -47,3 +47,11 @@ mahjong/index.html は1ファイルだけで動きます（画像・プログラ
 一度通信ありで開けば圏外でも使えます（okyo/sw.js）。
 浄土真宗: https://masakazu1968-star.github.io/kanken/okyo/jodoshinshu.html
 般若心経: https://masakazu1968-star.github.io/kanken/okyo/hannya-shingyo.html
+
+■ 世界史年表と380問（sekaishi フォルダ）
+住所: https://masakazu1968-star.github.io/kanken/sekaishi/
+高校世界史 6編38章380問（解説・年表・政権・文化・人物・赤シートつき）。入れ方は上と同じで、Safari で開いて「ホーム画面に追加」し、アイコンから一度開くと、以後は通信なしで使えます。
+成績は1問ごとに iPhone の中へ保存されます。「復習と記録」で、ひかえのコピーと読み込みができます。
+中身を直したときは sekaishi/sw.js の「sekaishi-v1」の番号を上げてください（上げないと、入れ終わった iPhone に反映されません）。
+問題の並び順は変えず、足すときは章の最後に足してください（成績が番号で保存されているため）。
+※ 見出しの文字: Shippori Mincho B1 (SIL Open Font License 1.1、sekaishi/font-LICENSE.txt)
