@@ -19,7 +19,7 @@ const save=local;
 const URL_='https://masakazu1968-star.github.io/kanken/koukyou/';
 const solo=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 let ready=0;
-const offText=()=>ready>0?'準備は完了しています。機内モードでも使えます。':ready<0?'準備ができていません。通信できる場所で開き直してください。':'準備をしています。このまま少しお待ちください…';
+const offText=()=>ready>0?'準備は完了しています。機内モードでも使えます。（第2版）':ready<0?'準備ができていません。通信できる場所で開き直してください。':'準備をしています。このまま少しお待ちください…';
 const setup=()=>!solo?`<section class="set"><div class="in"><h2>はじめに：ホーム画面に追加</h2><ol><li>Safariの共有ボタン（□に↑）を押す</li><li>「ホーム画面に追加」を選ぶ</li><li>通信できる場所で、アイコンから一度開く</li></ol><p>あとは通信なしで使えます。記録はアイコン側と別になるので、学習はアイコンから始めてください。</p></div></section>`
   :ready>0?'':`<section class="set" id="prep"><div class="in"><p>通信なしで使う準備：<span id="off">${offText()}</span></p></div></section>`;
 function setReady(n){ready=n;const o=$('#off');if(o)o.textContent=offText();
@@ -32,7 +32,10 @@ if(solo&&navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
 
 // ---- 集計 ----
 const okd=id=>S.q[id]?.[2]===1,mastered=()=>ALL.filter(q=>okd(q.id)).length;
-const cleared=u=>(S.u[u.id]||0)>=PASS;
+// マスの進み：そのテーマで一度でも正解した問題の数（今日の5問・復習・ニュース問題の正解も数える）
+const prog=u=>Math.max(S.u[u.id]||0,u.qs.filter((_,i)=>S.q[u.id+'-'+i]?.[0]>0).length);
+const cleared=u=>prog(u)>=PASS;
+const today=q=>!!S.q[q.id]&&day(new Date(S.q[q.id][3]))===day();
 const wrongs=()=>ALL.filter(q=>S.q[q.id]&&!okd(q.id));
 const rank=n=>RANKS.filter(r=>n>=r[0]).pop();
 function streak(){let n=0;const d=new Date();if(!S.d[day(d)])d.setDate(d.getDate()-1);while(S.d[day(d)]){n++;d.setDate(d.getDate()-1)}return n}
@@ -79,17 +82,17 @@ home(){
   app.innerHTML=`${setup()}<section class="board" aria-label="すごろく盤"><div class="sky">${SKY}</div><div class="grid">
   <svg class="road" viewBox="0 0 400 392" preserveAspectRatio="none"><path d="${road}" fill="none" stroke="#5d8ae6" stroke-width="20" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 9" vector-effect="non-scaling-stroke"/></svg>
   <div class="sq" style="grid-row:4;grid-column:1"><i style="background:${Y};color:${K};font:400 14px 'Dela Gothic One',sans-serif">ふり<br>だし</i></div>
-  ${UNITS.map((x,i)=>{const [r,c]=pos(i+1),b=S.u[x.id];return `<button class="sq ${cleared(x)?'done':''} ${i===now?'now':''}" data-u="${i}" style="grid-row:${r+1};grid-column:${c+1}" aria-label="${x.title}、${cleared(x)?'クリア済み':'未クリア'}、最高${b||0}点"><i>${ICON[x.id]}${b==null?'':`<b>${b}/8</b>`}${i===now?`<span class="daruma-pin">${daruma()}</span>`:''}</i><u>${x.name}</u></button>`}).join('')}
+  ${UNITS.map((x,i)=>{const [r,c]=pos(i+1),b=S.q[x.id+'-0']||prog(x)||S.u[x.id]!=null||x.qs.some((_,i)=>S.q[x.id+'-'+i])?prog(x):null;return `<button class="sq ${cleared(x)?'done':''} ${i===now?'now':''}" data-u="${i}" style="grid-row:${r+1};grid-column:${c+1}" aria-label="${x.title}、${cleared(x)?'クリア済み':'未クリア'}、8問中${b||0}問正解"><i>${ICON[x.id]}${b==null?'':`<b>${b}/8</b>`}${i===now?`<span class="daruma-pin">${daruma()}</span>`:''}</i><u>${x.name}</u></button>`}).join('')}
   </div></section>
   <section class="in next stack">
   ${cur?`<button class="btn" id="go-cur">続きから（${cur.i+1}問目）</button>`:''}
   ${all?`<div class="say up">${daruma()}<div><p class="big">上がり！ 両目が入りました</p><p>14マス制覇、おめでとうございます。満点めぐりと今日の5問で、知識を長持ちさせましょう。</p></div></div>`
-   :`<div><p class="small">次のマス</p><h2 style="font-size:27px">${u.title}</h2></div><button class="btn ${cur?'sub':''}" id="go-next">${u.name}のマスへ進む</button>`}
-  <button class="btn sub" id="go-5">今日の5問${t?`（今日は${t}問解きました）`:''}</button>
+   :`<div><p class="small">次のマス</p><h2 style="font-size:27px">${u.title}</h2><p>あと<b>${PASS-prog(u)}問</b>正解すると、だるまが進みます。${ALL.some(q=>q.u===u&&!S.q[q.id])?'':'残りは前に間違えた問題です。上の「復習」か、このマスの8問で取り返すと、今日のうちに進めます。'}</p></div><button class="btn ${cur?'sub':''}" id="go-next">${u.name}のマスへ進む</button>`}
+  <button class="btn sub" id="go-5">今日の5問で進む${t?`（本日${t}問）`:''}</button>
   <div><div class="stat"><strong>${rk[1]}</strong><span>覚えた問題 ${n} / ${ALL.length}</span></div>
   <div class="meter" role="img" aria-label="${ALL.length}問中${n}問"><span style="width:${n/ALL.length*100}%"></span></div>
   <p class="small" style="margin-top:6px">${nx?`あと${nx[0]-n}問で「${nx[1]}」に昇格`:'最高位に到達しました'}${st?`。${st}日連続で学習中です`:''}</p></div>
-  <p class="small">8問中${PASS}問の正解でマスをクリア。マスはどこからでも選べます。</p></section>`;
+  <p class="small">各マスの8問のうち、${PASS}問に一度でも正解すればクリアです。「今日の5問」や復習の正解も数えます。マスはどこからでも選べます。</p></section>`;
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>lesson(UNITS[b.dataset.u]));
   if(cur)$('#go-cur').onclick=quiz;
   if(!all)$('#go-next').onclick=()=>lesson(u);
@@ -139,10 +142,12 @@ function lesson(u){
   <div><h3>これだけ思い出せばOK</h3><dl>${u.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl></div>
   <button class="btn" id="q1">8問に挑戦する</button></section>`;
   $('#bk').onclick=()=>show('home');$('#q0').onclick=$('#q1').onclick=()=>start(u.id,u.title,shuffle(ALL.filter(q=>q.u===u)));top()}
-function daily(){ // 間違えた問題→まだ解いていない問題→久しぶりの問題
-  const w=shuffle(wrongs()).slice(0,2),nw=shuffle(ALL.filter(q=>!S.q[q.id])),old=ALL.filter(q=>okd(q.id)).sort((a,b)=>S.q[a.id][3]-S.q[b.id][3]);
-  start('d','今日の5問',shuffle([...new Set([...w,...nw.slice(0,old.length>10?2:5),...old,...nw,...wrongs()])].slice(0,5)))}
-function start(k,title,qs){cur={k,title,ids:qs.map(q=>q.id),i:0,res:[],run:0};local();quiz()}
+function daily(){ // 前の日までに間違えた問題（2問まで）→まだ出ていない問題（すごろくの順）→残り。今日解いた問題は、ほかに無いときだけ
+  const un=q=>cleared(q.u)?1:0,w=shuffle(wrongs()).filter(q=>!today(q)).sort((a,b)=>un(a)-un(b));
+  const nw=ALL.filter(q=>!S.q[q.id]).map((q,i)=>[q,i]).sort((a,b)=>un(a[0])-un(b[0])||a[1]-b[1]).map(x=>x[0]);
+  const old=ALL.filter(q=>S.q[q.id]).sort((a,b)=>S.q[a.id][3]-S.q[b.id][3]);
+  start('d','今日の5問',shuffle([...new Set([...w.slice(0,2),...nw,...w,...old])].slice(0,5)))}
+function start(k,title,qs){cur={k,title,ids:qs.map(q=>q.id),i:0,res:[],run:0,was:UNITS.filter(cleared).map(u=>u.id)};local();quiz()}
 function quiz(){
   const q=QM.get(cur.ids[cur.i]),N=cur.ids.length;
   const ops=shuffle([q.a,...q.w]);
@@ -170,21 +175,22 @@ function answer(q,ops,i){
   if(bt>innerHeight)scrollBy({top:Math.min(bt-innerHeight+20,$('#fb').getBoundingClientRect().top-70),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function result(c){
   const n=c.res.reduce((a,b)=>a+b,0),N=c.ids.length,u=UNITS.find(u=>u.id===c.k),miss=c.ids.filter((_,i)=>!c.res[i]).map(i=>QM.get(i));
-  let first=false,goal=false;
-  if(u){const was=cleared(u);S.u[u.id]=Math.max(S.u[u.id]||0,n);first=!was&&cleared(u);goal=first&&UNITS.every(cleared);save()}
-  const pass=n/N>=.75,nxt=UNITS.find(x=>!cleared(x));
-  const h=goal?'上がり！ 全マス制覇！':n===N?'満点！ 完璧です！':u&&pass?'マスをクリア！':pass?'よくできました！':n?'ここからが伸びます！':'まずは一歩、進みました！';
+  if(u){S.u[u.id]=Math.max(S.u[u.id]||0,n);save()}
+  const got=c.was?UNITS.filter(x=>cleared(x)&&!c.was.includes(x.id)):[],first=got.length>0,goal=first&&UNITS.every(cleared);
+  const pass=n/N>=.75||!!u&&got.includes(u),nxt=UNITS.find(x=>!cleared(x));
+  const h=goal?'上がり！ 全マス制覇！':n===N?'満点！ 完璧です！':first||u&&pass?'マスをクリア！':pass?'よくできました！':n?'ここからが伸びます！':'まずは一歩、進みました！';
   const p=goal?'14のテーマを全部めぐりました。だるまに、もう片方の目が入りました。ニュースを見る目も、もう去年とは違うはずです。'
-    :first?`称号「${u.prize}」を手に入れました。${nxt?`だるまは次の「${nxt.name}」へ進みます。`:''}`
+    :first?`${got.map(x=>`「${x.name}」をクリアし、称号「${x.prize}」`).join('、')}を手に入れました。${nxt?`だるまは次の「${nxt.name}」へ進みます。`:''}`
     :pass?(n===N?'一問も落とさない集中力、おみごとです。':'しっかり身についています。この調子でいきましょう。')
-    :`${n}問は確実に思い出せました。${u?`あと${PASS-n}問でクリアです。`:''}すぐ下の答えを見てから再挑戦すると、ぐっと上がります。`;
+    :`${n}問は確実に思い出せました。${u&&!cleared(u)?`あと${PASS-prog(u)}問正解でクリアです。`:''}すぐ下の答えを見てから再挑戦すると、ぐっと上がります。`;
   app.innerHTML=`<section class="in page stack"><div class="score">${daruma()}<p class="big">${h}</p><p style="font-size:21px;font-weight:700">${N}問中${n}問正解</p></div><p>${p}</p>
   <div class="row">${u&&!pass?`<button class="btn" id="re">もう一度挑戦する</button><button class="btn sub" id="ls">解説を読み直す</button>`:`<button class="btn" id="hm">${first&&!goal?'次のマスへ':'すごろくへ'}</button>${u?'<button class="btn sub" id="re">もう一度解く</button>':'<button class="btn sub" id="d5">もう5問</button>'}`}</div>
+  ${!goal&&nxt?`<div><div class="stat"><b>今いるマス：${nxt.name}</b><span>クリアまであと${PASS-prog(nxt)}問</span></div><div class="meter"><span style="width:${prog(nxt)/PASS*100}%"></span></div></div>`:''}
   ${u&&!pass?'<button class="btn sub" id="hm">すごろくへ</button>':''}
   ${miss.length?`<div><h3>もう一度見ておきたい問題</h3><ul class="wrongs">${miss.map(q=>`<li><b>${q.q}</b>答え：${q.a}</li>`).join('')}</ul></div>`:''}</section>`;
   $('#hm').onclick=()=>show('home');
   if($('#re'))$('#re').onclick=()=>start(u.id,u.title,shuffle(ALL.filter(q=>q.u===u)));
   if($('#ls'))$('#ls').onclick=()=>lesson(u);if($('#d5'))$('#d5').onclick=daily;
-  if(pass)confetti(goal?180:n===N?110:70);top()}
+  if(pass||first)confetti(goal?180:n===N?110:70);top()}
 show('home');
 }
